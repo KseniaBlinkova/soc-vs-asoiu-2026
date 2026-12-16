@@ -18,7 +18,7 @@ cd /Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc
 
 ## Рисунок 1 — структурная схема
 
-Рисовать её заново не нужно: подготовлен файл [figures/architecture.png](figures/architecture.png). Есть и векторная версия [figures/architecture.pdf](figures/architecture.pdf).
+Рисовать её заново не нужно: подготовлен файл [figures/architecture.png](figures/architecture.png). Есть векторные версии [PDF, лист A3](figures/architecture.pdf) и [SVG для редактирования](figures/architecture.svg).
 
 Вставь PNG непосредственно в РПЗ: это даст лучшее качество, чем снимок окна. На схеме показаны основные тракты данных и управления; отдельные ready/error и reset для читаемости опущены. RF — регистровый файл, I-cache — кэш инструкций. Во всех программах используется одно конвейерное ядро.
 
