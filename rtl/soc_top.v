@@ -4,7 +4,8 @@
 module soc_top #(
     parameter PROGRAM_FILE = "programs/reverse.bin",
     parameter DATA_FILE = "programs/reverse_ram.bin",
-    parameter PIPELINED = 1
+    parameter PIPELINED = 1,
+    parameter ROM_LATENCY = 3
 ) (
     input wire clk,
     input wire reset,
@@ -68,7 +69,8 @@ module soc_top #(
     endgenerate
 
     memory_top #(
-        .PROGRAM_FILE(PROGRAM_FILE), .DATA_FILE(DATA_FILE)
+        .PROGRAM_FILE(PROGRAM_FILE), .DATA_FILE(DATA_FILE),
+        .ROM_LATENCY(PIPELINED ? ROM_LATENCY : 1)
     ) memory (
         .clk(clk), .reset(reset),
         .instruction_request(rom_request), .instruction_address(rom_address),

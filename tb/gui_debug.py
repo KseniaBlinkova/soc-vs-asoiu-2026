@@ -169,7 +169,7 @@ class DebugWindow:
         waiting = bool(self.control.fetch_pending.value)
         fetch_address = int(self.control.pending_address.value if waiting
                             else self.dut.instruction_address.value)
-        fetch_state = "ожидание ROM" if waiting else ""
+        fetch_state = "подкачка блока ROM" if waiting else ""
         decoded = "—"
         if int(self.control.decode_valid.value):
             address = int(self.control.decode_address.value)
@@ -180,7 +180,9 @@ class DebugWindow:
             word = int(self.dut.cpu.instruction.value)
             executing = f"{address:04X}  {disassemble(word)}\n  Код 0x{word:06X}"
         self.pipeline.config(text=f"Выборка      {fetch_address:04X}  {fetch_state}\n"
-                                  f"Декодир.     {decoded}\nИсполнение   {executing}")
+                                  f"Декодир.     {decoded}\nИсполнение   {executing}\n"
+                                  f"Stall RAW={int(self.control.data_hazard_stall.value)}  "
+                                  f"Cache={int(self.control.cache_miss_stall.value)}")
         for index, label in enumerate(self.register_labels):
             value = int(self.registers[index].value) if index else 0
             label.config(text=f"R{index}  0x{value:04X}")

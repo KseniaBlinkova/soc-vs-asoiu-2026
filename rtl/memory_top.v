@@ -3,14 +3,15 @@
 
 module memory_top #(
     parameter PROGRAM_FILE = "programs/reverse.bin",
-    parameter DATA_FILE = "programs/reverse_ram.bin"
+    parameter DATA_FILE = "programs/reverse_ram.bin",
+    parameter ROM_LATENCY = 3
 ) (
     input wire clk,
     input wire reset,
 
     input wire instruction_request,
     input wire [12:0] instruction_address,
-    output reg instruction_ready,
+    output wire instruction_ready,
     output reg instruction_error,
     output reg [23:0] instruction_data,
 
@@ -35,7 +36,13 @@ module memory_top #(
     reg [15:0] ram [0:1023];
     integer index;
 
-    wire rom_selected = (instruction_address[12:10] == 3'b000);
+    wire rom_read_enable;
+    wire [12:0] rom_read_address;
+    wire rom_selected = (rom_read_address[12:10] == 3'b000);
+    slow_rom #(.LATENCY(ROM_LATENCY)) instruction_rom (
+        .clk(clk), .reset(reset), .request(instruction_request), .address(instruction_address),
+        .read_enable(rom_read_enable), .read_address(rom_read_address), .ready(instruction_ready)
+    );
     wire ram_selected = (data_address[15:10] == 6'b000000);
     wire mmio_selected = (data_address[15:8] == 8'hF0);
     wire [15:0] mmio_read_value;
@@ -80,7 +87,6 @@ module memory_top #(
 
     always @(posedge clk) begin
         if (reset) begin
-            instruction_ready <= 1'b0;
             instruction_error <= 1'b0;
             instruction_data <= 24'h000000;
             data_ready <= 1'b0;
@@ -88,10 +94,9 @@ module memory_top #(
             peripheral_read_value <= 16'h0000;
             read_from_ram <= 1'b0;
         end else begin
-            instruction_ready <= instruction_request;
-            instruction_error <= instruction_request && !rom_selected;
-            if (instruction_request && rom_selected)
-                instruction_data <= rom[instruction_address[9:0]];
+            instruction_error <= rom_read_enable && !rom_selected;
+            if (rom_read_enable && rom_selected)
+                instruction_data <= rom[rom_read_address[9:0]];
 
             data_ready <= data_request;
             data_error <= data_request && !ram_selected &&

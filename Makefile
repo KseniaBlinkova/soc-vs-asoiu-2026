@@ -16,10 +16,11 @@ test: build/reverse.vvp
 	$(RUN) $(VVP) $<
 
 test-grade4: check-assembler test-assembled-reverse test-reaction
-test-grade5: test-grade4 test-pipeline test-racing
+test-grade5: test-grade4 test-pipeline test-cache test-racing test-stress test-isa
 
 check-assembler: build/reverse.bin
 	$(RUN) $(PYTHON) tb/check_reverse_image.py programs/reverse.bin $<
+	$(RUN) $(PYTHON) -m unittest discover -s tb -p test_assembler.py
 
 test-assembled-reverse: build/reverse_assembled.vvp build/reverse.bin
 	$(RUN) $(VVP) $<
@@ -32,6 +33,16 @@ demo-reaction: build/reaction.bin
 
 test-racing: build/racing.bin
 	$(RUN) $(PYTHON) tb/run_sim.py racing
+
+.PHONY: test-cache test-isa test-stress
+test-stress: build/racing.bin
+	$(RUN) $(PYTHON) tb/run_sim.py racing --stress
+
+test-cache:
+	$(RUN) $(PYTHON) tb/run_cache.py
+
+test-isa:
+	$(RUN) $(PYTHON) tb/check_isa.py
 
 test-pipeline: build/pipeline.bin
 	$(RUN) $(PYTHON) tb/run_sim.py pipeline

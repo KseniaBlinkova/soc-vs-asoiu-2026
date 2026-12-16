@@ -31,4 +31,4 @@ jobs:
           path: |
             build/*.vcd
             build/*_sim/*.fst
-            build/*_sim/results.xml
+            build/*/results.xml
