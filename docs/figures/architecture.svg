@@ -1,193 +1,327 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2800" height="1500" viewBox="0 0 2800 1500"><rect width="100%" height="100%" fill="white"/>
-<text x="1400" y="50" font-family="Arial,sans-serif" font-size="38" font-weight="700" text-anchor="middle" fill="#151515">Архитектура многоциклового процессора и SoC</text>
-<text x="1400" y="95" font-family="Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="#151515">soc_top: данные 16 бит, команды 24 бита, последовательное выполнение инструкций</text>
-<rect x="120" y="300" width="190" height="140" fill="white" stroke="#222" stroke-width="2"/>
-<text x="215.0" y="344.08000000000004" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#151515">PC</text>
-<text x="215.0" y="378.16" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#151515">program_counter</text>
-<text x="215.0" y="412.24" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#151515">13 бит</text>
-<rect x="430" y="300" width="220" height="140" fill="white" stroke="#222" stroke-width="2"/>
-<text x="540.0" y="360.75" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#151515">ROM команд</text>
-<text x="540.0" y="396.25" font-family="Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="#151515">1024 × 24 бита</text>
-<rect x="760" y="300" width="190" height="140" fill="white" stroke="#222" stroke-width="2"/>
-<text x="855.0" y="345.16" font-family="Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#151515">IR</text>
-<text x="855.0" y="377.82000000000005" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#151515">регистр команды</text>
-<text x="855.0" y="410.48" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#151515">24 бита</text>
-<rect x="1300" y="300" width="300" height="200" fill="white" stroke="#222" stroke-width="2"/>
-<text x="1450.0" y="370.84000000000003" font-family="Arial,sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#151515">register_file</text>
-<text x="1450.0" y="409.18" font-family="Arial,sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#151515">R0…R7 × 16 бит</text>
-<text x="1450.0" y="447.52000000000004" font-family="Arial,sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="#151515">R0 = 0</text>
-<rect x="1120" y="530" width="130" height="140" fill="white" stroke="#222" stroke-width="2"/>
-<text x="1185.0" y="575.1600000000001" font-family="Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#151515">MUX</text>
-<text x="1185.0" y="607.82" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#151515">Ra / Rc</text>
-<text x="1185.0" y="640.48" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#151515">3 бита</text>
-<rect x="1600" y="570" width="160" height="140" fill="white" stroke="#222" stroke-width="2"/>
-<text x="1680.0" y="615.1600000000001" font-family="Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#151515">MUX B</text>
-<text x="1680.0" y="647.82" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#151515">операнд /</text>
-<text x="1680.0" y="680.48" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#151515">offset16</text>
-<rect x="1800" y="300" width="200" height="210" fill="white" stroke="#222" stroke-width="2"/>
-<text x="1900.0" y="360.25" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#151515">ALU</text>
-<text x="1900.0" y="395.75" font-family="Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="#151515">alu</text>
-<text x="1900.0" y="431.25" font-family="Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="#151515">16 бит</text>
-<text x="1900.0" y="466.75" font-family="Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="#151515">LANE_SHIFT</text>
-<rect x="2200" y="300" width="230" height="260" fill="white" stroke="#222" stroke-width="2"/>
-<text x="2315.0" y="385.25" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#151515">MUX записи</text>
-<text x="2315.0" y="420.75" font-family="Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="#151515">LOAD: память</text>
-<text x="2315.0" y="456.25" font-family="Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="#151515">LDI: imm16</text>
-<text x="2315.0" y="491.75" font-family="Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="#151515">иначе: ALU</text>
-<polyline points="310,365 430,365" fill="none" stroke="#222" stroke-width="2"/>
-<polygon points="430,365 416.8487820201367,369.8005693043763 416.8487820201367,360.1994306956237" fill="#222"/>
-<rect x="327.3154296875" y="320" width="85.369140625" height="30" fill="white"/>
-<text x="370" y="345" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#151515">13 / PC</text>
-<polyline points="650,365 760,365" fill="none" stroke="#222" stroke-width="2"/>
-<polygon points="760,365 746.8487820201367,369.8005693043763 746.8487820201367,360.1994306956237" fill="#222"/>
-<rect x="674.5400390625" y="320" width="60.919921875" height="30" fill="white"/>
-<text x="705" y="345" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#151515">24 / I</text>
-<polyline points="950,360 1300,360" fill="none" stroke="#222" stroke-width="2"/>
-<polygon points="1300,360 1286.8487820201367,364.8005693043763 1286.8487820201367,355.1994306956237" fill="#222"/>
-<rect x="1042.84765625" y="322" width="164.3046875" height="28" fill="white"/>
-<text x="1125" y="345" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#151515">instr[15:13] / Rb3</text>
-<polyline points="950,420 1040,420 1040,565 1120,565" fill="none" stroke="#222" stroke-width="2"/>
-<polygon points="1120,565 1106.8487820201367,569.8005693043763 1106.8487820201367,560.1994306956237" fill="#222"/>
-<rect x="1055.6552734375" y="527" width="48.689453125" height="28" fill="white"/>
-<text x="1080" y="550" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#151515">Ra3</text>
-<polyline points="1040,620 1120,620" fill="none" stroke="#222" stroke-width="2"/>
-<polygon points="1120,620 1106.8487820201367,624.8005693043763 1106.8487820201367,615.1994306956237" fill="#222"/>
-<rect x="1056.216796875" y="582" width="47.56640625" height="28" fill="white"/>
-<text x="1080" y="605" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#151515">Rc3</text>
-<polyline points="1040,420 1040,620" fill="none" stroke="#222" stroke-width="2"/>
-<circle cx="1040" cy="420" r="4" fill="#222"/>
-<polyline points="1250,600 1300,600 1300,450" fill="none" stroke="#222" stroke-width="2"/>
-<polygon points="1300,450 1304.8005693043763,463.1512179798633 1295.1994306956237,463.1512179798633" fill="#222"/>
-<rect x="1262.88232421875" y="555" width="24.2353515625" height="30" fill="white"/>
-<text x="1275" y="580" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#151515">3</text>
-<polyline points="1600,350 1800,350" fill="none" stroke="#222" stroke-width="2"/>
-<polygon points="1800,350 1786.8487820201367,354.8005693043763 1786.8487820201367,345.1994306956237" fill="#222"/>
-<rect x="1626.7197265625" y="310" width="146.560546875" height="28" fill="white"/>
-<text x="1700" y="333" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#151515">16 / operand_b</text>
-<polyline points="1450,500 1450,610 1600,610" fill="none" stroke="#222" stroke-width="2"/>
-<polygon points="1600,610 1586.8487820201367,614.8005693043763 1586.8487820201367,605.1994306956237" fill="#222"/>
-<rect x="1351.705078125" y="572" width="196.58984375" height="28" fill="white"/>
-<text x="1450" y="595" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#151515">16 / operand_a_or_c</text>
-<polyline points="1760,620 1780,620 1780,460 1800,460" fill="none" stroke="#222" stroke-width="2"/>
-<polygon points="1800,460 1786.8487820201367,464.8005693043763 1786.8487820201367,455.1994306956237" fill="#222"/>
-<rect x="1757.876953125" y="527" width="34.24609375" height="28" fill="white"/>
-<text x="1775" y="550" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#151515">16</text>
-<polyline points="910,440 910,745 1680,745 1680,710" fill="none" stroke="#222" stroke-width="2"/>
-<polygon points="1680,710 1684.8005693043763,723.1512179798633 1675.1994306956237,723.1512179798633" fill="#222"/>
-<rect x="1141.98779296875" y="706" width="416.0244140625" height="29" fill="white"/>
-<text x="1350" y="730" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#151515">instr[12:0], знаковое расширение 13 → 16</text>
-<polyline points="2000,430 2200,430" fill="none" stroke="#222" stroke-width="2"/>
-<polygon points="2200,430 2186.8487820201367,434.8005693043763 2186.8487820201367,425.1994306956237" fill="#222"/>
-<rect x="2050.0888671875" y="389" width="99.822265625" height="28" fill="white"/>
-<text x="2100" y="412" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#151515">16 / result</text>
-<polyline points="850,440 850,800 2140,800 2140,520 2200,520" fill="none" stroke="#222" stroke-width="2"/>
-<polygon points="2200,520 2186.8487820201367,524.8005693043763 2186.8487820201367,515.1994306956237" fill="#222"/>
-<rect x="2096.1923828125" y="762" width="147.615234375" height="28" fill="white"/>
-<text x="2170" y="785" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#151515">instr[15:0] / LDI</text>
-<polyline points="2430,430 2490,430 2490,160 1450,160 1450,300" fill="none" stroke="#222" stroke-width="2"/>
-<polygon points="1450,300 1445.1994306956237,286.8487820201367 1454.8005693043763,286.8487820201367" fill="#222"/>
-<rect x="1818.56494140625" y="119" width="162.8701171875" height="31" fill="white"/>
-<text x="1900" y="145" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#151515">16 / write_data</text>
-<polyline points="1530,260 1530,300" fill="none" stroke="#222" stroke-width="2"/>
-<polygon points="1530,300 1525.1994306956237,286.8487820201367 1534.8005693043763,286.8487820201367" fill="#222"/>
-<rect x="1433.79931640625" y="223" width="132.4013671875" height="27" fill="white"/>
-<text x="1500" y="245" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#151515">IR[18:16] / rd3</text>
-<polyline points="1350,260 1350,300" fill="none" stroke="#222" stroke-width="2" stroke-dasharray="8 6"/>
-<polygon points="1350,300 1345.1994306956237,286.8487820201367 1354.8005693043763,286.8487820201367" fill="#222"/>
-<rect x="1206.9814453125" y="203" width="126.037109375" height="27" fill="white"/>
-<text x="1270" y="225" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#151515">register_write</text>
-<polyline points="1900,250 1900,300" fill="none" stroke="#222" stroke-width="2"/>
-<polygon points="1900,300 1895.1994306956237,286.8487820201367 1904.8005693043763,286.8487820201367" fill="#222"/>
-<rect x="1813.9365234375" y="207" width="172.126953125" height="28" fill="white"/>
-<text x="1900" y="230" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#151515">alu_operation[4:0]</text>
-<polyline points="1140,715 1140,670" fill="none" stroke="#222" stroke-width="2" stroke-dasharray="8 6"/>
-<polygon points="1140,670 1144.8005693043763,683.1512179798633 1135.1994306956237,683.1512179798633" fill="#222"/>
-<rect x="959.3173828125" y="742" width="281.365234375" height="28" fill="white"/>
-<text x="1100" y="765" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#151515">STORE/BEQ → Ra; иначе Rc</text>
-<polyline points="1800,680 1760,680" fill="none" stroke="#222" stroke-width="2" stroke-dasharray="8 6"/>
-<polygon points="1760,680 1773.1512179798633,675.1994306956237 1773.1512179798633,684.8005693043763" fill="#222"/>
-<rect x="1758.404296875" y="682" width="243.19140625" height="28" fill="white"/>
-<text x="1880" y="705" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#151515">LOAD/STORE → offset16</text>
-<polyline points="790,440 790,535 80,535 80,400 120,400" fill="none" stroke="#222" stroke-width="2"/>
-<polygon points="120,400 106.8487820201367,404.8005693043763 106.8487820201367,395.1994306956237" fill="#222"/>
-<rect x="378.970703125" y="497" width="102.05859375" height="28" fill="white"/>
-<text x="430" y="520" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#151515">13 / target</text>
-<rect x="200" y="850" width="610" height="300" fill="white" stroke="#222" stroke-width="2"/>
-<text x="505.0" y="940.0" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#151515">control_unit — автомат управления</text>
-<text x="505.0" y="974.08" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#151515">FETCH → WAIT_INSTRUCTION</text>
-<text x="505.0" y="1008.16" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#151515">→ EXECUTE → WAIT_DATA</text>
-<text x="505.0" y="1042.24" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#151515">HALTED / FAULTED</text>
-<text x="505.0" y="1076.32" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#151515">новая команда после завершения текущей</text>
-<polyline points="805,440 805,790 510,790 510,850" fill="none" stroke="#222" stroke-width="2"/>
-<polygon points="510,850 505.1994306956237,836.8487820201367 514.8005693043763,836.8487820201367" fill="#222"/>
-<rect x="532.8505859375" y="751" width="174.298828125" height="29" fill="white"/>
-<text x="620" y="775" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#151515">opcode[23:19] / 5</text>
-<polyline points="2000,480 2040,480 2040,1210 810,1210 810,1080" fill="none" stroke="#222" stroke-width="2" stroke-dasharray="8 6"/>
-<polygon points="810,1080 814.8005693043763,1093.1512179798633 805.1994306956237,1093.1512179798633" fill="#222"/>
-<rect x="1321.07763671875" y="1170" width="357.8447265625" height="30" fill="white"/>
-<text x="1500" y="1195" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#151515">zero — результат сравнения BEQ</text>
-<polyline points="175,255 175,300" fill="none" stroke="#222" stroke-width="2" stroke-dasharray="8 6"/>
-<polygon points="175,300 170.19943069562368,286.8487820201367 179.80056930437632,286.8487820201367" fill="#222"/>
-<rect x="123.939697265625" y="213" width="202.12060546875" height="27" fill="white"/>
-<text x="225" y="235" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#151515">advance_pc / jump_pc</text>
-<polyline points="855,255 855,300" fill="none" stroke="#222" stroke-width="2" stroke-dasharray="8 6"/>
-<polygon points="855,300 850.1994306956237,286.8487820201367 859.8005693043763,286.8487820201367" fill="#222"/>
-<rect x="818.732421875" y="213" width="172.53515625" height="27" fill="white"/>
-<text x="905" y="235" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#151515">capture_instruction</text>
-<text x="500" y="1260" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#151515">Выходы управления: advance_pc, jump_pc, capture_instruction, register_write,</text>
-<text x="500" y="1295" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#151515">instruction_request, data_request, data_write. Ответы: ready / error.</text>
-<rect x="1870" y="850" width="270" height="250" fill="white" stroke="#222" stroke-width="2"/>
-<text x="2005.0" y="932.04" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#151515">Декодер адреса</text>
-<text x="2005.0" y="966.12" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#151515">RAM / MMIO</text>
-<text x="2005.0" y="1000.1999999999999" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#151515">addr16</text>
-<text x="2005.0" y="1034.28" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#151515">request / write</text>
-<rect x="2270" y="780" width="220" height="150" fill="white" stroke="#222" stroke-width="2"/>
-<text x="2380.0" y="829.0799999999999" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#151515">RAM данных</text>
-<text x="2380.0" y="863.16" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#151515">1024 × 16 бит</text>
-<text x="2380.0" y="897.2399999999999" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#151515">0000–03FF</text>
-<rect x="2270" y="1080" width="220" height="160" fill="white" stroke="#222" stroke-width="2"/>
-<text x="2380.0" y="1135.1599999999999" font-family="Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#151515">MMIO</text>
-<text x="2380.0" y="1167.82" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#151515">F000–F0FF</text>
-<text x="2380.0" y="1200.4799999999998" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#151515">регистры устройств</text>
-<rect x="2590" y="900" width="150" height="250" fill="white" stroke="#222" stroke-width="2"/>
-<text x="2665.0" y="965.0" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#151515">MUX</text>
-<text x="2665.0" y="999.08" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#151515">чтения</text>
-<text x="2665.0" y="1033.16" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#151515">16 бит</text>
-<text x="2665.0" y="1067.24" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#151515">RAM /</text>
-<text x="2665.0" y="1101.32" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#151515">MMIO</text>
-<circle cx="2070" cy="430" r="4" fill="#222"/>
-<polyline points="2070,430 2070,790 2000,790 2000,850" fill="none" stroke="#222" stroke-width="2"/>
-<polygon points="2000,850 1995.1994306956237,836.8487820201367 2004.8005693043763,836.8487820201367" fill="#222"/>
-<rect x="2063.94140625" y="747" width="172.1171875" height="28" fill="white"/>
-<text x="2150" y="770" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#151515">16 / data_address</text>
-<circle cx="1450" cy="610" r="4" fill="#222"/>
-<polyline points="1450,610 1450,990 1870,990" fill="none" stroke="#222" stroke-width="2"/>
-<polygon points="1870,990 1856.8487820201367,994.8005693043763 1856.8487820201367,985.1994306956237" fill="#222"/>
-<rect x="1528.9365234375" y="949" width="202.126953125" height="28" fill="white"/>
-<text x="1630" y="972" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#151515">16 / data_write_value</text>
-<polyline points="2140,920 2200,920 2200,855 2270,855" fill="none" stroke="#222" stroke-width="2"/>
-<polygon points="2270,855 2256.8487820201367,859.8005693043763 2256.8487820201367,850.1994306956237" fill="#222"/>
-<rect x="2202.9453125" y="729" width="194.10937500000003" height="26" fill="white"/>
-<text x="2300" y="750" font-family="Arial,sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#151515">addr10, write, wdata16</text>
-<polyline points="2140,1050 2200,1050 2200,1150 2270,1150" fill="none" stroke="#222" stroke-width="2"/>
-<polygon points="2270,1150 2256.8487820201367,1154.8005693043763 2256.8487820201367,1145.1994306956237" fill="#222"/>
-<rect x="2207.95068359375" y="1029" width="184.09863281250003" height="26" fill="white"/>
-<text x="2300" y="1050" font-family="Arial,sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#151515">addr8, write, wdata16</text>
-<polyline points="2490,855 2540,855 2540,950 2590,950" fill="none" stroke="#222" stroke-width="2"/>
-<polygon points="2590,950 2576.8487820201367,954.8005693043763 2576.8487820201367,945.1994306956237" fill="#222"/>
-<rect x="2534.404296875" y="813" width="91.19140625" height="27" fill="white"/>
-<text x="2580" y="835" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#151515">16 / RAM</text>
-<polyline points="2490,1150 2540,1150 2540,1080 2590,1080" fill="none" stroke="#222" stroke-width="2"/>
-<polygon points="2590,1080 2576.8487820201367,1084.8005693043763 2576.8487820201367,1075.1994306956237" fill="#222"/>
-<rect x="2539.658935546875" y="1168" width="100.68212890625" height="27" fill="white"/>
-<text x="2590" y="1190" font-family="Arial,sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#151515">16 / MMIO</text>
-<polyline points="2740,1010 2770,1010 2770,210 2140,210 2140,340 2200,340" fill="none" stroke="#222" stroke-width="2"/>
-<polygon points="2200,340 2186.8487820201367,344.8005693043763 2186.8487820201367,335.1994306956237" fill="#222"/>
-<rect x="2545.03515625" y="167" width="199.9296875" height="28" fill="white"/>
-<text x="2645" y="190" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#151515">16 / data_read_value</text>
-<rect x="1030" y="1320" width="1660" height="95" fill="white" stroke="#222" stroke-width="2"/>
-<text x="1860.0" y="1374.98" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#151515">MMIO: кнопки F000, LED F001, результат F002, seed F003; матрица F010–F017, кадр F018, счёт F019</text>
-<polyline points="2380,1240 2380,1320" fill="none" stroke="#222" stroke-width="2"/>
-<polygon points="2380,1320 2375.1994306956235,1306.8487820201367 2384.8005693043765,1306.8487820201367" fill="#222"/>
-<text x="100" y="1460" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#151515">MUX — комбинационный выбор. ROM, RAM и MMIO входят в memory_top. clk/reset и часть одноимённых цепей управления опущены.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="3800" height="1750" viewBox="0 0 3800 1750"><rect width="100%" height="100%" fill="white"/>
+<rect x="120" y="220" width="190" height="155" fill="none" stroke="black" stroke-width="1.8"/>
+<text x="215.0" y="273.81" font-family="Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="black">PC</text>
+<text x="215.0" y="304.86" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="black">program_counter</text>
+<text x="215.0" y="335.91" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="black">13 бит</text>
+<rect x="420" y="220" width="210" height="155" fill="none" stroke="black" stroke-width="1.8"/>
+<text x="525.0" y="272.78000000000003" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="black">ROM команд</text>
+<text x="525.0" y="305.18000000000006" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="black">1024 × 24</text>
+<text x="525.0" y="337.58000000000004" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="black">memory_top.rom</text>
+<rect x="740" y="220" width="180" height="190" fill="none" stroke="black" stroke-width="1.8"/>
+<text x="830.0" y="294.4" font-family="Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="black">IR</text>
+<text x="830.0" y="321.4" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="black">Регистр команды</text>
+<text x="830.0" y="348.4" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="black">24 бита</text>
+<rect x="1250" y="200" width="270" height="265" fill="none" stroke="black" stroke-width="1.8"/>
+<text x="1385.0" y="288.17" font-family="Arial,sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="black">Регистровый файл</text>
+<text x="1385.0" y="323.27000000000004" font-family="Arial,sans-serif" font-size="26" font-weight="400" text-anchor="middle" fill="black">register_file</text>
+<text x="1385.0" y="358.37" font-family="Arial,sans-serif" font-size="26" font-weight="400" text-anchor="middle" fill="black">R0…R7 × 16</text>
+<text x="1385.0" y="393.47" font-family="Arial,sans-serif" font-size="26" font-weight="400" text-anchor="middle" fill="black">R0 = 0</text>
+<rect x="1030" y="530" width="140" height="150" fill="none" stroke="black" stroke-width="1.8"/>
+<text x="1100.0" y="578.22" font-family="Arial,sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="black">MUX</text>
+<text x="1100.0" y="613.32" font-family="Arial,sans-serif" font-size="26" font-weight="400" text-anchor="middle" fill="black">Ra / Rc</text>
+<text x="1100.0" y="648.4200000000001" font-family="Arial,sans-serif" font-size="26" font-weight="400" text-anchor="middle" fill="black">3 бита</text>
+<rect x="1300" y="540" width="240" height="105" fill="none" stroke="black" stroke-width="1.8"/>
+<text x="1420.0" y="584.335" font-family="Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="black">Знаковое</text>
+<text x="1420.0" y="615.385" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="black">расширение 13 → 16</text>
+<rect x="1670" y="510" width="145" height="160" fill="none" stroke="black" stroke-width="1.8"/>
+<text x="1742.5" y="564.25" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="black">MUX B</text>
+<text x="1742.5" y="598.0" font-family="Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="black">регистр /</text>
+<text x="1742.5" y="631.75" font-family="Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="black">offset16</text>
+<rect x="1880" y="220" width="215" height="285" fill="none" stroke="black" stroke-width="1.8"/>
+<text x="1987.5" y="314.76" font-family="Arial,sans-serif" font-size="28" font-weight="700" text-anchor="middle" fill="black">АЛУ</text>
+<text x="1987.5" y="352.56" font-family="Arial,sans-serif" font-size="28" font-weight="400" text-anchor="middle" fill="black">alu</text>
+<text x="1987.5" y="390.36" font-family="Arial,sans-serif" font-size="28" font-weight="400" text-anchor="middle" fill="black">16 бит</text>
+<text x="1987.5" y="428.15999999999997" font-family="Arial,sans-serif" font-size="28" font-weight="400" text-anchor="middle" fill="black">LANE_SHIFT</text>
+<rect x="2230" y="200" width="180" height="310" fill="none" stroke="black" stroke-width="1.8"/>
+<text x="2320.0" y="308.965" font-family="Arial,sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="black">MUX записи</text>
+<text x="2320.0" y="345.41499999999996" font-family="Arial,sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="black">LOAD</text>
+<text x="2320.0" y="381.865" font-family="Arial,sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="black">LDI</text>
+<text x="2320.0" y="418.315" font-family="Arial,sans-serif" font-size="27" font-weight="400" text-anchor="middle" fill="black">ALU</text>
+<rect x="1700" y="105" width="330" height="95" fill="none" stroke="black" stroke-width="1.8"/>
+<text x="1865.0" y="130.87" font-family="Arial,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="black">Выбор операции АЛУ</text>
+<text x="1865.0" y="159.22" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="black">LOAD/STORE: ADD; BEQ: SUB</text>
+<text x="1865.0" y="187.57" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="black">иначе opcode</text>
+<polyline points="310,295 420,295" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="420,295 407.7441893481315,299.3353321978306 407.7441893481315,290.6646678021694" fill="black"/>
+<rect x="319.98046875" y="251" width="90.0390625" height="31" fill="white"/>
+<text x="365" y="278" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="black">13 / PC</text>
+<polyline points="630,295 740,295" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="740,295 727.7441893481315,299.3353321978306 727.7441893481315,290.6646678021694" fill="black"/>
+<rect x="611.714111328125" y="253" width="146.57177734375" height="28" fill="white"/>
+<text x="685" y="277" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="black">24 / instruction</text>
+<polyline points="920,310 1010,310 1010,290 1250,290" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="1250,290 1237.7441893481314,294.3353321978306 1237.7441893481314,285.6646678021694" fill="black"/>
+<rect x="1046.287109375" y="244" width="147.42578125" height="31" fill="white"/>
+<text x="1120" y="271" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="black">3 / Rb[15:13]</text>
+<polyline points="920,255 990,255 990,150 1460,150 1460,200" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="1460,200 1455.6646678021693,187.7441893481315 1464.3353321978307,187.7441893481315" fill="black"/>
+<rect x="1036.287109375" y="108" width="147.42578125" height="31" fill="white"/>
+<text x="1110" y="135" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="black">3 / Ra[18:16]</text>
+<circle cx="955" cy="255" r="4.3"/>
+<polyline points="955,255 955,565 1030,565" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="1030,565 1017.7441893481315,569.3353321978306 1017.7441893481315,560.6646678021694" fill="black"/>
+<rect x="959.986328125" y="523" width="66.02734375" height="28" fill="white"/>
+<text x="993" y="547" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="black">3 / Ra</text>
+<polyline points="920,365 975,365 975,625 1030,625" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="1030,625 1017.7441893481315,629.3353321978306 1017.7441893481315,620.6646678021694" fill="black"/>
+<rect x="965.575927734375" y="586" width="64.84814453125" height="28" fill="white"/>
+<text x="998" y="610" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="black">3 / Rc</text>
+<polyline points="1170,605 1210,605 1210,390 1250,390" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="1250,390 1237.7441893481314,394.3353321978306 1237.7441893481314,385.6646678021694" fill="black"/>
+<rect x="1179.160400390625" y="561" width="21.67919921875" height="28" fill="white"/>
+<text x="1190" y="585" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="black">3</text>
+<polyline points="1100,485 1100,530" fill="none" stroke="black" stroke-width="1.8" stroke-dasharray="8 6"/>
+<polygon points="1100,530 1095.6646678021693,517.7441893481315 1104.3353321978307,517.7441893481315" fill="black"/>
+<rect x="1053.441650390625" y="489" width="93.11669921875" height="30" fill="white"/>
+<text x="1100" y="515" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="black">reads_a</text>
+<polyline points="1520,280 1880,280" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="1880,280 1867.7441893481314,284.3353321978306 1867.7441893481314,275.6646678021694" fill="black"/>
+<rect x="1614.263671875" y="235" width="171.47265625" height="31" fill="white"/>
+<text x="1700" y="262" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="black">16 / operand_b</text>
+<polyline points="1520,390 1590,390 1590,550 1670,550" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="1670,550 1657.7441893481314,554.3353321978306 1657.7441893481314,545.6646678021694" fill="black"/>
+<rect x="1533.4755859375" y="348" width="213.048828125" height="29" fill="white"/>
+<text x="1640" y="373" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="black">16 / operand_a_or_c</text>
+<polyline points="1815,570 1845,570 1845,390 1880,390" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="1880,390 1867.7441893481314,394.3353321978306 1867.7441893481314,385.6646678021694" fill="black"/>
+<rect x="1821.65234375" y="459" width="36.6953125" height="31" fill="white"/>
+<text x="1840" y="486" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="black">16</text>
+<polyline points="895,410 895,480 1260,480 1260,592 1300,592" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="1300,592 1287.7441893481314,596.3353321978306 1287.7441893481314,587.6646678021694" fill="black"/>
+<rect x="1062.12548828125" y="437" width="155.7490234375" height="30" fill="white"/>
+<text x="1140" y="463" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="black">13 / instr[12:0]</text>
+<polyline points="1540,592 1615,592 1615,625 1670,625" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="1670,625 1657.7441893481314,629.3353321978306 1657.7441893481314,620.6646678021694" fill="black"/>
+<rect x="1559.65234375" y="548" width="36.6953125" height="31" fill="white"/>
+<text x="1578" y="575" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="black">16</text>
+<polyline points="1740,720 1740,670" fill="none" stroke="black" stroke-width="1.8" stroke-dasharray="8 6"/>
+<polygon points="1740,670 1744.3353321978307,682.2558106518685 1735.6646678021693,682.2558106518685" fill="black"/>
+<rect x="1773.76904296875" y="679" width="122.4619140625" height="30" fill="white"/>
+<text x="1835" y="705" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="black">is_memory</text>
+<polyline points="2095,340 2230,340" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="2230,340 2217.7441893481314,344.3353321978306 2217.7441893481314,335.6646678021694" fill="black"/>
+<rect x="2108.893310546875" y="299" width="102.21337890625" height="28" fill="white"/>
+<text x="2160" y="323" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="black">16 / result</text>
+<polyline points="920,395 1000,395 1000,770 2185,770 2185,430 2230,430" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="2230,430 2217.7441893481314,434.3353321978306 2217.7441893481314,425.6646678021694" fill="black"/>
+<rect x="1788.95703125" y="725" width="222.0859375" height="31" fill="white"/>
+<text x="1900" y="752" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="black">16 / instr[15:0] (LDI)</text>
+<polyline points="2410,340 2480,340 2480,40 1380,40 1380,200" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="1380,200 1375.6646678021693,187.7441893481315 1384.3353321978307,187.7441893481315" fill="black"/>
+<rect x="1853.00537109375" y="-3" width="173.9892578125" height="32" fill="white"/>
+<text x="1940" y="25" font-family="Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="black">16 / write_data</text>
+<polyline points="2320,565 2320,510" fill="none" stroke="black" stroke-width="1.8" stroke-dasharray="8 6"/>
+<polygon points="2320,510 2324.3353321978307,522.2558106518685 2315.6646678021693,522.2558106518685" fill="black"/>
+<rect x="2254.89453125" y="564" width="130.2109375" height="30" fill="white"/>
+<text x="2320" y="590" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="black">opcode[4:0]</text>
+<polyline points="845,410 845,455 65,455 65,300 120,300" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="120,300 107.7441893481315,304.3353321978306 107.7441893481315,295.6646678021694" fill="black"/>
+<rect x="315.94140625" y="411" width="178.1171875" height="31" fill="white"/>
+<text x="405" y="438" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="black">13 / target[12:0]</text>
+<polyline points="790,410 790,820 60,820 60,1010 150,1010" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="150,1010 137.7441893481315,1014.3353321978306 137.7441893481315,1005.6646678021694" fill="black"/>
+<rect x="412.2578125" y="774" width="195.484375" height="31" fill="white"/>
+<text x="510" y="801" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="black">5 / opcode[23:19]</text>
+<polyline points="1810,70 1810,105" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="1810,105 1805.6646678021693,92.7441893481315 1814.3353321978307,92.7441893481315" fill="black"/>
+<rect x="1795.960693359375" y="62" width="108.07861328125" height="28" fill="white"/>
+<text x="1850" y="86" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="black">5 / opcode</text>
+<polyline points="2030,155 2080,155 2080,205 1985,205 1985,220" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="1985,220 1980.6646678021693,207.7441893481315 1989.3353321978307,207.7441893481315" fill="black"/>
+<rect x="2048.88232421875" y="164" width="22.2353515625" height="29" fill="white"/>
+<text x="2060" y="189" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="black">5</text>
+<polyline points="2005,505 2005,855 510,855 510,1230 320,1230 320,1190" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="320,1190 324.3353321978306,1202.2558106518686 315.6646678021694,1202.2558106518686" fill="black"/>
+<rect x="1682.29296875" y="811" width="135.4140625" height="31" fill="white"/>
+<text x="1750" y="838" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="black">1 / alu_zero</text>
+<polyline points="170,175 170,220" fill="none" stroke="black" stroke-width="1.8" stroke-dasharray="8 6"/>
+<polygon points="170,220 165.66466780216942,207.7441893481315 174.33533219783058,207.7441893481315" fill="black"/>
+<rect x="95.67626953125" y="133" width="128.6474609375" height="29" fill="white"/>
+<text x="160" y="158" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="black">advance_pc</text>
+<polyline points="260,175 260,220" fill="none" stroke="black" stroke-width="1.8" stroke-dasharray="8 6"/>
+<polygon points="260,220 255.66466780216942,207.7441893481315 264.3353321978306,207.7441893481315" fill="black"/>
+<rect x="253.42236328125" y="165" width="93.1552734375" height="29" fill="white"/>
+<text x="300" y="190" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="black">jump_pc</text>
+<polyline points="830,170 830,220" fill="none" stroke="black" stroke-width="1.8" stroke-dasharray="8 6"/>
+<polygon points="830,220 825.6646678021694,207.7441893481315 834.3353321978306,207.7441893481315" fill="black"/>
+<rect x="742.05859375" y="128" width="195.8828125" height="29" fill="white"/>
+<text x="840" y="153" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="black">capture_instruction</text>
+<polyline points="1310,160 1310,200" fill="none" stroke="black" stroke-width="1.8" stroke-dasharray="8 6"/>
+<polygon points="1310,200 1305.6646678021693,187.7441893481315 1314.3353321978307,187.7441893481315" fill="black"/>
+<rect x="1238.978515625" y="157" width="142.04296875" height="29" fill="white"/>
+<text x="1310" y="182" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="black">register_write</text>
+<polyline points="145,425 145,375" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="145,375 149.33533219783058,387.2558106518685 140.66466780216942,387.2558106518685" fill="black"/>
+<rect x="120.072509765625" y="421" width="99.85498046875" height="28" fill="white"/>
+<text x="170" y="445" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="black">clk / reset</text>
+<polyline points="755,470 755,410" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="755,410 759.3353321978306,422.2558106518685 750.6646678021694,422.2558106518685" fill="black"/>
+<rect x="707.2119140625" y="471" width="95.576171875" height="27" fill="white"/>
+<text x="755" y="494" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="black">clk / reset</text>
+<polyline points="1270,130 1270,200" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="1270,200 1265.6646678021693,187.7441893481315 1274.3353321978307,187.7441893481315" fill="black"/>
+<rect x="1222.2119140625" y="89" width="95.576171875" height="27" fill="white"/>
+<text x="1270" y="112" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="black">clk / reset</text>
+<polyline points="510,170 510,220" fill="none" stroke="black" stroke-width="1.8" stroke-dasharray="8 6"/>
+<polygon points="510,220 505.6646678021694,207.7441893481315 514.3353321978306,207.7441893481315" fill="black"/>
+<rect x="420.5078125" y="129" width="178.984375" height="27" fill="white"/>
+<text x="510" y="152" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="black">instruction_request</text>
+<text x="525" y="415" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="black">ready / error</text>
+<rect x="300" y="1550" width="650" height="140" fill="none" stroke="black" stroke-width="1.8"/>
+<text x="625.0" y="1582.49" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="black">Поля регистра IR</text>
+<text x="625.0" y="1612.19" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="black">op[23:19]; a[18:16]; b[15:13]</text>
+<text x="625.0" y="1641.89" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="black">c[12:10]; imm16[15:0]</text>
+<text x="625.0" y="1671.59" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="black">target / off13[12:0]</text>
+<rect x="80" y="930" width="1340" height="475" fill="none" stroke="black" stroke-width="1.8"/>
+<text x="110" y="962" font-family="Arial,sans-serif" font-size="27" font-weight="700" text-anchor="start" fill="black">control_unit — конечный автомат управления</text>
+<rect x="150" y="980" width="330" height="210" fill="none" stroke="black" stroke-width="1.8"/>
+<text x="315.0" y="1044.0800000000002" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="black">Логика next_state</text>
+<text x="315.0" y="1076.4800000000002" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="black">state, opcode, alu_zero</text>
+<text x="315.0" y="1108.88" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="black">instruction_ready / error</text>
+<text x="315.0" y="1141.2800000000002" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="black">data_ready / error</text>
+<rect x="600" y="1000" width="185" height="155" fill="none" stroke="black" stroke-width="1.8"/>
+<text x="692.5" y="1051.75" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="black">state</text>
+<text x="692.5" y="1085.5" font-family="Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="black">3 бита</text>
+<text x="692.5" y="1119.25" font-family="Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="black">reset → FETCH</text>
+<rect x="920" y="1000" width="410" height="240" fill="none" stroke="black" stroke-width="1.8"/>
+<text x="1125.0" y="1049.735" font-family="Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="black">Выходная логика</text>
+<text x="1125.0" y="1080.7849999999999" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="black">instruction_request, capture_instruction</text>
+<text x="1125.0" y="1111.8349999999998" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="black">data_request, data_write</text>
+<text x="1125.0" y="1142.885" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="black">register_write</text>
+<text x="1125.0" y="1173.935" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="black">advance_pc, jump_pc</text>
+<text x="1125.0" y="1204.985" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="black">halted, fault</text>
+<polyline points="480,1080 600,1080" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="600,1080 587.7441893481315,1084.3353321978307 587.7441893481315,1075.6646678021693" fill="black"/>
+<rect x="468.95703125" y="1035" width="142.0859375" height="29" fill="white"/>
+<text x="540" y="1060" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="black">3 / next_state</text>
+<polyline points="785,1080 920,1080" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="920,1080 907.7441893481315,1084.3353321978307 907.7441893481315,1075.6646678021693" fill="black"/>
+<rect x="805.8662109375" y="1036" width="88.267578125" height="29" fill="white"/>
+<text x="850" y="1061" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="black">3 / state</text>
+<circle cx="850" cy="1080" r="4.3"/>
+<polyline points="850,1080 850,1330 110,1330 110,1110 150,1110" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="150,1110 137.7441893481315,1114.3353321978307 137.7441893481315,1105.6646678021693" fill="black"/>
+<rect x="440.068359375" y="1287" width="59.86328125" height="30" fill="white"/>
+<text x="470" y="1313" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="black">state</text>
+<polyline points="690,975 690,1000" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="690,1000 685.6646678021694,987.7441893481315 694.3353321978306,987.7441893481315" fill="black"/>
+<rect x="767.2119140625" y="962" width="95.576171875" height="27" fill="white"/>
+<text x="815" y="985" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="black">clk / reset</text>
+<polyline points="790,820 1130,820 1130,1000" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="1130,1000 1125.6646678021693,987.7441893481315 1134.3353321978307,987.7441893481315" fill="black"/>
+<rect x="1088.91162109375" y="780" width="82.1767578125" height="29" fill="white"/>
+<text x="1130" y="805" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="black">opcode</text>
+<circle cx="790" cy="820" r="4.3"/>
+<text x="110" y="1445" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="black">Состояния: FETCH, WAIT_INSTRUCTION, EXECUTE, WAIT_DATA, HALTED, FAULTED.</text>
+<rect x="2590" y="725" width="240" height="420" fill="none" stroke="black" stroke-width="1.8"/>
+<text x="2710.0" y="877.88" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="black">Декодер адреса</text>
+<text x="2710.0" y="910.28" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="black">memory_top</text>
+<text x="2710.0" y="942.6800000000001" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="black">RAM: 0000–03FF</text>
+<text x="2710.0" y="975.08" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="black">MMIO: F000–F0FF</text>
+<text x="2710.0" y="1007.48" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="black">иначе error</text>
+<rect x="3000" y="660" width="260" height="165" fill="none" stroke="black" stroke-width="1.8"/>
+<text x="3130.0" y="716.75" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="black">RAM данных</text>
+<text x="3130.0" y="750.5" font-family="Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="black">1024 × 16</text>
+<text x="3130.0" y="784.25" font-family="Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="black">memory_top.ram</text>
+<rect x="3000" y="1030" width="260" height="200" fill="none" stroke="black" stroke-width="1.8"/>
+<text x="3130.0" y="1087.375" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="black">MMIO</text>
+<text x="3130.0" y="1121.125" font-family="Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="black">mmio_peripherals</text>
+<text x="3130.0" y="1154.875" font-family="Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="black">регистры устройств</text>
+<text x="3130.0" y="1188.625" font-family="Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="black">и буфер матрицы</text>
+<rect x="3300" y="1050" width="170" height="150" fill="none" stroke="black" stroke-width="1.8"/>
+<text x="3385.0" y="1099.25" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="black">DFF</text>
+<text x="3385.0" y="1133.0" font-family="Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="black">ответ MMIO</text>
+<text x="3385.0" y="1166.75" font-family="Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="black">16 бит</text>
+<rect x="3530" y="770" width="150" height="365" fill="none" stroke="black" stroke-width="1.8"/>
+<text x="3605.0" y="890.62" font-family="Arial,sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="black">MUX</text>
+<text x="3605.0" y="925.72" font-family="Arial,sans-serif" font-size="26" font-weight="400" text-anchor="middle" fill="black">чтения</text>
+<text x="3605.0" y="960.82" font-family="Arial,sans-serif" font-size="26" font-weight="400" text-anchor="middle" fill="black">RAM /</text>
+<text x="3605.0" y="995.9200000000001" font-family="Arial,sans-serif" font-size="26" font-weight="400" text-anchor="middle" fill="black">MMIO</text>
+<text x="3605.0" y="1031.02" font-family="Arial,sans-serif" font-size="26" font-weight="400" text-anchor="middle" fill="black">16 бит</text>
+<circle cx="2150" cy="340" r="4.3"/>
+<polyline points="2150,340 2150,690 2710,690 2710,725" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="2710,725 2705.6646678021693,712.7441893481315 2714.3353321978307,712.7441893481315" fill="black"/>
+<rect x="2468.9296875" y="646" width="202.140625" height="31" fill="white"/>
+<text x="2570" y="673" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="black">16 / data_address</text>
+<polyline points="2490,930 2590,930" fill="none" stroke="black" stroke-width="1.8" stroke-dasharray="8 6"/>
+<polygon points="2590,930 2577.7441893481314,934.3353321978306 2577.7441893481314,925.6646678021694" fill="black"/>
+<rect x="2352.1484375" y="887" width="235.703125" height="27" fill="white"/>
+<text x="2470" y="910" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="black">data_request / data_write</text>
+<polyline points="2830,800 2930,800 2930,710 3000,710" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="3000,710 2987.7441893481314,714.3353321978306 2987.7441893481314,705.6646678021694" fill="black"/>
+<rect x="2876.4140625" y="615" width="307.171875" height="29" fill="white"/>
+<text x="3030" y="640" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="black">10 / address[9:0], RAM enable</text>
+<polyline points="2830,1065 3000,1065" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="3000,1065 2987.7441893481314,1069.3353321978307 2987.7441893481314,1060.6646678021693" fill="black"/>
+<rect x="2832.622802734375" y="1023" width="154.75439453125" height="28" fill="white"/>
+<text x="2910" y="1047" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="black">8 / address[7:0]</text>
+<circle cx="1590" cy="435" r="4.3"/>
+<polyline points="1590,550 1590,1400 2940,1400 2940,785 3000,785" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="3000,785 2987.7441893481314,789.3353321978306 2987.7441893481314,780.6646678021694" fill="black"/>
+<rect x="2160.923828125" y="1353" width="238.15234375" height="31" fill="white"/>
+<text x="2280" y="1380" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="black">16 / data_write_value</text>
+<polyline points="2940,1170 3000,1170" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="3000,1170 2987.7441893481314,1174.3353321978307 2987.7441893481314,1165.6646678021693" fill="black"/>
+<rect x="2951.32080078125" y="1131" width="33.3583984375" height="28" fill="white"/>
+<text x="2968" y="1155" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="black">16</text>
+<circle cx="2940" cy="1170" r="4.3"/>
+<polyline points="3260,720 3370,720 3370,835 3530,835" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="3530,835 3517.7441893481314,839.3353321978306 3517.7441893481314,830.6646678021694" fill="black"/>
+<rect x="3304.10400390625" y="790" width="211.7919921875" height="29" fill="white"/>
+<text x="3410" y="815" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="black">16 / ram_read_value</text>
+<polyline points="3260,1125 3300,1125" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="3300,1125 3287.7441893481314,1129.3353321978307 3287.7441893481314,1120.6646678021693" fill="black"/>
+<rect x="3263.876953125" y="1084" width="32.24609375" height="27" fill="white"/>
+<text x="3280" y="1107" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="black">16</text>
+<polyline points="3470,1125 3500,1125 3500,1050 3530,1050" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="3530,1050 3517.7441893481314,1054.3353321978307 3517.7441893481314,1045.6646678021693" fill="black"/>
+<rect x="3346.025390625" y="1207" width="247.94921875" height="27" fill="white"/>
+<text x="3470" y="1230" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="black">16 / peripheral_read_value</text>
+<polyline points="3605,710 3605,770" fill="none" stroke="black" stroke-width="1.8" stroke-dasharray="8 6"/>
+<polygon points="3605,770 3600.6646678021693,757.7441893481315 3609.3353321978307,757.7441893481315" fill="black"/>
+<rect x="3524.8046875" y="668" width="160.390625" height="29" fill="white"/>
+<text x="3605" y="693" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="black">read_from_ram</text>
+<polyline points="3680,930 3735,930 3735,120 2170,120 2170,255 2230,255" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="2230,255 2217.7441893481314,259.3353321978306 2217.7441893481314,250.66466780216942" fill="black"/>
+<rect x="2748.23828125" y="75" width="323.5234375" height="31" fill="white"/>
+<text x="2910" y="102" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="black">16 / data_read_value (LOAD)</text>
+<polyline points="3130,610 3130,660" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="3130,660 3125.6646678021693,647.7441893481315 3134.3353321978307,647.7441893481315" fill="black"/>
+<rect x="3080.072509765625" y="569" width="99.85498046875" height="28" fill="white"/>
+<text x="3130" y="593" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="black">clk / reset</text>
+<polyline points="3385,1000 3385,1050" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="3385,1050 3380.6646678021693,1037.7441893481314 3389.3353321978307,1037.7441893481314" fill="black"/>
+<rect x="3337.2119140625" y="960" width="95.576171875" height="27" fill="white"/>
+<text x="3385" y="983" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="black">clk / reset</text>
+<polyline points="3170,980 3170,1030" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="3170,1030 3165.6646678021693,1017.7441893481315 3174.3353321978307,1017.7441893481315" fill="black"/>
+<rect x="3120.072509765625" y="939" width="99.85498046875" height="28" fill="white"/>
+<text x="3170" y="963" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="black">clk / reset</text>
+<text x="2730" y="1190" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="black">ready / error → control_unit</text>
+<rect x="2140" y="1550" width="290" height="140" fill="none" stroke="black" stroke-width="1.8"/>
+<text x="2285.0" y="1594.25" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="black">Кнопки и seed</text>
+<text x="2285.0" y="1628.0" font-family="Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="black">buttons[2:0]</text>
+<text x="2285.0" y="1661.75" font-family="Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" fill="black">random_seed[15:0]</text>
+<rect x="2490" y="1550" width="270" height="140" fill="none" stroke="black" stroke-width="1.8"/>
+<text x="2625.0" y="1595.28" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="black">Индикация</text>
+<text x="2625.0" y="1627.68" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="black">reaction_led</text>
+<text x="2625.0" y="1660.08" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="black">reaction_result[15:0]</text>
+<rect x="2820" y="1550" width="300" height="140" fill="none" stroke="black" stroke-width="1.8"/>
+<text x="2970.0" y="1610.77" font-family="Arial,sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="black">LED-матрица 8 × 8</text>
+<text x="2970.0" y="1645.87" font-family="Arial,sans-serif" font-size="26" font-weight="400" text-anchor="middle" fill="black">matrix_pixels[63:0]</text>
+<rect x="3180" y="1550" width="490" height="140" fill="none" stroke="black" stroke-width="1.8"/>
+<text x="3425.0" y="1593.22" font-family="Arial,sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="black">Состояние игры</text>
+<text x="3425.0" y="1628.32" font-family="Arial,sans-serif" font-size="26" font-weight="400" text-anchor="middle" fill="black">race_score[15:0], race_over</text>
+<text x="3425.0" y="1663.42" font-family="Arial,sans-serif" font-size="26" font-weight="400" text-anchor="middle" fill="black">frame_ready</text>
+<polyline points="2285,1550 2285,1490 3030,1490 3030,1230" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="3030,1230 3034.3353321978307,1242.2558106518686 3025.6646678021693,1242.2558106518686" fill="black"/>
+<rect x="2489.67529296875" y="1446" width="60.6494140625" height="30" fill="white"/>
+<text x="2520" y="1472" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="black">ввод</text>
+<polyline points="3090,1230 3090,1460 2625,1460 2625,1550" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="2625,1550 2620.6646678021693,1537.7441893481314 2629.3353321978307,1537.7441893481314" fill="black"/>
+<polyline points="3150,1230 3150,1430 2970,1430 2970,1550" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="2970,1550 2965.6646678021693,1537.7441893481314 2974.3353321978307,1537.7441893481314" fill="black"/>
+<polyline points="3220,1230 3220,1400 3425,1400 3425,1550" fill="none" stroke="black" stroke-width="1.8"/>
+<polygon points="3425,1550 3420.6646678021693,1537.7441893481314 3429.3353321978307,1537.7441893481314" fill="black"/>
+<text x="60" y="1720" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="black">MUX — комбинационная логика. Точка — соединение; пересечение без точки — разные цепи. Одноимённые метки управления соединены между собой.</text>
 </svg>
