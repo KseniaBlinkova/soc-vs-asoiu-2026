@@ -93,7 +93,7 @@ for seed in range(160):
   elif choice==12:words.append(J(min(180,idx+rng.randrange(1,5))))
   elif choice==13:words.append(M(rng.choice([10,11]),a,0,rng.randrange(64)))
   else:words.append(I(a,rng.choice([0,1,0xffff,0x8000,0x00ff,0xf000])))
- # Dependency and cache-hit loop, negative offsets, and address wraparound.
+ # Dependency and branch loop, negative offsets, and address wraparound.
  words += [I(7,12),I(6,1)]
  loop=len(words)
  words += [R(2,7,7,6),B(7,0,loop+4),J(loop),M(11,6,0,70)]
@@ -130,4 +130,4 @@ for seed in range(160):
    if a!=e:print('field',i,'actual',a,'expected',e)
   raise SystemExit(1)
 print('PASS: 160 generated programs match independent ISA interpreter')
-print('Covered all 16 opcodes, R0, ALU dependencies, branches, cache loops, signed addresses, MMIO, atomic frames, HALT and seven fault paths.')
+print('Covered all 16 opcodes, R0, ALU dependencies, branches, loops, signed addresses, MMIO, atomic frames, HALT and seven fault paths.')

@@ -42,7 +42,7 @@ class DebugWindow:
     def __init__(self, parent, dut):
         self.parent = parent
         self.dut = dut
-        self.control = dut.cpu.pipeline.control
+        self.control = dut.cpu.control
         self.registers = dut.cpu.rf.registers
         self.paused = False
         self.steps = 0
@@ -78,10 +78,10 @@ class DebugWindow:
         self.status = ttk.Label(toolbar)
         self.status.pack(side="right")
 
-        cpu = ttk.LabelFrame(content, text="Конвейер", padding=10)
+        cpu = ttk.LabelFrame(content, text="Многоцикловое ядро", padding=10)
         cpu.grid(row=1, column=0, sticky="nsew", padx=(0, 12), pady=(0, 12))
-        self.pipeline = ttk.Label(cpu, width=43, font="TkFixedFont")
-        self.pipeline.pack(anchor="w")
+        self.cpu_state = ttk.Label(cpu, width=43, font="TkFixedFont")
+        self.cpu_state.pack(anchor="w")
 
         register_box = ttk.LabelFrame(content, text="Регистры", padding=10)
         register_box.grid(row=1, column=1, sticky="nsew", pady=(0, 12))
@@ -166,23 +166,12 @@ class DebugWindow:
         for button in (self.pause_button, self.step_button):
             button.state(["disabled"] if self.stopped else ["!disabled"])
 
-        waiting = bool(self.control.fetch_pending.value)
-        fetch_address = int(self.control.pending_address.value if waiting
-                            else self.dut.instruction_address.value)
-        fetch_state = "подкачка блока ROM" if waiting else ""
-        decoded = "—"
-        if int(self.control.decode_valid.value):
-            address = int(self.control.decode_address.value)
-            decoded = f"{address:04X}  {disassemble(int(self.control.decode_instruction.value))}"
-        executing = "—"
-        if int(self.control.execute_valid.value) or self.stopped:
-            address = int(self.dut.execution_address.value)
-            word = int(self.dut.cpu.instruction.value)
-            executing = f"{address:04X}  {disassemble(word)}\n  Код 0x{word:06X}"
-        self.pipeline.config(text=f"Выборка      {fetch_address:04X}  {fetch_state}\n"
-                                  f"Декодир.     {decoded}\nИсполнение   {executing}\n"
-                                  f"Stall RAW={int(self.control.data_hazard_stall.value)}  "
-                                  f"Cache={int(self.control.cache_miss_stall.value)}")
+        names = ("FETCH", "WAIT_INSTRUCTION", "EXECUTE", "WAIT_DATA", "HALTED", "FAULTED")
+        phase = int(self.control.state.value)
+        address = int(self.dut.execution_address.value)
+        word = int(self.dut.cpu.instruction.value)
+        self.cpu_state.config(text=f"Состояние   {names[phase]}\nPC          0x{address:04X}\n"
+                                  f"Команда     {disassemble(word)}\nКод         0x{word:06X}")
         for index, label in enumerate(self.register_labels):
             value = int(self.registers[index].value) if index else 0
             label.config(text=f"R{index}  0x{value:04X}")

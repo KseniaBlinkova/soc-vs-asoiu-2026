@@ -5,133 +5,96 @@
 module control_unit (
     input wire clk,
     input wire reset,
+    input wire [4:0] opcode,
+    input wire alu_zero,
     input wire instruction_ready,
     input wire instruction_error,
-    input wire [23:0] instruction_data,
-    input wire [15:0] decode_left,
-    input wire [15:0] decode_right,
-    input wire alu_zero,
     input wire data_ready,
     input wire data_error,
-    output wire instruction_request,
-    output wire [12:0] instruction_address,
-    output wire [23:0] decode_instruction,
-    output wire [23:0] instruction,
-    output wire [4:0] execute_alu_operation,
-    output wire [15:0] execute_left,
-    output wire [15:0] execute_right,
-    output wire [12:0] execution_address,
-    output wire data_request,
-    output wire data_write,
-    output wire register_write,
-    output reg halted,
-    output reg fault
+    output reg instruction_request,
+    output reg capture_instruction,
+    output reg data_request,
+    output reg data_write,
+    output reg register_write,
+    output reg advance_pc,
+    output reg jump_pc,
+    output wire halted,
+    output wire fault
 );
-    reg fetch_pending, discard_response;
-    reg [12:0] pending_address;
-    wire decode_valid, decode_error;
-    wire [12:0] decode_address;
-    wire execute_valid, execute_error;
-    reg data_pending;
+    localparam [2:0] FETCH = 3'd0, WAIT_INSTRUCTION = 3'd1,
+                     EXECUTE = 3'd2, WAIT_DATA = 3'd3,
+                     HALTED = 3'd4, FAULTED = 3'd5;
+    reg [2:0] state, next_state;
 
-    wire [7:0] decode_control, execute_control;
-    wire [4:0] decode_alu_operation;
-    wire known, register_op, load, store, branch, stop, jump, beq;
-    assign {known, register_op, load, store, branch, stop, jump, beq} = execute_control;
-    instruction_decoder decoder (
-        .instruction(decode_instruction), .control(decode_control),
-        .alu_operation(decode_alu_operation)
-    );
-    wire execute = !reset && !halted && execute_valid;
-    wire memory_op = load || store;
-    wire memory_done = data_pending && data_ready;
-    wire fail = execute && (execute_error || !known || (memory_op && memory_done && data_error));
-    wire finish = execute && (fail || stop);
-    wire redirect = execute && !fail &&
-                    (jump || (beq && alu_zero));
-    wire retire = execute && !finish && (!memory_op || memory_done);
-    wire execute_available = !execute_valid || retire;
-    wire data_hazard_stall;
-    wire cache_miss_stall = (fetch_pending || instruction_request) && !instruction_ready;
-    wire global_stall = data_hazard_stall || cache_miss_stall;
-    wire advance_decode = !reset && !halted && !finish && !redirect &&
-                          execute_available && !global_stall;
-    wire receive = instruction_ready && (fetch_pending || instruction_request);
-    wire accept_response = receive && !discard_response && !halted;
-    wire flush_if_id = finish || redirect;
-    wire flush_id_ex = finish || redirect || (data_hazard_stall && execute_available);
-
-    hazard_unit hazards (
-        .id_valid(decode_valid && !decode_error), .id_instruction(decode_instruction),
-        .ex_write(execute && !execute_error && (register_op || load)),
-        .ex_rd(instruction[18:16]), .stall(data_hazard_stall)
-    );
-
-    // Hold PC and IF/ID during RAW and cache stalls. The miss response is
-    // accepted only once; PC advances on acceptance, not on request issue.
-    assign instruction_request = !reset && !halted && !finish && !redirect &&
-                                 !fetch_pending && !data_hazard_stall &&
-                                 (!decode_valid || execute_available);
-    assign data_request = execute && !execute_error && memory_op && !data_pending;
-    assign data_write = data_request && store;
-    assign register_write = retire && (register_op || load);
-
-    program_counter pc (
-        .clk(clk), .reset(reset),
-        .advance(redirect || (accept_response && !finish)),
-        .jump(redirect), .target(instruction[12:0]), .address(instruction_address)
-    );
-
-    // IF/ID: instruction and its PC. The register file is read in Decode.
-    pipeline_reg #(.WIDTH(38)) if_id (
-        .clk(clk), .reset(reset), .flush(flush_if_id),
-        .enable(accept_response || advance_decode), .valid_in(accept_response),
-        .data_in({instruction_error, fetch_pending ? pending_address : instruction_address,
-                  instruction_data}),
-        .valid(decode_valid), .data_out({decode_error, decode_address, decode_instruction})
-    );
-
-    // ID/EX: decoded control, instruction, PC and BOTH captured operands.
-    // A retiring EX instruction is replaced by a bubble during a RAW stall;
-    // it must not execute again while IF/ID is held.
-    pipeline_reg #(.WIDTH(83)) id_ex (
-        .clk(clk), .reset(reset), .flush(flush_id_ex),
-        .enable(!halted && execute_available), .valid_in(advance_decode && decode_valid),
-        .data_in({decode_error, decode_address, decode_instruction, decode_left, decode_right,
-                  decode_control, decode_alu_operation}),
-        .valid(execute_valid),
-        .data_out({execute_error, execution_address, instruction, execute_left, execute_right,
-                   execute_control, execute_alu_operation})
-    );
+    assign halted = (state == HALTED || state == FAULTED);
+    assign fault = (state == FAULTED);
 
     always @(posedge clk) begin
-        if (reset) begin
-            halted <= 1'b0;
-            fault <= 1'b0;
-            fetch_pending <= 1'b0;
-            discard_response <= 1'b0;
-            pending_address <= 13'h0000;
-            data_pending <= 1'b0;
-        end else begin
-            if (finish) begin
-                halted <= 1'b1;
-                fault <= fail;
-            end
-            if (instruction_request && !instruction_ready) begin
-                fetch_pending <= 1'b1;
-                pending_address <= instruction_address;
-            end
-            if (receive) begin
-                fetch_pending <= 1'b0;
-                discard_response <= 1'b0;
-            end else if ((finish || redirect) && fetch_pending) begin
-                // Complete and discard a wrong-path refill before reusing fetch.
-                discard_response <= 1'b1;
-            end
-            if (data_request)
-                data_pending <= 1'b1;
-            else if (memory_done)
-                data_pending <= 1'b0;
+        if (reset)
+            state <= FETCH;
+        else
+            state <= next_state;
+    end
+
+    always @* begin
+        next_state = state;
+        instruction_request = 1'b0;
+        capture_instruction = 1'b0;
+        data_request = 1'b0;
+        data_write = 1'b0;
+        register_write = 1'b0;
+        advance_pc = 1'b0;
+        jump_pc = 1'b0;
+
+        if (!reset) begin
+            case (state)
+                FETCH: begin
+                    instruction_request = 1'b1;
+                    next_state = WAIT_INSTRUCTION;
+                end
+                WAIT_INSTRUCTION: begin
+                    if (instruction_ready) begin
+                        capture_instruction = !instruction_error;
+                        next_state = instruction_error ? FAULTED : EXECUTE;
+                    end
+                end
+                EXECUTE: begin
+                    case (opcode)
+                        `OP_ADD, `OP_SUB, `OP_AND, `OP_OR, `OP_XOR,
+                        `OP_NOT, `OP_SHL, `OP_SHR, `OP_LDI, `OP_LANE_SHIFT: begin
+                            register_write = 1'b1;
+                            advance_pc = 1'b1;
+                            next_state = FETCH;
+                        end
+                        `OP_LOAD, `OP_STORE: begin
+                            data_request = 1'b1;
+                            data_write = (opcode == `OP_STORE);
+                            next_state = WAIT_DATA;
+                        end
+                        `OP_NOP, `OP_BEQ, `OP_JUMP: begin
+                            advance_pc = 1'b1;
+                            jump_pc = (opcode == `OP_JUMP) ||
+                                      ((opcode == `OP_BEQ) && alu_zero);
+                            next_state = FETCH;
+                        end
+                        `OP_HALT: next_state = HALTED;
+                        default: next_state = FAULTED;
+                    endcase
+                end
+                WAIT_DATA: begin
+                    if (data_ready) begin
+                        if (data_error) begin
+                            next_state = FAULTED;
+                        end else begin
+                            register_write = (opcode == `OP_LOAD);
+                            advance_pc = 1'b1;
+                            next_state = FETCH;
+                        end
+                    end
+                end
+                HALTED, FAULTED: begin end
+                default: next_state = FAULTED;
+            endcase
         end
     end
 endmodule

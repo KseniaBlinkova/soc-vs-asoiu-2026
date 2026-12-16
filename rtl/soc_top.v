@@ -3,8 +3,7 @@
 
 module soc_top #(
     parameter PROGRAM_FILE = "programs/reverse.bin",
-    parameter DATA_FILE = "programs/reverse_ram.bin",
-    parameter ROM_LATENCY = 3
+    parameter DATA_FILE = "programs/reverse_ram.bin"
 ) (
     input wire clk,
     input wire reset,
@@ -26,12 +25,6 @@ module soc_top #(
     wire [23:0] instruction_data;
     wire [12:0] execution_address;
 
-    wire rom_request;
-    wire [12:0] rom_address;
-    wire rom_ready;
-    wire rom_error;
-    wire [23:0] rom_data;
-
     wire data_request;
     wire data_write;
     wire [15:0] data_address;
@@ -50,24 +43,12 @@ module soc_top #(
         .data_error(data_error), .data_read_value(data_read_value)
     );
 
-    generate
-        begin : cached
-            instruction_cache cache (
-                .clk(clk), .reset(reset), .request(instruction_request), .address(instruction_address),
-                .ready(instruction_ready), .error(instruction_error), .data(instruction_data),
-                .rom_request(rom_request), .rom_address(rom_address),
-                .rom_ready(rom_ready), .rom_error(rom_error), .rom_data(rom_data)
-            );
-        end
-    endgenerate
-
     memory_top #(
-        .PROGRAM_FILE(PROGRAM_FILE), .DATA_FILE(DATA_FILE),
-        .ROM_LATENCY(ROM_LATENCY)
+        .PROGRAM_FILE(PROGRAM_FILE), .DATA_FILE(DATA_FILE)
     ) memory (
         .clk(clk), .reset(reset),
-        .instruction_request(rom_request), .instruction_address(rom_address),
-        .instruction_ready(rom_ready), .instruction_error(rom_error), .instruction_data(rom_data),
+        .instruction_request(instruction_request), .instruction_address(instruction_address),
+        .instruction_ready(instruction_ready), .instruction_error(instruction_error), .instruction_data(instruction_data),
         .data_request(data_request), .data_write(data_write), .data_address(data_address),
         .data_write_value(data_write_value), .data_ready(data_ready),
         .data_error(data_error), .data_read_value(data_read_value),

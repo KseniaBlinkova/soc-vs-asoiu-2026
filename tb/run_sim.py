@@ -9,7 +9,7 @@ from cocotb_tools.runner import get_results, get_runner
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("program", choices=("reaction", "racing", "pipeline", "reverse"))
+    parser.add_argument("program", choices=("reaction", "racing", "control", "reverse"))
     display = parser.add_mutually_exclusive_group()
     display.add_argument("--interactive", action="store_true")
     display.add_argument("--gui", action="store_true")
@@ -17,8 +17,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.stress and args.program != "racing":
         parser.error("--stress is only available for racing")
-    if (args.interactive or args.gui) and args.program == "pipeline":
-        parser.error("pipeline firmware is for automated tests")
+    if (args.interactive or args.gui) and args.program == "control":
+        parser.error("control firmware is for automated tests")
     if args.program == "reverse" and not args.gui:
         parser.error("use --gui for the reverse demo or make test for its automated test")
     if args.interactive and not sys.stdin.isatty():
@@ -35,7 +35,10 @@ if __name__ == "__main__":
     mode = "gui" if args.gui else "demo" if args.interactive else "stress" if args.stress else "sim"
     build_dir = root / "build" / f"{args.program}_{mode}"
     parameters = {"PROGRAM_FILE": f'"build/{args.program}.bin"', "DATA_FILE": '""'}
-    if args.program == "reverse":
+    if args.program == "control":
+        parameters = {"PROGRAM_FILE": '""', "DATA_FILE": '""'}
+        test_module = "control_tb"
+    elif args.program == "reverse":
         parameters = {"PROGRAM_FILE": '"programs/reverse.bin"',
                       "DATA_FILE": '"programs/reverse_ram.bin"'}
         test_module = "gui_reverse"
