@@ -67,19 +67,18 @@ module audit_tb;
 reg clk=0; reg reset=1; integer i; integer cycles=0; reg [2047:0] filename;
 always #5 clk=~clk;
 '''
-for mode in (0,1):tb+=f'soc_top #(.PIPELINED({mode}), .PROGRAM_FILE(""), .DATA_FILE("")) d{mode} ({ports});\n'
+tb+=f'soc_top #(.PROGRAM_FILE(""), .DATA_FILE("")) dut ({ports});\n'
 tb+='''initial begin
 if (!$value$plusargs("image=%s",filename)) $fatal;
 #1;
-$readmemb(filename,d0.memory.rom); $readmemb(filename,d1.memory.rom);
+$readmemb(filename,dut.memory.rom);
 repeat(2) @(negedge clk); reset=0;
-while (!(d0.halted && d1.halted) && cycles<20000) begin @(negedge clk); cycles=cycles+1; end
+while (!dut.halted && cycles<20000) begin @(negedge clk); cycles=cycles+1; end
 if (cycles==20000) $fatal(1,"timeout");
 '''
-for mode in (0,1):
- tb+=f'$display("STATE {mode} %d %d %d %d %h %d %d",d{mode}.fault,d{mode}.cpu.execution_address,d{mode}.reaction_led,d{mode}.reaction_result,d{mode}.matrix_pixels,d{mode}.race_score,d{mode}.race_over);\n'
- tb+=f'for(i=1;i<8;i=i+1) $display("REG {mode} %d %d",i,d{mode}.cpu.rf.registers[i]);\n'
- tb+=f'for(i=0;i<1024;i=i+1) $display("RAM {mode} %d %d",i,d{mode}.memory.ram[i]);\n'
+tb+='$display("STATE %d %d %d %d %h %d %d",dut.fault,dut.cpu.execution_address,dut.reaction_led,dut.reaction_result,dut.matrix_pixels,dut.race_score,dut.race_over);\n'
+tb+='for(i=1;i<8;i=i+1) $display("REG %d %d",i,dut.cpu.rf.registers[i]);\n'
+tb+='for(i=0;i<1024;i=i+1) $display("RAM %d %d",i,dut.memory.ram[i]);\n'
 tb+='$finish; end\nendmodule\n'
 (out/'audit_tb.v').write_text(tb)
 subprocess.run([shutil.which('iverilog') or 'iverilog','-g2005','-Wall','-I','rtl','-s','audit_tb','-o',str(out/'audit.vvp'),*[str(p) for p in sorted((root/'rtl').glob('*.v'))],str(out/'audit_tb.v')],check=True)
@@ -116,20 +115,19 @@ for seed in range(160):
  expected=reference(words)
  image=out/'image.bin'; image.write_text('\n'.join(f'{w:024b}' for w in words)+'\n')
  result=subprocess.run([shutil.which('vvp') or 'vvp',str(out/'audit.vvp'),f'+image={image}'],check=True,capture_output=True,text=True)
- for mode in (0,1):
-  regs=[0]*8;ram=[0]*1024; state=None
-  for line in result.stdout.splitlines():
-   p=line.split()
-   if len(p)>1 and p[0] in ('STATE','REG','RAM') and int(p[1])==mode:
-    if p[0]=='STATE':state=[int(x,16 if i==4 else 10) for i,x in enumerate(p[2:])]
-    elif p[0]=='REG':regs[int(p[2])]=int(p[3])
-    else:ram[int(p[2])]=int(p[3])
-  actual=(regs,ram,*state)
-  if actual!=expected:
-   (out/'failed.bin').write_text(image.read_text())
-   print('FAIL seed',seed,'mode',mode)
-   for i,(a,e) in enumerate(zip(actual,expected)):
-    if a!=e:print('field',i,'actual',a,'expected',e)
-   raise SystemExit(1)
-print('PASS: 160 generated programs × 2 CPU modes match independent ISA interpreter')
+ regs=[0]*8;ram=[0]*1024; state=None
+ for line in result.stdout.splitlines():
+  p=line.split()
+  if p and p[0] in ('STATE','REG','RAM'):
+   if p[0]=='STATE':state=[int(x,16 if i==4 else 10) for i,x in enumerate(p[1:])]
+   elif p[0]=='REG':regs[int(p[1])]=int(p[2])
+   else:ram[int(p[1])]=int(p[2])
+ actual=(regs,ram,*state)
+ if actual!=expected:
+  (out/'failed.bin').write_text(image.read_text())
+  print('FAIL seed',seed)
+  for i,(a,e) in enumerate(zip(actual,expected)):
+   if a!=e:print('field',i,'actual',a,'expected',e)
+  raise SystemExit(1)
+print('PASS: 160 generated programs match independent ISA interpreter')
 print('Covered all 16 opcodes, R0, ALU dependencies, branches, cache loops, signed addresses, MMIO, atomic frames, HALT and seven fault paths.')

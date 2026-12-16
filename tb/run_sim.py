@@ -37,7 +37,7 @@ if __name__ == "__main__":
     parameters = {"PROGRAM_FILE": f'"build/{args.program}.bin"', "DATA_FILE": '""'}
     if args.program == "reverse":
         parameters = {"PROGRAM_FILE": '"programs/reverse.bin"',
-                      "DATA_FILE": '"programs/reverse_ram.bin"', "PIPELINED": 0}
+                      "DATA_FILE": '"programs/reverse_ram.bin"'}
         test_module = "gui_reverse"
     elif args.gui:
         test_module = "gui_demo"

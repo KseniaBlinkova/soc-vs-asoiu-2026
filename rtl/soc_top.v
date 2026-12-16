@@ -4,7 +4,6 @@
 module soc_top #(
     parameter PROGRAM_FILE = "programs/reverse.bin",
     parameter DATA_FILE = "programs/reverse_ram.bin",
-    parameter PIPELINED = 1,
     parameter ROM_LATENCY = 3
 ) (
     input wire clk,
@@ -41,7 +40,7 @@ module soc_top #(
     wire data_error;
     wire [15:0] data_read_value;
 
-    cpu_core #(.PIPELINED(PIPELINED)) cpu (
+    cpu_core cpu (
         .clk(clk), .reset(reset), .halted(halted), .fault(fault), .execution_address(execution_address),
         .instruction_request(instruction_request), .instruction_address(instruction_address),
         .instruction_ready(instruction_ready), .instruction_error(instruction_error),
@@ -52,25 +51,19 @@ module soc_top #(
     );
 
     generate
-        if (PIPELINED) begin : cached
+        begin : cached
             instruction_cache cache (
                 .clk(clk), .reset(reset), .request(instruction_request), .address(instruction_address),
                 .ready(instruction_ready), .error(instruction_error), .data(instruction_data),
                 .rom_request(rom_request), .rom_address(rom_address),
                 .rom_ready(rom_ready), .rom_error(rom_error), .rom_data(rom_data)
             );
-        end else begin : uncached
-            assign rom_request = instruction_request;
-            assign rom_address = instruction_address;
-            assign instruction_ready = rom_ready;
-            assign instruction_error = rom_error;
-            assign instruction_data = rom_data;
         end
     endgenerate
 
     memory_top #(
         .PROGRAM_FILE(PROGRAM_FILE), .DATA_FILE(DATA_FILE),
-        .ROM_LATENCY(PIPELINED ? ROM_LATENCY : 1)
+        .ROM_LATENCY(ROM_LATENCY)
     ) memory (
         .clk(clk), .reset(reset),
         .instruction_request(rom_request), .instruction_address(rom_address),

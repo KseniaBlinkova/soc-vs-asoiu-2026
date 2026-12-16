@@ -10,7 +10,7 @@
 | --- | --- |
 | Вариант курсовой: №4 / №19 / №7 | Реверс 16 слов на месте; Reaction Timer; Racing. Подтверждено MD5-генератором `generate_kursovik`. |
 | Аппаратная часть на Verilog | `rtl/`; Python используется для ассемблера, тестов, клавиатуры и отображения. Правила игры выполняются прошивкой. |
-| Модульность и обязательные узлы | `alu`, `register_file`, `control_unit` (FSM), `program_counter`, `memory_top`, `cpu_core`, `soc_top`. |
+| Модульность и обязательные узлы | `alu`, `register_file`, `control_unit`, `program_counter`, `memory_top`, `cpu_core`, `soc_top`. |
 | ISA и карта ROM/RAM/MMIO | [ISA.md](ISA.md); ADD, SUB, AND, OR, XOR, NOT, LOAD, STORE, JUMP, BEQ и дополнительные команды. |
 | Ручной код и начальные данные RAM через `$readmemb` | `programs/reverse.bin`, `programs/reverse_ram.bin`; `tb/reverse_tb.v` проверяет все 16 слов, обращения и границы массива. |
 | Ассемблер: метки, комментарии, выражения, машинный образ | Два прохода `assembler.py`; константы `.equ`, выражения, вперёд заданные метки, диагностика ошибок и границ. Четыре группы тестов в `tb/test_assembler.py`. |

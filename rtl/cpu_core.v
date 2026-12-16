@@ -2,9 +2,7 @@
 `default_nettype none
 `include "opcodes.vh"
 
-module cpu_core #(
-    parameter PIPELINED = 1
-) (
+module cpu_core (
     input wire clk,
     input wire reset,
     output wire halted,
@@ -50,8 +48,8 @@ module cpu_core #(
     assign data_write_value = operand_a_or_c;
 
     generate
-        if (PIPELINED) begin : pipeline
-            pipeline_control control (
+        begin : pipeline
+            control_unit control (
                 .clk(clk), .reset(reset), .alu_zero(alu_zero),
                 .decode_left(register_left), .decode_right(register_right),
                 .decode_instruction(read_instruction),
@@ -63,41 +61,6 @@ module cpu_core #(
                 .execution_address(execution_address),
                 .data_ready(data_ready), .data_error(data_error),
                 .data_request(data_request), .data_write(data_write), .register_write(register_write),
-                .halted(halted), .fault(fault)
-            );
-        end else begin : multicycle
-            reg [23:0] instruction_register;
-            wire capture_instruction;
-            wire advance_pc;
-            wire jump_pc;
-
-            assign instruction = instruction_register;
-            assign read_instruction = instruction_register;
-            assign alu_operation = is_memory ? `OP_ADD :
-                                   (opcode == `OP_BEQ ? `OP_SUB : opcode);
-            assign operand_b = register_left;
-            assign operand_a_or_c = register_right;
-            assign execution_address = instruction_address;
-
-            always @(posedge clk) begin
-                if (reset)
-                    instruction_register <= 24'h000000;
-                else if (capture_instruction)
-                    instruction_register <= instruction_data;
-            end
-
-            program_counter pc (
-                .clk(clk), .reset(reset), .advance(advance_pc), .jump(jump_pc),
-                .target(instruction[12:0]), .address(instruction_address)
-            );
-
-            control_unit control (
-                .clk(clk), .reset(reset), .opcode(opcode), .alu_zero(alu_zero),
-                .instruction_ready(instruction_ready), .instruction_error(instruction_error),
-                .data_ready(data_ready), .data_error(data_error),
-                .instruction_request(instruction_request), .capture_instruction(capture_instruction),
-                .data_request(data_request), .data_write(data_write),
-                .register_write(register_write), .advance_pc(advance_pc), .jump_pc(jump_pc),
                 .halted(halted), .fault(fault)
             );
         end
