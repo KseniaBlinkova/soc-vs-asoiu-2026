@@ -1,9 +1,11 @@
 mkdir -p build
-PATH="/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/bin:$PATH" iverilog -g2005 -Wall -I rtl -s reverse_tb  -o build/reverse.vvp rtl/alu.v rtl/control_unit.v rtl/cpu_core.v rtl/hazard_unit.v rtl/instruction_cache.v rtl/instruction_decoder.v rtl/memory_top.v rtl/mmio_peripherals.v rtl/pipeline_control.v rtl/pipeline_reg.v rtl/program_counter.v rtl/register_file.v rtl/slow_rom.v rtl/soc_top.v tb/reverse_tb.v
+PATH="/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/bin:$PATH" iverilog -g2005 -Wall -I rtl -s reverse_tb  -o build/reverse.vvp rtl/alu.v rtl/control_unit.v rtl/cpu_core.v rtl/hazard_unit.v rtl/instruction_cache.v rtl/instruction_decoder.v rtl/memory_top.v rtl/mmio_peripherals.v rtl/pipeline_reg.v rtl/program_counter.v rtl/register_file.v rtl/slow_rom.v rtl/soc_top.v tb/reverse_tb.v
+rtl/cpu_core.v:51: warning: Anachronistic use of named begin/end to surround generate schemes.
+rtl/soc_top.v:54: warning: Anachronistic use of named begin/end to surround generate schemes.
 PATH="/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/bin:$PATH" vvp build/reverse.vvp
 VCD info: dumpfile build/reverse.vcd opened for output.
-PASS: reversed 16 words in RAM, 16 reads, 16 writes, 260 cycles
-tb/reverse_tb.v:82: $finish called at 2620000 (1ps)
+PASS: reversed 16 words in RAM, 16 reads, 16 writes, 198 cycles
+tb/reverse_tb.v:81: $finish called at 2000000 (1ps)
 mkdir -p build
 PATH="/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/bin:$PATH" python3 assembler.py programs/reverse.asm -o build/reverse.bin
 PATH="/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/bin:$PATH" python3 tb/check_reverse_image.py programs/reverse.bin build/reverse.bin
@@ -15,19 +17,23 @@ Ran 4 tests in 0.002s
 
 OK
 mkdir -p build
-PATH="/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/bin:$PATH" iverilog -g2005 -Wall -I rtl -s reverse_tb -P 'reverse_tb.PROGRAM_FILE="build/reverse.bin"' -P 'reverse_tb.WAVE_FILE="build/reverse_assembled.vcd"' -P reverse_tb.PIPELINED=1 -o build/reverse_assembled.vvp rtl/alu.v rtl/control_unit.v rtl/cpu_core.v rtl/hazard_unit.v rtl/instruction_cache.v rtl/instruction_decoder.v rtl/memory_top.v rtl/mmio_peripherals.v rtl/pipeline_control.v rtl/pipeline_reg.v rtl/program_counter.v rtl/register_file.v rtl/slow_rom.v rtl/soc_top.v tb/reverse_tb.v
+PATH="/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/bin:$PATH" iverilog -g2005 -Wall -I rtl -s reverse_tb -P 'reverse_tb.PROGRAM_FILE="build/reverse.bin"' -P 'reverse_tb.WAVE_FILE="build/reverse_assembled.vcd"' -o build/reverse_assembled.vvp rtl/alu.v rtl/control_unit.v rtl/cpu_core.v rtl/hazard_unit.v rtl/instruction_cache.v rtl/instruction_decoder.v rtl/memory_top.v rtl/mmio_peripherals.v rtl/pipeline_reg.v rtl/program_counter.v rtl/register_file.v rtl/slow_rom.v rtl/soc_top.v tb/reverse_tb.v
+rtl/cpu_core.v:51: warning: Anachronistic use of named begin/end to surround generate schemes.
+rtl/soc_top.v:54: warning: Anachronistic use of named begin/end to surround generate schemes.
 PATH="/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/bin:$PATH" vvp build/reverse_assembled.vvp
 VCD info: dumpfile build/reverse_assembled.vcd opened for output.
 PASS: reversed 16 words in RAM, 16 reads, 16 writes, 198 cycles
-tb/reverse_tb.v:82: $finish called at 2000000 (1ps)
+tb/reverse_tb.v:81: $finish called at 2000000 (1ps)
 mkdir -p build
 PATH="/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/bin:$PATH" python3 assembler.py programs/reaction.asm -o build/reaction.bin
 PATH="/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/bin:$PATH" python3 tb/run_sim.py reaction
+/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/rtl/cpu_core.v:51: warning: Anachronistic use of named begin/end to surround generate schemes.
+/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/rtl/soc_top.v:54: warning: Anachronistic use of named begin/end to surround generate schemes.
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/Library/Frameworks/Python.framework/Versions/3.14/Python'
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:234  in gpi_load_users                  Running entry func 'initialize' from loaded library '/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/lib/python3.14/site-packages/cocotb/simulator.cpython-314-darwin.so'
      -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:115  in initialize                      Using Python 3.14.6 interpreter at /Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/bin/python3
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
-     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797438616
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797443761
      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/lib/python3.14/site-packages/cocotb
      0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
      0.00ns INFO     cocotb.regression                  Running tests
@@ -38,20 +44,22 @@ PATH="/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/bin:$P
  84180.00ns INFO     cocotb.regression                  ********************************************************************************************************************
                                                         ** TEST                                                        STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
                                                         ********************************************************************************************************************
-                                                        ** reaction_tb.measures_two_rounds_and_ignores_racing_buttons   PASS       35900.00           0.16     229318.48  **
-                                                        ** reaction_tb.rejects_early_press_and_rearms_after_release     PASS       48280.00           0.21     232141.29  **
+                                                        ** reaction_tb.measures_two_rounds_and_ignores_racing_buttons   PASS       35900.00           0.16     229483.70  **
+                                                        ** reaction_tb.rejects_early_press_and_rearms_after_release     PASS       48280.00           0.21     228637.95  **
                                                         ********************************************************************************************************************
-                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0                                            84180.00           0.37     230267.94  **
+                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0                                            84180.00           0.37     228275.95  **
                                                         ********************************************************************************************************************
 FST info: dumpfile /Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/reaction_sim/soc_top.fst opened for output.
 mkdir -p build
 PATH="/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/bin:$PATH" python3 assembler.py tb/pipeline.asm -o build/pipeline.bin
 PATH="/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/bin:$PATH" python3 tb/run_sim.py pipeline
+/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/rtl/cpu_core.v:51: warning: Anachronistic use of named begin/end to surround generate schemes.
+/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/rtl/soc_top.v:54: warning: Anachronistic use of named begin/end to surround generate schemes.
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/Library/Frameworks/Python.framework/Versions/3.14/Python'
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:234  in gpi_load_users                  Running entry func 'initialize' from loaded library '/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/lib/python3.14/site-packages/cocotb/simulator.cpython-314-darwin.so'
      -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:115  in initialize                      Using Python 3.14.6 interpreter at /Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/bin/python3
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
-     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797438617
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797443762
      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/lib/python3.14/site-packages/cocotb
      0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
      0.00ns INFO     cocotb.regression                  Running tests
@@ -63,10 +71,10 @@ PATH="/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/bin:$P
   2640.00ns INFO     cocotb.regression                  *********************************************************************************************************************
                                                         ** TEST                                                         STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
                                                         *********************************************************************************************************************
-                                                        ** pipeline_tb.cache_hits_flush_and_precise_fault                PASS        1310.00           0.01     174385.72  **
-                                                        ** pipeline_tb.decode_operands_raw_bubbles_and_three_cycle_rom   PASS        1330.00           0.01     150419.17  **
+                                                        ** pipeline_tb.cache_hits_flush_and_precise_fault                PASS        1310.00           0.01     165848.14  **
+                                                        ** pipeline_tb.decode_operands_raw_bubbles_and_three_cycle_rom   PASS        1330.00           0.01     149731.22  **
                                                         *********************************************************************************************************************
-                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0                                              2640.00           0.02     155609.97  **
+                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0                                              2640.00           0.02     150992.73  **
                                                         *********************************************************************************************************************
 FST info: dumpfile /Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/pipeline_sim/soc_top.fst opened for output.
 PATH="/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/bin:$PATH" python3 tb/run_cache.py
@@ -76,7 +84,7 @@ PATH="/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/bin:$P
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:234  in gpi_load_users                  Running entry func 'initialize' from loaded library '/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/lib/python3.14/site-packages/cocotb/simulator.cpython-314-darwin.so'
      -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:115  in initialize                      Using Python 3.14.6 interpreter at /Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/bin/python3
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
-     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797438617
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797443763
      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/lib/python3.14/site-packages/cocotb
      0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
      0.00ns INFO     cocotb.regression                  Running tests
@@ -87,20 +95,22 @@ PATH="/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/bin:$P
    760.00ns INFO     cocotb.regression                  ********************************************************************************************************************
                                                         ** TEST                                                        STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
                                                         ********************************************************************************************************************
-                                                        ** cache_tb.fills_both_words_replaces_tags_and_rejects_errors   PASS         650.00           0.00     174375.73  **
-                                                        ** cache_tb.reset_cancels_inflight_refill                       PASS         110.00           0.00     293301.26  **
+                                                        ** cache_tb.fills_both_words_replaces_tags_and_rejects_errors   PASS         650.00           0.00     169219.41  **
+                                                        ** cache_tb.reset_cancels_inflight_refill                       PASS         110.00           0.00     289632.22  **
                                                         ********************************************************************************************************************
-                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0                                              760.00           0.00     161765.43  **
+                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0                                              760.00           0.00     155729.93  **
                                                         ********************************************************************************************************************
 FST info: dumpfile /Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cache_sim/instruction_cache.fst opened for output.
 mkdir -p build
 PATH="/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/bin:$PATH" python3 assembler.py programs/racing.asm -o build/racing.bin
 PATH="/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/bin:$PATH" python3 tb/run_sim.py racing
+/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/rtl/cpu_core.v:51: warning: Anachronistic use of named begin/end to surround generate schemes.
+/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/rtl/soc_top.v:54: warning: Anachronistic use of named begin/end to surround generate schemes.
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/Library/Frameworks/Python.framework/Versions/3.14/Python'
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:234  in gpi_load_users                  Running entry func 'initialize' from loaded library '/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/lib/python3.14/site-packages/cocotb/simulator.cpython-314-darwin.so'
      -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:115  in initialize                      Using Python 3.14.6 interpreter at /Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/bin/python3
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
-     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797438618
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797443763
      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/lib/python3.14/site-packages/cocotb
      0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
      0.00ns INFO     cocotb.regression                  Running tests
@@ -111,31 +121,42 @@ PATH="/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/bin:$P
 1232770.00ns INFO     cocotb.regression                  ***************************************************************************************************************
                                                         ** TEST                                                   STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
                                                         ***************************************************************************************************************
-                                                        ** racing_tb.plays_passes_obstacle_crashes_and_restarts    PASS       61670.00           0.25     249743.94  **
-                                                        ** racing_tb.plays_hundreds_of_frames_with_live_controls   PASS     1171100.00           4.60     254423.77  **
+                                                        ** racing_tb.plays_passes_obstacle_crashes_and_restarts    PASS       61670.00           0.25     250592.63  **
+                                                        ** racing_tb.plays_hundreds_of_frames_with_live_controls   PASS     1171100.00           4.55     257417.99  **
                                                         ***************************************************************************************************************
-                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0                                     1232770.00           4.85     254135.24  **
+                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0                                     1232770.00           4.80     256978.89  **
                                                         ***************************************************************************************************************
 FST info: dumpfile /Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/racing_sim/soc_top.fst opened for output.
 PATH="/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/bin:$PATH" python3 tb/run_sim.py racing --stress
+/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/rtl/cpu_core.v:51: warning: Anachronistic use of named begin/end to surround generate schemes.
+/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/rtl/soc_top.v:54: warning: Anachronistic use of named begin/end to surround generate schemes.
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/Library/Frameworks/Python.framework/Versions/3.14/Python'
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:234  in gpi_load_users                  Running entry func 'initialize' from loaded library '/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/lib/python3.14/site-packages/cocotb/simulator.cpython-314-darwin.so'
      -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:115  in initialize                      Using Python 3.14.6 interpreter at /Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/bin/python3
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
-     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797438624
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797443769
      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/lib/python3.14/site-packages/cocotb
      0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
      0.00ns INFO     cocotb.regression                  Running tests
      0.00ns INFO     cocotb.regression                  running racing_stress.plays_2400_frames_with_bounded_memory (1/1)
-11674060.00ns INFO     cocotb.soc_top                     STRESS: 2400 frames, 798 points, peak RSS MiB [53.015625, 53.015625, 53.015625, 53.015625, 53.015625, 53.015625], growth after 400-frame warmup 0.00 MiB
+11674060.00ns INFO     cocotb.soc_top                     STRESS: 2400 frames, 798 points, peak RSS MiB [52.921875, 52.921875, 52.921875, 52.921875, 52.921875, 52.921875], growth after 400-frame warmup 0.00 MiB
 11674060.00ns INFO     cocotb.regression                  racing_stress.plays_2400_frames_with_bounded_memory passed
 11674060.00ns INFO     cocotb.regression                  *************************************************************************************************************
                                                         ** TEST                                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
                                                         *************************************************************************************************************
-                                                        ** racing_stress.plays_2400_frames_with_bounded_memory   PASS    11674060.00          37.04     315189.38  **
+                                                        ** racing_stress.plays_2400_frames_with_bounded_memory   PASS    11674060.00          36.23     322225.57  **
                                                         *************************************************************************************************************
-                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                                  11674060.00          37.04     315180.90  **
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                                  11674060.00          36.23     322220.03  **
                                                         *************************************************************************************************************
 PATH="/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/bin:$PATH" python3 tb/check_isa.py
-PASS: 160 generated programs × 2 CPU modes match independent ISA interpreter
+/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/rtl/cpu_core.v:51: warning: Anachronistic use of named begin/end to surround generate schemes.
+/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/rtl/soc_top.v:54: warning: Anachronistic use of named begin/end to surround generate schemes.
+PASS: 160 generated programs match independent ISA interpreter
+Covered all 16 opcodes, R0, ALU dependencies, branches, cache loops, signed addresses, MMIO, atomic frames, HALT and seven fault paths.
+
+Final independent ISA check after simplifying the single-core testbench:
+PATH="/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/build/cocotb-env/bin:$PATH" python3 tb/check_isa.py
+/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/rtl/cpu_core.v:51: warning: Anachronistic use of named begin/end to surround generate schemes.
+/Users/kseniablinkova/Desktop/kursach_vs_asoiu/soc/rtl/soc_top.v:54: warning: Anachronistic use of named begin/end to surround generate schemes.
+PASS: 160 generated programs match independent ISA interpreter
 Covered all 16 opcodes, R0, ALU dependencies, branches, cache loops, signed addresses, MMIO, atomic frames, HALT and seven fault paths.

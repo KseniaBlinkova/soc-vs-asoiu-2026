@@ -8,14 +8,12 @@ from tkinter import ttk
 import cocotb
 from cocotb.triggers import Timer
 
-from assembler import OPCODES
 from gui_debug import disassemble
 from gui_window import INK, MUTED, PAPER, RULE, WHITE
 
 
 ADDRESSES = range(0x0010, 0x0020)
 PAIR_COUNT = len(ADDRESSES) // 2
-PHASES = ("Запрос команды", "Приём команды", "Исполнение", "Ответ RAM")
 RUN_INTERVAL = 0.10
 ROM_INK = "#245480"
 ROM_FILL = "#e8f1fb"
@@ -23,7 +21,6 @@ CPU_INK = "#533b93"
 CPU_FILL = "#efeafa"
 RAM_INK = "#276448"
 RAM_FILL = "#e6f2e9"
-STORE_OPCODE = OPCODES["STORE"][0]
 
 
 @dataclass(frozen=True)
@@ -284,66 +281,67 @@ async def reset(dut):
 async def tick(dut):
     dut.clk.value = 0
     await Timer(5, unit="ns")
-
     core = dut.cpu
-    phase = int(core.multicycle.control.state.value)
+    control = core.pipeline.control
+    executing = bool(control.execute_valid.value)
     pc = int(dut.execution_address.value)
-    request_rom = bool(dut.instruction_request.value)
-    capture = bool(core.multicycle.capture_instruction.value)
+    fetch_pc = int(dut.instruction_address.value)
     request_ram = bool(dut.data_request.value)
-    reply_ram = phase == 3 and bool(dut.data_ready.value) and not bool(dut.data_error.value)
-    jump = bool(core.multicycle.jump_pc.value)
+    reply_ram = bool(control.memory_done.value) and not bool(dut.data_error.value)
+    capture = bool(control.accept_response.value)
+    jump = bool(control.redirect.value)
     register = int(core.reg_a.value) if core.register_write.value else None
-    word = None if request_rom else int(core.instruction.value)
+    word = int(core.instruction.value) if executing else None
+    captured_word = int(dut.instruction_data.value) if capture else None
+    raw_stall = bool(control.data_hazard_stall.value)
+    cache_stall = bool(control.cache_miss_stall.value)
+    access = None
+    write = bool(dut.data_write.value) if request_ram else bool(control.store.value)
     if request_ram or reply_ram:
         address = int(dut.data_address.value)
-        write = word >> 19 == STORE_OPCODE
-        if write:
-            value = int(dut.data_write_value.value)
+        value = int(dut.data_write_value.value) if write else int(dut.data_read_value.value)
+        access = RamAccess(address, value, write)
 
     dut.clk.value = 1
     await Timer(5, unit="ns")
-    next_pc = int(dut.execution_address.value)
-    flow, access = "", None
-
+    next_pc = int(dut.instruction_address.value)
+    flow = ""
+    phase = "Конвейер: Fetch / Decode / Execute"
     if bool(dut.fault.value):
-        message = f"Процессор остановился с ошибкой на команде по адресу 0x{pc:04X}."
-    elif request_rom:
-        word = int(dut.instruction_data.value)
-        flow = "rom_request"
-        message = f"Процессор отправил адрес 0x{pc:04X}. ROM выставила команду на выход."
-    elif capture:
-        word = int(core.instruction.value)
-        flow = "rom_reply"
-        message = f"Процессор принял из ROM команду {disassemble(word)}."
+        message = f"Процессор остановился с ошибкой на команде 0x{pc:04X}."
     elif request_ram:
         flow = "ram_request"
         if write:
-            message = f"Процессор записал {value} в RAM[0x{address:04X}]."
+            message = f"Записано {access.value} в RAM[0x{access.address:04X}]."
         else:
-            value = int(dut.data_read_value.value)
-            message = f"Процессор запросил RAM[0x{address:04X}]. RAM выставила число {value} на выход."
-        access = RamAccess(address, value, write)
+            message = f"Отправлен запрос чтения RAM[0x{access.address:04X}]."
     elif reply_ram:
         flow = "ram_reply"
         if write:
-            message = "RAM подтвердила запись. Процессор перешёл к следующей команде."
+            message = "RAM подтвердила запись."
         else:
-            value = int(dut.data_read_value.value) if register == 0 else int(core.rf.registers[register].value)
-            message = f"Процессор принял из RAM число {value} и сохранил его в R{register}."
-        access = RamAccess(address, value, write)
+            message = f"Из RAM получено {access.value}; результат записан в R{register}."
     elif bool(dut.halted.value):
-        message = "Процессор выполнил HALT. Перевёрнутый массив находится в RAM."
+        message = "Выполнена HALT. Перевёрнутый массив находится в RAM."
     elif register:
         value = int(core.rf.registers[register].value)
-        text = f"0x{value:04X}" if register in (1, 2) else str(value)
-        message = f"Процессор выполнил {disassemble(word)}. Теперь R{register} = {text}."
+        message = f"Выполнена {disassemble(word)}. R{register} = 0x{value:04X}."
     elif jump:
-        message = f"Процессор выполнил {disassemble(word)} и перешёл к ROM[0x{next_pc:04X}]."
+        message = f"Выполнен переход к ROM[0x{next_pc:04X}]. Младшие команды отменены."
+    elif raw_stall:
+        message = "RAW Stall: PC и IF/ID удерживаются до записи результата старшей команды."
+    elif capture:
+        flow = "rom_reply"
+        pc = fetch_pc
+        word = captured_word
+        message = f"Из кэша принята {disassemble(word)} по адресу 0x{pc:04X}."
+    elif cache_stall:
+        flow = "rom_request"
+        pc = fetch_pc
+        message = f"Промах кэша: подкачивается блок ROM для адреса 0x{pc:04X}."
     else:
-        message = f"Процессор выполнил {disassemble(word)}. Следующая команда в ROM[0x{next_pc:04X}]."
-
-    return ClockStep(PHASES[phase], pc, next_pc, word, message, flow, access, register)
+        message = "Конвейер передаёт команду и операнды на следующую стадию."
+    return ClockStep(phase, pc, next_pc, word, message, flow, access, register)
 
 
 @cocotb.test()

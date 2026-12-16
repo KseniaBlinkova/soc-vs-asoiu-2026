@@ -48,44 +48,39 @@ Parsing Verilog input from `/workspace/rtl/mmio_peripherals.v' to AST representa
 Storing AST representation for module `$abstract\mmio_peripherals'.
 Successfully finished Verilog frontend.
 
-9. Executing Verilog-2005 frontend: /workspace/rtl/pipeline_control.v
-Parsing Verilog input from `/workspace/rtl/pipeline_control.v' to AST representation.
-Storing AST representation for module `$abstract\pipeline_control'.
-Successfully finished Verilog frontend.
-
-10. Executing Verilog-2005 frontend: /workspace/rtl/pipeline_reg.v
+9. Executing Verilog-2005 frontend: /workspace/rtl/pipeline_reg.v
 Parsing Verilog input from `/workspace/rtl/pipeline_reg.v' to AST representation.
 Storing AST representation for module `$abstract\pipeline_reg'.
 Successfully finished Verilog frontend.
 
-11. Executing Verilog-2005 frontend: /workspace/rtl/program_counter.v
+10. Executing Verilog-2005 frontend: /workspace/rtl/program_counter.v
 Parsing Verilog input from `/workspace/rtl/program_counter.v' to AST representation.
 Storing AST representation for module `$abstract\program_counter'.
 Successfully finished Verilog frontend.
 
-12. Executing Verilog-2005 frontend: /workspace/rtl/register_file.v
+11. Executing Verilog-2005 frontend: /workspace/rtl/register_file.v
 Parsing Verilog input from `/workspace/rtl/register_file.v' to AST representation.
 Storing AST representation for module `$abstract\register_file'.
 Successfully finished Verilog frontend.
 
-13. Executing Verilog-2005 frontend: /workspace/rtl/slow_rom.v
+12. Executing Verilog-2005 frontend: /workspace/rtl/slow_rom.v
 Parsing Verilog input from `/workspace/rtl/slow_rom.v' to AST representation.
 Storing AST representation for module `$abstract\slow_rom'.
 Successfully finished Verilog frontend.
 
-14. Executing Verilog-2005 frontend: /workspace/rtl/soc_top.v
+13. Executing Verilog-2005 frontend: /workspace/rtl/soc_top.v
 Parsing Verilog input from `/workspace/rtl/soc_top.v' to AST representation.
 Storing AST representation for module `$abstract\soc_top'.
 Successfully finished Verilog frontend.
 
-15. Executing Verilog-2005 frontend: /workspace/synth/soc_racing.v
+14. Executing Verilog-2005 frontend: /workspace/synth/soc_racing.v
 Parsing Verilog input from `/workspace/synth/soc_racing.v' to AST representation.
 Storing AST representation for module `$abstract\soc_racing'.
 Successfully finished Verilog frontend.
 
-16. Executing SYNTH_ICE40 pass.
+15. Executing SYNTH_ICE40 pass.
 
-16.1. Executing Verilog-2005 frontend: /share/ice40/cells_sim.v
+15.1. Executing Verilog-2005 frontend: /share/ice40/cells_sim.v
 Parsing Verilog input from `/share/ice40/cells_sim.v' to AST representation.
 Generating RTLIL representation for module `\SB_IO'.
 Generating RTLIL representation for module `\SB_GB_IO'.
@@ -139,106 +134,104 @@ Generating RTLIL representation for module `\SB_MAC16'.
 Generating RTLIL representation for module `\ICESTORM_RAM'.
 Successfully finished Verilog frontend.
 
-16.2. Executing HIERARCHY pass (managing design hierarchy).
+15.2. Executing HIERARCHY pass (managing design hierarchy).
 
-16.3. Executing AST frontend in derive mode using pre-parsed AST for module `\soc_racing'.
+15.3. Executing AST frontend in derive mode using pre-parsed AST for module `\soc_racing'.
 Generating RTLIL representation for module `\soc_racing'.
 
-16.3.1. Analyzing design hierarchy..
+15.3.1. Analyzing design hierarchy..
 Top module:  \soc_racing
 Parameter \PROGRAM_FILE = 216'001011110111011101101111011100100110101101110011011100000110000101100011011001010010111101100010011101010110100101101100011001000010111101110010011000010110001101101001011011100110011100101110011000100110100101101110
 Parameter \DATA_FILE = { }
 
-16.3.2. Executing AST frontend in derive mode using pre-parsed AST for module `\soc_top'.
+15.3.2. Executing AST frontend in derive mode using pre-parsed AST for module `\soc_top'.
 Parameter \PROGRAM_FILE = 216'001011110111011101101111011100100110101101110011011100000110000101100011011001010010111101100010011101010110100101101100011001000010111101110010011000010110001101101001011011100110011100101110011000100110100101101110
 Parameter \DATA_FILE = { }
 Generating RTLIL representation for module `$paramod$e60d9148b9717aacf4e790249ce6b4e16b469399\soc_top'.
 
-16.3.3. Analyzing design hierarchy..
+15.3.3. Analyzing design hierarchy..
 Top module:  \soc_racing
 Used module:     $paramod$e60d9148b9717aacf4e790249ce6b4e16b469399\soc_top
 
-16.3.4. Executing AST frontend in derive mode using pre-parsed AST for module `\instruction_cache'.
+15.3.4. Executing AST frontend in derive mode using pre-parsed AST for module `\instruction_cache'.
 Generating RTLIL representation for module `\instruction_cache'.
 Parameter \PROGRAM_FILE = 216'001011110111011101101111011100100110101101110011011100000110000101100011011001010010111101100010011101010110100101101100011001000010111101110010011000010110001101101001011011100110011100101110011000100110100101101110
 Parameter \DATA_FILE = { }
 Parameter \ROM_LATENCY = 3
 
-16.3.5. Executing AST frontend in derive mode using pre-parsed AST for module `\memory_top'.
+15.3.5. Executing AST frontend in derive mode using pre-parsed AST for module `\memory_top'.
 Parameter \PROGRAM_FILE = 216'001011110111011101101111011100100110101101110011011100000110000101100011011001010010111101100010011101010110100101101100011001000010111101110010011000010110001101101001011011100110011100101110011000100110100101101110
 Parameter \DATA_FILE = { }
 Parameter \ROM_LATENCY = 3
 Generating RTLIL representation for module `$paramod$4cbef7b1cb8ab06b00658dfca8cfd7980b8462b1\memory_top'.
-Parameter \PIPELINED = 1
 
-16.3.6. Executing AST frontend in derive mode using pre-parsed AST for module `\cpu_core'.
-Parameter \PIPELINED = 1
-Generating RTLIL representation for module `$paramod\cpu_core\PIPELINED=s32'00000000000000000000000000000001'.
+15.3.6. Executing AST frontend in derive mode using pre-parsed AST for module `\cpu_core'.
+Generating RTLIL representation for module `\cpu_core'.
 
-16.3.7. Analyzing design hierarchy..
+15.3.7. Analyzing design hierarchy..
 Top module:  \soc_racing
 Used module:     $paramod$e60d9148b9717aacf4e790249ce6b4e16b469399\soc_top
 Used module:         \instruction_cache
 Used module:         $paramod$4cbef7b1cb8ab06b00658dfca8cfd7980b8462b1\memory_top
-Used module:         $paramod\cpu_core\PIPELINED=s32'00000000000000000000000000000001
+Used module:         \cpu_core
 
-16.3.8. Executing AST frontend in derive mode using pre-parsed AST for module `\mmio_peripherals'.
+15.3.8. Executing AST frontend in derive mode using pre-parsed AST for module `\control_unit'.
+Generating RTLIL representation for module `\control_unit'.
+
+15.3.9. Executing AST frontend in derive mode using pre-parsed AST for module `\alu'.
+Generating RTLIL representation for module `\alu'.
+
+15.3.10. Executing AST frontend in derive mode using pre-parsed AST for module `\register_file'.
+Generating RTLIL representation for module `\register_file'.
+
+15.3.11. Executing AST frontend in derive mode using pre-parsed AST for module `\mmio_peripherals'.
 Generating RTLIL representation for module `\mmio_peripherals'.
 Parameter \LATENCY = 3
 
-16.3.9. Executing AST frontend in derive mode using pre-parsed AST for module `\slow_rom'.
+15.3.12. Executing AST frontend in derive mode using pre-parsed AST for module `\slow_rom'.
 Parameter \LATENCY = 3
 Generating RTLIL representation for module `$paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011'.
 
-16.3.10. Executing AST frontend in derive mode using pre-parsed AST for module `\pipeline_control'.
-Generating RTLIL representation for module `\pipeline_control'.
-
-16.3.11. Executing AST frontend in derive mode using pre-parsed AST for module `\alu'.
-Generating RTLIL representation for module `\alu'.
-
-16.3.12. Executing AST frontend in derive mode using pre-parsed AST for module `\register_file'.
-Generating RTLIL representation for module `\register_file'.
-
-16.3.13. Analyzing design hierarchy..
+15.3.13. Analyzing design hierarchy..
 Top module:  \soc_racing
 Used module:     $paramod$e60d9148b9717aacf4e790249ce6b4e16b469399\soc_top
 Used module:         \instruction_cache
 Used module:         $paramod$4cbef7b1cb8ab06b00658dfca8cfd7980b8462b1\memory_top
 Used module:             \mmio_peripherals
 Used module:             $paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011
-Used module:         $paramod\cpu_core\PIPELINED=s32'00000000000000000000000000000001
-Used module:             \pipeline_control
+Used module:         \cpu_core
+Used module:             \control_unit
 Used module:             \alu
 Used module:             \register_file
 Parameter \WIDTH = 83
 
-16.3.14. Executing AST frontend in derive mode using pre-parsed AST for module `\pipeline_reg'.
+15.3.14. Executing AST frontend in derive mode using pre-parsed AST for module `\pipeline_reg'.
 Parameter \WIDTH = 83
 Generating RTLIL representation for module `$paramod\pipeline_reg\WIDTH=s32'00000000000000000000000001010011'.
 Parameter \WIDTH = 38
 
-16.3.15. Executing AST frontend in derive mode using pre-parsed AST for module `\pipeline_reg'.
+15.3.15. Executing AST frontend in derive mode using pre-parsed AST for module `\pipeline_reg'.
 Parameter \WIDTH = 38
 Generating RTLIL representation for module `$paramod\pipeline_reg\WIDTH=s32'00000000000000000000000000100110'.
 
-16.3.16. Executing AST frontend in derive mode using pre-parsed AST for module `\program_counter'.
+15.3.16. Executing AST frontend in derive mode using pre-parsed AST for module `\program_counter'.
 Generating RTLIL representation for module `\program_counter'.
 
-16.3.17. Executing AST frontend in derive mode using pre-parsed AST for module `\hazard_unit'.
+15.3.17. Executing AST frontend in derive mode using pre-parsed AST for module `\hazard_unit'.
 Generating RTLIL representation for module `\hazard_unit'.
 
-16.3.18. Executing AST frontend in derive mode using pre-parsed AST for module `\instruction_decoder'.
+15.3.18. Executing AST frontend in derive mode using pre-parsed AST for module `\instruction_decoder'.
 Generating RTLIL representation for module `\instruction_decoder'.
 
-16.3.19. Analyzing design hierarchy..
+15.3.19. Analyzing design hierarchy..
 Top module:  \soc_racing
 Used module:     $paramod$e60d9148b9717aacf4e790249ce6b4e16b469399\soc_top
 Used module:         \instruction_cache
 Used module:         $paramod$4cbef7b1cb8ab06b00658dfca8cfd7980b8462b1\memory_top
 Used module:             \mmio_peripherals
 Used module:             $paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011
-Used module:         $paramod\cpu_core\PIPELINED=s32'00000000000000000000000000000001
-Used module:             \pipeline_control
+Used module:         \cpu_core
+Used module:             \control_unit
 Used module:                 $paramod\pipeline_reg\WIDTH=s32'00000000000000000000000001010011
 Used module:                 $paramod\pipeline_reg\WIDTH=s32'00000000000000000000000000100110
 Used module:                 \program_counter
@@ -247,15 +240,15 @@ Used module:                 \instruction_decoder
 Used module:             \alu
 Used module:             \register_file
 
-16.3.20. Analyzing design hierarchy..
+15.3.20. Analyzing design hierarchy..
 Top module:  \soc_racing
 Used module:     $paramod$e60d9148b9717aacf4e790249ce6b4e16b469399\soc_top
 Used module:         \instruction_cache
 Used module:         $paramod$4cbef7b1cb8ab06b00658dfca8cfd7980b8462b1\memory_top
 Used module:             \mmio_peripherals
 Used module:             $paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011
-Used module:         $paramod\cpu_core\PIPELINED=s32'00000000000000000000000000000001
-Used module:             \pipeline_control
+Used module:         \cpu_core
+Used module:             \control_unit
 Used module:                 $paramod\pipeline_reg\WIDTH=s32'00000000000000000000000001010011
 Used module:                 $paramod\pipeline_reg\WIDTH=s32'00000000000000000000000000100110
 Used module:                 \program_counter
@@ -269,7 +262,6 @@ Removing unused module `$abstract\slow_rom'.
 Removing unused module `$abstract\register_file'.
 Removing unused module `$abstract\program_counter'.
 Removing unused module `$abstract\pipeline_reg'.
-Removing unused module `$abstract\pipeline_control'.
 Removing unused module `$abstract\mmio_peripherals'.
 Removing unused module `$abstract\memory_top'.
 Removing unused module `$abstract\instruction_decoder'.
@@ -278,42 +270,42 @@ Removing unused module `$abstract\hazard_unit'.
 Removing unused module `$abstract\cpu_core'.
 Removing unused module `$abstract\control_unit'.
 Removing unused module `$abstract\alu'.
-Removed 15 unused modules.
+Removed 14 unused modules.
 
-16.4. Executing PROC pass (convert processes to netlists).
+15.4. Executing PROC pass (convert processes to netlists).
 
-16.4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+15.4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
 Found and cleaned up 2 empty switches in `$paramod$4cbef7b1cb8ab06b00658dfca8cfd7980b8462b1\memory_top.$/workspace/rtl/memory_top.v:66$proc$4608'.
 Cleaned up 2 empty switches.
 
-16.4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+15.4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
 Marked 1 switch rules as full_case in process $/workspace/rtl/program_counter.v:12$proc$6853 in module program_counter.
 Marked 2 switch rules as full_case in process $/workspace/rtl/pipeline_reg.v:16$proc$6852 in module $paramod\pipeline_reg\WIDTH=s32'00000000000000000000000000100110.
 Marked 2 switch rules as full_case in process $/workspace/rtl/pipeline_reg.v:16$proc$6851 in module $paramod\pipeline_reg\WIDTH=s32'00000000000000000000000001010011.
-Marked 2 switch rules as full_case in process $/workspace/rtl/register_file.v:21$proc$6825 in module register_file.
-Marked 1 switch rules as full_case in process $/workspace/rtl/alu.v:12$proc$6801 in module alu.
-Marked 3 switch rules as full_case in process $/workspace/rtl/pipeline_control.v:107$proc$6796 in module pipeline_control.
-Marked 3 switch rules as full_case in process $/workspace/rtl/slow_rom.v:22$proc$6704 in module $paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011.
-Marked 4 switch rules as full_case in process $/workspace/rtl/mmio_peripherals.v:55$proc$6675 in module mmio_peripherals.
-Marked 2 switch rules as full_case in process $/workspace/rtl/mmio_peripherals.v:30$proc$6671 in module mmio_peripherals.
+Marked 3 switch rules as full_case in process $/workspace/rtl/slow_rom.v:22$proc$6845 in module $paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011.
+Marked 4 switch rules as full_case in process $/workspace/rtl/mmio_peripherals.v:55$proc$6816 in module mmio_peripherals.
+Marked 2 switch rules as full_case in process $/workspace/rtl/mmio_peripherals.v:30$proc$6812 in module mmio_peripherals.
+Marked 2 switch rules as full_case in process $/workspace/rtl/register_file.v:21$proc$6784 in module register_file.
+Marked 1 switch rules as full_case in process $/workspace/rtl/alu.v:12$proc$6760 in module alu.
+Marked 3 switch rules as full_case in process $/workspace/rtl/control_unit.v:107$proc$6755 in module control_unit.
 Marked 1 switch rules as full_case in process $/workspace/rtl/memory_top.v:88$proc$2547 in module $paramod$4cbef7b1cb8ab06b00658dfca8cfd7980b8462b1\memory_top.
 Marked 2 switch rules as full_case in process $/workspace/rtl/memory_top.v:79$proc$2533 in module $paramod$4cbef7b1cb8ab06b00658dfca8cfd7980b8462b1\memory_top.
 Marked 6 switch rules as full_case in process $/workspace/rtl/instruction_cache.v:39$proc$413 in module instruction_cache.
 Removed a total of 0 dead cases.
 
-16.4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+15.4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
 Removed 5 redundant assignments.
 Promoted 2079 assignments to connections.
 
-16.4.4. Executing PROC_INIT pass (extract init attributes).
+15.4.4. Executing PROC_INIT pass (extract init attributes).
 
-16.4.5. Executing PROC_ARST pass (detect async resets in processes).
+15.4.5. Executing PROC_ARST pass (detect async resets in processes).
 
-16.4.6. Executing PROC_ROM pass (convert switches to ROMs).
+15.4.6. Executing PROC_ROM pass (convert switches to ROMs).
 Converted 0 switches.
 <suppressed ~43 debug messages>
 
-16.4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+15.4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
 Creating decoders for process `\program_counter.$/workspace/rtl/program_counter.v:12$proc$6853'.
      1/1: $0\address[12:0]
 Creating decoders for process `$paramod\pipeline_reg\WIDTH=s32'00000000000000000000000000100110.$/workspace/rtl/pipeline_reg.v:16$proc$6852'.
@@ -322,56 +314,56 @@ Creating decoders for process `$paramod\pipeline_reg\WIDTH=s32'00000000000000000
 Creating decoders for process `$paramod\pipeline_reg\WIDTH=s32'00000000000000000000000001010011.$/workspace/rtl/pipeline_reg.v:16$proc$6851'.
      1/2: $0\data_out[82:0]
      2/2: $0\valid[0:0]
-Creating decoders for process `\register_file.$/workspace/rtl/register_file.v:21$proc$6825'.
-     1/14: $2$memwr$\registers$/workspace/rtl/register_file.v:26$6818_EN[15:0]$6850
-     2/14: $2$memwr$\registers$/workspace/rtl/register_file.v:26$6818_DATA[15:0]$6849
-     3/14: $2$memwr$\registers$/workspace/rtl/register_file.v:26$6818_ADDR[2:0]$6848
-     4/14: $1\index[31:0]
-     5/14: $1$memwr$\registers$/workspace/rtl/register_file.v:24$6817_EN[15:0]$6842
-     6/14: $1$memwr$\registers$/workspace/rtl/register_file.v:24$6816_EN[15:0]$6841
-     7/14: $1$memwr$\registers$/workspace/rtl/register_file.v:24$6815_EN[15:0]$6840
-     8/14: $1$memwr$\registers$/workspace/rtl/register_file.v:24$6814_EN[15:0]$6839
-     9/14: $1$memwr$\registers$/workspace/rtl/register_file.v:24$6813_EN[15:0]$6838
-    10/14: $1$memwr$\registers$/workspace/rtl/register_file.v:24$6812_EN[15:0]$6837
-    11/14: $1$memwr$\registers$/workspace/rtl/register_file.v:24$6811_EN[15:0]$6836
-    12/14: $1$memwr$\registers$/workspace/rtl/register_file.v:26$6818_EN[15:0]$6845
-    13/14: $1$memwr$\registers$/workspace/rtl/register_file.v:26$6818_DATA[15:0]$6844
-    14/14: $1$memwr$\registers$/workspace/rtl/register_file.v:26$6818_ADDR[2:0]$6843
-Creating decoders for process `\alu.$/workspace/rtl/alu.v:12$proc$6801'.
-     1/1: $1\result[15:0]
-Creating decoders for process `\pipeline_control.$/workspace/rtl/pipeline_control.v:107$proc$6796'.
-     1/6: $0\data_pending[0:0]
-     2/6: $0\pending_address[12:0]
-     3/6: $0\discard_response[0:0]
-     4/6: $0\fetch_pending[0:0]
-     5/6: $0\fault[0:0]
-     6/6: $0\halted[0:0]
-Creating decoders for process `$paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011.$/workspace/rtl/slow_rom.v:22$proc$6704'.
+Creating decoders for process `$paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011.$/workspace/rtl/slow_rom.v:22$proc$6845'.
      1/4: $0\ready[0:0]
      2/4: $0\remaining[31:0]
      3/4: $0\saved_address[12:0]
      4/4: $0\busy[0:0]
-Creating decoders for process `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:55$proc$6675'.
-     1/15: $4$lookahead\next_pixels$6674[63:0]$6686
-     2/15: $4$bitselwrite$pos$/workspace/rtl/mmio_peripherals.v:80$6669[31:0]$6685
-     3/15: $3$lookahead\next_pixels$6674[63:0]$6684
-     4/15: $3$bitselwrite$pos$/workspace/rtl/mmio_peripherals.v:80$6669[31:0]$6683
-     5/15: $2$lookahead\next_pixels$6674[63:0]$6682
-     6/15: $2$bitselwrite$pos$/workspace/rtl/mmio_peripherals.v:80$6669[31:0]$6681
+Creating decoders for process `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:55$proc$6816'.
+     1/15: $4$lookahead\next_pixels$6815[63:0]$6827
+     2/15: $4$bitselwrite$pos$/workspace/rtl/mmio_peripherals.v:80$6810[31:0]$6826
+     3/15: $3$lookahead\next_pixels$6815[63:0]$6825
+     4/15: $3$bitselwrite$pos$/workspace/rtl/mmio_peripherals.v:80$6810[31:0]$6824
+     5/15: $2$lookahead\next_pixels$6815[63:0]$6823
+     6/15: $2$bitselwrite$pos$/workspace/rtl/mmio_peripherals.v:80$6810[31:0]$6822
      7/15: $0\frame_ready[0:0]
-     8/15: $1$lookahead\next_pixels$6674[63:0]$6679
-     9/15: $1$bitselwrite$pos$/workspace/rtl/mmio_peripherals.v:80$6669[31:0]$6678
+     8/15: $1$lookahead\next_pixels$6815[63:0]$6820
+     9/15: $1$bitselwrite$pos$/workspace/rtl/mmio_peripherals.v:80$6810[31:0]$6819
     10/15: $0\next_score[15:0]
     11/15: $0\race_score[15:0]
     12/15: $0\race_over[0:0]
     13/15: $0\matrix_pixels[63:0]
     14/15: $0\reaction_result[15:0]
     15/15: $0\reaction_led[0:0]
-Creating decoders for process `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:30$proc$6671'.
+Creating decoders for process `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:30$proc$6812'.
      1/4: $2\read_value[15:0]
      2/4: $2\error[0:0]
      3/4: $1\error[0:0]
      4/4: $1\read_value[15:0]
+Creating decoders for process `\register_file.$/workspace/rtl/register_file.v:21$proc$6784'.
+     1/14: $2$memwr$\registers$/workspace/rtl/register_file.v:26$6777_EN[15:0]$6809
+     2/14: $2$memwr$\registers$/workspace/rtl/register_file.v:26$6777_DATA[15:0]$6808
+     3/14: $2$memwr$\registers$/workspace/rtl/register_file.v:26$6777_ADDR[2:0]$6807
+     4/14: $1\index[31:0]
+     5/14: $1$memwr$\registers$/workspace/rtl/register_file.v:24$6776_EN[15:0]$6801
+     6/14: $1$memwr$\registers$/workspace/rtl/register_file.v:24$6775_EN[15:0]$6800
+     7/14: $1$memwr$\registers$/workspace/rtl/register_file.v:24$6774_EN[15:0]$6799
+     8/14: $1$memwr$\registers$/workspace/rtl/register_file.v:24$6773_EN[15:0]$6798
+     9/14: $1$memwr$\registers$/workspace/rtl/register_file.v:24$6772_EN[15:0]$6797
+    10/14: $1$memwr$\registers$/workspace/rtl/register_file.v:24$6771_EN[15:0]$6796
+    11/14: $1$memwr$\registers$/workspace/rtl/register_file.v:24$6770_EN[15:0]$6795
+    12/14: $1$memwr$\registers$/workspace/rtl/register_file.v:26$6777_EN[15:0]$6804
+    13/14: $1$memwr$\registers$/workspace/rtl/register_file.v:26$6777_DATA[15:0]$6803
+    14/14: $1$memwr$\registers$/workspace/rtl/register_file.v:26$6777_ADDR[2:0]$6802
+Creating decoders for process `\alu.$/workspace/rtl/alu.v:12$proc$6760'.
+     1/1: $1\result[15:0]
+Creating decoders for process `\control_unit.$/workspace/rtl/control_unit.v:107$proc$6755'.
+     1/6: $0\data_pending[0:0]
+     2/6: $0\pending_address[12:0]
+     3/6: $0\discard_response[0:0]
+     4/6: $0\fetch_pending[0:0]
+     5/6: $0\fault[0:0]
+     6/6: $0\halted[0:0]
 Creating decoders for process `$paramod$4cbef7b1cb8ab06b00658dfca8cfd7980b8462b1\memory_top.$/workspace/rtl/memory_top.v:66$proc$4608'.
 Creating decoders for process `$paramod$4cbef7b1cb8ab06b00658dfca8cfd7980b8462b1\memory_top.$/workspace/rtl/memory_top.v:88$proc$2547'.
      1/6: $0\data_error[0:0]
@@ -435,10 +427,10 @@ Creating decoders for process `\instruction_cache.$/workspace/rtl/instruction_ca
     44/45: $0\word_pending[0:0]
     45/45: $0\miss_pending[0:0]
 
-16.4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
-No latch inferred for signal `\alu.\result' from process `\alu.$/workspace/rtl/alu.v:12$proc$6801'.
-No latch inferred for signal `\mmio_peripherals.\error' from process `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:30$proc$6671'.
-No latch inferred for signal `\mmio_peripherals.\read_value' from process `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:30$proc$6671'.
+15.4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\mmio_peripherals.\error' from process `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:30$proc$6812'.
+No latch inferred for signal `\mmio_peripherals.\read_value' from process `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:30$proc$6812'.
+No latch inferred for signal `\alu.\result' from process `\alu.$/workspace/rtl/alu.v:12$proc$6760'.
 No latch inferred for signal `$paramod$4cbef7b1cb8ab06b00658dfca8cfd7980b8462b1\memory_top.\index' from process `$paramod$4cbef7b1cb8ab06b00658dfca8cfd7980b8462b1\memory_top.$/workspace/rtl/memory_top.v:66$proc$4608'.
 No latch inferred for signal `$paramod$4cbef7b1cb8ab06b00658dfca8cfd7980b8462b1\memory_top.$memwr$\rom$/workspace/rtl/memory_top.v:68$479_EN' from process `$paramod$4cbef7b1cb8ab06b00658dfca8cfd7980b8462b1\memory_top.$/workspace/rtl/memory_top.v:66$proc$4608'.
 No latch inferred for signal `$paramod$4cbef7b1cb8ab06b00658dfca8cfd7980b8462b1\memory_top.$memwr$\ram$/workspace/rtl/memory_top.v:69$480_EN' from process `$paramod$4cbef7b1cb8ab06b00658dfca8cfd7980b8462b1\memory_top.$/workspace/rtl/memory_top.v:66$proc$4608'.
@@ -2489,7 +2481,7 @@ No latch inferred for signal `$paramod$4cbef7b1cb8ab06b00658dfca8cfd7980b8462b1\
 No latch inferred for signal `$paramod$4cbef7b1cb8ab06b00658dfca8cfd7980b8462b1\memory_top.$memwr$\rom$/workspace/rtl/memory_top.v:68$2525_EN' from process `$paramod$4cbef7b1cb8ab06b00658dfca8cfd7980b8462b1\memory_top.$/workspace/rtl/memory_top.v:66$proc$4608'.
 No latch inferred for signal `$paramod$4cbef7b1cb8ab06b00658dfca8cfd7980b8462b1\memory_top.$memwr$\ram$/workspace/rtl/memory_top.v:69$2526_EN' from process `$paramod$4cbef7b1cb8ab06b00658dfca8cfd7980b8462b1\memory_top.$/workspace/rtl/memory_top.v:66$proc$4608'.
 
-16.4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+15.4.9. Executing PROC_DFF pass (convert process syncs to FFs).
 Creating register for signal `\program_counter.\address' using process `\program_counter.$/workspace/rtl/program_counter.v:12$proc$6853'.
   created $dff cell `$procdff$7719' with positive edge clock.
 Creating register for signal `$paramod\pipeline_reg\WIDTH=s32'00000000000000000000000000100110.\valid' using process `$paramod\pipeline_reg\WIDTH=s32'00000000000000000000000000100110.$/workspace/rtl/pipeline_reg.v:16$proc$6852'.
@@ -2500,67 +2492,67 @@ Creating register for signal `$paramod\pipeline_reg\WIDTH=s32'000000000000000000
   created $dff cell `$procdff$7722' with positive edge clock.
 Creating register for signal `$paramod\pipeline_reg\WIDTH=s32'00000000000000000000000001010011.\data_out' using process `$paramod\pipeline_reg\WIDTH=s32'00000000000000000000000001010011.$/workspace/rtl/pipeline_reg.v:16$proc$6851'.
   created $dff cell `$procdff$7723' with positive edge clock.
-Creating register for signal `\register_file.\index' using process `\register_file.$/workspace/rtl/register_file.v:21$proc$6825'.
+Creating register for signal `$paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011.\ready' using process `$paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011.$/workspace/rtl/slow_rom.v:22$proc$6845'.
   created $dff cell `$procdff$7724' with positive edge clock.
-Creating register for signal `\register_file.$memwr$\registers$/workspace/rtl/register_file.v:24$6811_EN' using process `\register_file.$/workspace/rtl/register_file.v:21$proc$6825'.
+Creating register for signal `$paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011.\busy' using process `$paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011.$/workspace/rtl/slow_rom.v:22$proc$6845'.
   created $dff cell `$procdff$7725' with positive edge clock.
-Creating register for signal `\register_file.$memwr$\registers$/workspace/rtl/register_file.v:24$6812_EN' using process `\register_file.$/workspace/rtl/register_file.v:21$proc$6825'.
+Creating register for signal `$paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011.\saved_address' using process `$paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011.$/workspace/rtl/slow_rom.v:22$proc$6845'.
   created $dff cell `$procdff$7726' with positive edge clock.
-Creating register for signal `\register_file.$memwr$\registers$/workspace/rtl/register_file.v:24$6813_EN' using process `\register_file.$/workspace/rtl/register_file.v:21$proc$6825'.
+Creating register for signal `$paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011.\remaining' using process `$paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011.$/workspace/rtl/slow_rom.v:22$proc$6845'.
   created $dff cell `$procdff$7727' with positive edge clock.
-Creating register for signal `\register_file.$memwr$\registers$/workspace/rtl/register_file.v:24$6814_EN' using process `\register_file.$/workspace/rtl/register_file.v:21$proc$6825'.
+Creating register for signal `\mmio_peripherals.\reaction_led' using process `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:55$proc$6816'.
   created $dff cell `$procdff$7728' with positive edge clock.
-Creating register for signal `\register_file.$memwr$\registers$/workspace/rtl/register_file.v:24$6815_EN' using process `\register_file.$/workspace/rtl/register_file.v:21$proc$6825'.
+Creating register for signal `\mmio_peripherals.\reaction_result' using process `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:55$proc$6816'.
   created $dff cell `$procdff$7729' with positive edge clock.
-Creating register for signal `\register_file.$memwr$\registers$/workspace/rtl/register_file.v:24$6816_EN' using process `\register_file.$/workspace/rtl/register_file.v:21$proc$6825'.
+Creating register for signal `\mmio_peripherals.\matrix_pixels' using process `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:55$proc$6816'.
   created $dff cell `$procdff$7730' with positive edge clock.
-Creating register for signal `\register_file.$memwr$\registers$/workspace/rtl/register_file.v:24$6817_EN' using process `\register_file.$/workspace/rtl/register_file.v:21$proc$6825'.
+Creating register for signal `\mmio_peripherals.\frame_ready' using process `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:55$proc$6816'.
   created $dff cell `$procdff$7731' with positive edge clock.
-Creating register for signal `\register_file.$memwr$\registers$/workspace/rtl/register_file.v:26$6818_ADDR' using process `\register_file.$/workspace/rtl/register_file.v:21$proc$6825'.
+Creating register for signal `\mmio_peripherals.\race_over' using process `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:55$proc$6816'.
   created $dff cell `$procdff$7732' with positive edge clock.
-Creating register for signal `\register_file.$memwr$\registers$/workspace/rtl/register_file.v:26$6818_DATA' using process `\register_file.$/workspace/rtl/register_file.v:21$proc$6825'.
+Creating register for signal `\mmio_peripherals.\race_score' using process `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:55$proc$6816'.
   created $dff cell `$procdff$7733' with positive edge clock.
-Creating register for signal `\register_file.$memwr$\registers$/workspace/rtl/register_file.v:26$6818_EN' using process `\register_file.$/workspace/rtl/register_file.v:21$proc$6825'.
+Creating register for signal `\mmio_peripherals.\next_pixels' using process `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:55$proc$6816'.
   created $dff cell `$procdff$7734' with positive edge clock.
-Creating register for signal `\pipeline_control.\halted' using process `\pipeline_control.$/workspace/rtl/pipeline_control.v:107$proc$6796'.
+Creating register for signal `\mmio_peripherals.\next_score' using process `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:55$proc$6816'.
   created $dff cell `$procdff$7735' with positive edge clock.
-Creating register for signal `\pipeline_control.\fault' using process `\pipeline_control.$/workspace/rtl/pipeline_control.v:107$proc$6796'.
+Creating register for signal `\mmio_peripherals.$bitselwrite$pos$/workspace/rtl/mmio_peripherals.v:80$6810' using process `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:55$proc$6816'.
   created $dff cell `$procdff$7736' with positive edge clock.
-Creating register for signal `\pipeline_control.\fetch_pending' using process `\pipeline_control.$/workspace/rtl/pipeline_control.v:107$proc$6796'.
+Creating register for signal `\mmio_peripherals.$lookahead\next_pixels$6815' using process `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:55$proc$6816'.
   created $dff cell `$procdff$7737' with positive edge clock.
-Creating register for signal `\pipeline_control.\discard_response' using process `\pipeline_control.$/workspace/rtl/pipeline_control.v:107$proc$6796'.
+Creating register for signal `\register_file.\index' using process `\register_file.$/workspace/rtl/register_file.v:21$proc$6784'.
   created $dff cell `$procdff$7738' with positive edge clock.
-Creating register for signal `\pipeline_control.\pending_address' using process `\pipeline_control.$/workspace/rtl/pipeline_control.v:107$proc$6796'.
+Creating register for signal `\register_file.$memwr$\registers$/workspace/rtl/register_file.v:24$6770_EN' using process `\register_file.$/workspace/rtl/register_file.v:21$proc$6784'.
   created $dff cell `$procdff$7739' with positive edge clock.
-Creating register for signal `\pipeline_control.\data_pending' using process `\pipeline_control.$/workspace/rtl/pipeline_control.v:107$proc$6796'.
+Creating register for signal `\register_file.$memwr$\registers$/workspace/rtl/register_file.v:24$6771_EN' using process `\register_file.$/workspace/rtl/register_file.v:21$proc$6784'.
   created $dff cell `$procdff$7740' with positive edge clock.
-Creating register for signal `$paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011.\ready' using process `$paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011.$/workspace/rtl/slow_rom.v:22$proc$6704'.
+Creating register for signal `\register_file.$memwr$\registers$/workspace/rtl/register_file.v:24$6772_EN' using process `\register_file.$/workspace/rtl/register_file.v:21$proc$6784'.
   created $dff cell `$procdff$7741' with positive edge clock.
-Creating register for signal `$paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011.\busy' using process `$paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011.$/workspace/rtl/slow_rom.v:22$proc$6704'.
+Creating register for signal `\register_file.$memwr$\registers$/workspace/rtl/register_file.v:24$6773_EN' using process `\register_file.$/workspace/rtl/register_file.v:21$proc$6784'.
   created $dff cell `$procdff$7742' with positive edge clock.
-Creating register for signal `$paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011.\saved_address' using process `$paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011.$/workspace/rtl/slow_rom.v:22$proc$6704'.
+Creating register for signal `\register_file.$memwr$\registers$/workspace/rtl/register_file.v:24$6774_EN' using process `\register_file.$/workspace/rtl/register_file.v:21$proc$6784'.
   created $dff cell `$procdff$7743' with positive edge clock.
-Creating register for signal `$paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011.\remaining' using process `$paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011.$/workspace/rtl/slow_rom.v:22$proc$6704'.
+Creating register for signal `\register_file.$memwr$\registers$/workspace/rtl/register_file.v:24$6775_EN' using process `\register_file.$/workspace/rtl/register_file.v:21$proc$6784'.
   created $dff cell `$procdff$7744' with positive edge clock.
-Creating register for signal `\mmio_peripherals.\reaction_led' using process `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:55$proc$6675'.
+Creating register for signal `\register_file.$memwr$\registers$/workspace/rtl/register_file.v:24$6776_EN' using process `\register_file.$/workspace/rtl/register_file.v:21$proc$6784'.
   created $dff cell `$procdff$7745' with positive edge clock.
-Creating register for signal `\mmio_peripherals.\reaction_result' using process `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:55$proc$6675'.
+Creating register for signal `\register_file.$memwr$\registers$/workspace/rtl/register_file.v:26$6777_ADDR' using process `\register_file.$/workspace/rtl/register_file.v:21$proc$6784'.
   created $dff cell `$procdff$7746' with positive edge clock.
-Creating register for signal `\mmio_peripherals.\matrix_pixels' using process `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:55$proc$6675'.
+Creating register for signal `\register_file.$memwr$\registers$/workspace/rtl/register_file.v:26$6777_DATA' using process `\register_file.$/workspace/rtl/register_file.v:21$proc$6784'.
   created $dff cell `$procdff$7747' with positive edge clock.
-Creating register for signal `\mmio_peripherals.\frame_ready' using process `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:55$proc$6675'.
+Creating register for signal `\register_file.$memwr$\registers$/workspace/rtl/register_file.v:26$6777_EN' using process `\register_file.$/workspace/rtl/register_file.v:21$proc$6784'.
   created $dff cell `$procdff$7748' with positive edge clock.
-Creating register for signal `\mmio_peripherals.\race_over' using process `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:55$proc$6675'.
+Creating register for signal `\control_unit.\halted' using process `\control_unit.$/workspace/rtl/control_unit.v:107$proc$6755'.
   created $dff cell `$procdff$7749' with positive edge clock.
-Creating register for signal `\mmio_peripherals.\race_score' using process `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:55$proc$6675'.
+Creating register for signal `\control_unit.\fault' using process `\control_unit.$/workspace/rtl/control_unit.v:107$proc$6755'.
   created $dff cell `$procdff$7750' with positive edge clock.
-Creating register for signal `\mmio_peripherals.\next_pixels' using process `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:55$proc$6675'.
+Creating register for signal `\control_unit.\fetch_pending' using process `\control_unit.$/workspace/rtl/control_unit.v:107$proc$6755'.
   created $dff cell `$procdff$7751' with positive edge clock.
-Creating register for signal `\mmio_peripherals.\next_score' using process `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:55$proc$6675'.
+Creating register for signal `\control_unit.\discard_response' using process `\control_unit.$/workspace/rtl/control_unit.v:107$proc$6755'.
   created $dff cell `$procdff$7752' with positive edge clock.
-Creating register for signal `\mmio_peripherals.$bitselwrite$pos$/workspace/rtl/mmio_peripherals.v:80$6669' using process `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:55$proc$6675'.
+Creating register for signal `\control_unit.\pending_address' using process `\control_unit.$/workspace/rtl/control_unit.v:107$proc$6755'.
   created $dff cell `$procdff$7753' with positive edge clock.
-Creating register for signal `\mmio_peripherals.$lookahead\next_pixels$6674' using process `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:55$proc$6675'.
+Creating register for signal `\control_unit.\data_pending' using process `\control_unit.$/workspace/rtl/control_unit.v:107$proc$6755'.
   created $dff cell `$procdff$7754' with positive edge clock.
 Creating register for signal `$paramod$4cbef7b1cb8ab06b00658dfca8cfd7980b8462b1\memory_top.\instruction_error' using process `$paramod$4cbef7b1cb8ab06b00658dfca8cfd7980b8462b1\memory_top.$/workspace/rtl/memory_top.v:88$proc$2547'.
   created $dff cell `$procdff$7755' with positive edge clock.
@@ -2611,27 +2603,27 @@ Creating register for signal `\instruction_cache.$memwr$\tags$/workspace/rtl/ins
 Creating register for signal `\instruction_cache.$lookahead\valid$412' using process `\instruction_cache.$/workspace/rtl/instruction_cache.v:39$proc$413'.
   created $dff cell `$procdff$7778' with positive edge clock.
 
-16.4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+15.4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
 
-16.4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+15.4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
 Found and cleaned up 2 empty switches in `\program_counter.$/workspace/rtl/program_counter.v:12$proc$6853'.
 Removing empty process `program_counter.$/workspace/rtl/program_counter.v:12$proc$6853'.
 Found and cleaned up 4 empty switches in `$paramod\pipeline_reg\WIDTH=s32'00000000000000000000000000100110.$/workspace/rtl/pipeline_reg.v:16$proc$6852'.
 Removing empty process `$paramod\pipeline_reg\WIDTH=s32'00000000000000000000000000100110.$/workspace/rtl/pipeline_reg.v:16$proc$6852'.
 Found and cleaned up 4 empty switches in `$paramod\pipeline_reg\WIDTH=s32'00000000000000000000000001010011.$/workspace/rtl/pipeline_reg.v:16$proc$6851'.
 Removing empty process `$paramod\pipeline_reg\WIDTH=s32'00000000000000000000000001010011.$/workspace/rtl/pipeline_reg.v:16$proc$6851'.
-Found and cleaned up 2 empty switches in `\register_file.$/workspace/rtl/register_file.v:21$proc$6825'.
-Removing empty process `register_file.$/workspace/rtl/register_file.v:21$proc$6825'.
-Found and cleaned up 1 empty switch in `\alu.$/workspace/rtl/alu.v:12$proc$6801'.
-Removing empty process `alu.$/workspace/rtl/alu.v:12$proc$6801'.
-Found and cleaned up 7 empty switches in `\pipeline_control.$/workspace/rtl/pipeline_control.v:107$proc$6796'.
-Removing empty process `pipeline_control.$/workspace/rtl/pipeline_control.v:107$proc$6796'.
-Found and cleaned up 4 empty switches in `$paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011.$/workspace/rtl/slow_rom.v:22$proc$6704'.
-Removing empty process `$paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011.$/workspace/rtl/slow_rom.v:22$proc$6704'.
-Found and cleaned up 4 empty switches in `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:55$proc$6675'.
-Removing empty process `mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:55$proc$6675'.
-Found and cleaned up 2 empty switches in `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:30$proc$6671'.
-Removing empty process `mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:30$proc$6671'.
+Found and cleaned up 4 empty switches in `$paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011.$/workspace/rtl/slow_rom.v:22$proc$6845'.
+Removing empty process `$paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011.$/workspace/rtl/slow_rom.v:22$proc$6845'.
+Found and cleaned up 4 empty switches in `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:55$proc$6816'.
+Removing empty process `mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:55$proc$6816'.
+Found and cleaned up 2 empty switches in `\mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:30$proc$6812'.
+Removing empty process `mmio_peripherals.$/workspace/rtl/mmio_peripherals.v:30$proc$6812'.
+Found and cleaned up 2 empty switches in `\register_file.$/workspace/rtl/register_file.v:21$proc$6784'.
+Removing empty process `register_file.$/workspace/rtl/register_file.v:21$proc$6784'.
+Found and cleaned up 1 empty switch in `\alu.$/workspace/rtl/alu.v:12$proc$6760'.
+Removing empty process `alu.$/workspace/rtl/alu.v:12$proc$6760'.
+Found and cleaned up 7 empty switches in `\control_unit.$/workspace/rtl/control_unit.v:107$proc$6755'.
+Removing empty process `control_unit.$/workspace/rtl/control_unit.v:107$proc$6755'.
 Removing empty process `$paramod$4cbef7b1cb8ab06b00658dfca8cfd7980b8462b1\memory_top.$/workspace/rtl/memory_top.v:66$proc$4608'.
 Found and cleaned up 4 empty switches in `$paramod$4cbef7b1cb8ab06b00658dfca8cfd7980b8462b1\memory_top.$/workspace/rtl/memory_top.v:88$proc$2547'.
 Removing empty process `$paramod$4cbef7b1cb8ab06b00658dfca8cfd7980b8462b1\memory_top.$/workspace/rtl/memory_top.v:88$proc$2547'.
@@ -2641,7 +2633,8 @@ Found and cleaned up 7 empty switches in `\instruction_cache.$/workspace/rtl/ins
 Removing empty process `instruction_cache.$/workspace/rtl/instruction_cache.v:39$proc$413'.
 Cleaned up 43 empty switches.
 
-16.4.12. Executing OPT_EXPR pass (perform const folding).
+15.4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module soc_racing.
 Optimizing module instruction_decoder.
 <suppressed ~1 debug messages>
 Optimizing module hazard_unit.
@@ -2649,81 +2642,80 @@ Optimizing module hazard_unit.
 Optimizing module program_counter.
 Optimizing module $paramod\pipeline_reg\WIDTH=s32'00000000000000000000000000100110.
 Optimizing module $paramod\pipeline_reg\WIDTH=s32'00000000000000000000000001010011.
-Optimizing module register_file.
-<suppressed ~3 debug messages>
-Optimizing module alu.
-<suppressed ~1 debug messages>
-Optimizing module pipeline_control.
 Optimizing module $paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011.
 <suppressed ~4 debug messages>
 Optimizing module mmio_peripherals.
 <suppressed ~4 debug messages>
-Optimizing module $paramod\cpu_core\PIPELINED=s32'00000000000000000000000000000001.
+Optimizing module register_file.
+<suppressed ~3 debug messages>
+Optimizing module alu.
+<suppressed ~1 debug messages>
+Optimizing module control_unit.
+Optimizing module cpu_core.
 Optimizing module $paramod$4cbef7b1cb8ab06b00658dfca8cfd7980b8462b1\memory_top.
 <suppressed ~2 debug messages>
 Optimizing module instruction_cache.
 <suppressed ~36 debug messages>
 Optimizing module $paramod$e60d9148b9717aacf4e790249ce6b4e16b469399\soc_top.
-Optimizing module soc_racing.
 
-16.5. Executing CHECK pass (checking for obvious problems).
+15.5. Executing CHECK pass (checking for obvious problems).
+Checking module soc_racing...
 Checking module instruction_decoder...
 Checking module hazard_unit...
 Checking module program_counter...
 Checking module $paramod\pipeline_reg\WIDTH=s32'00000000000000000000000000100110...
 Checking module $paramod\pipeline_reg\WIDTH=s32'00000000000000000000000001010011...
-Checking module register_file...
-Checking module alu...
-Checking module pipeline_control...
 Checking module $paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011...
 Checking module mmio_peripherals...
-Checking module $paramod\cpu_core\PIPELINED=s32'00000000000000000000000000000001...
+Checking module register_file...
+Checking module alu...
+Checking module control_unit...
+Checking module cpu_core...
 Checking module $paramod$4cbef7b1cb8ab06b00658dfca8cfd7980b8462b1\memory_top...
 Checking module instruction_cache...
 Checking module $paramod$e60d9148b9717aacf4e790249ce6b4e16b469399\soc_top...
-Checking module soc_racing...
 Found and reported 0 problems.
 
-16.6. Executing FLATTEN pass (flatten design).
+15.6. Executing FLATTEN pass (flatten design).
 Deleting now unused module instruction_decoder.
 Deleting now unused module hazard_unit.
 Deleting now unused module program_counter.
 Deleting now unused module $paramod\pipeline_reg\WIDTH=s32'00000000000000000000000000100110.
 Deleting now unused module $paramod\pipeline_reg\WIDTH=s32'00000000000000000000000001010011.
-Deleting now unused module register_file.
-Deleting now unused module alu.
-Deleting now unused module pipeline_control.
 Deleting now unused module $paramod\slow_rom\LATENCY=s32'00000000000000000000000000000011.
 Deleting now unused module mmio_peripherals.
-Deleting now unused module $paramod\cpu_core\PIPELINED=s32'00000000000000000000000000000001.
+Deleting now unused module register_file.
+Deleting now unused module alu.
+Deleting now unused module control_unit.
+Deleting now unused module cpu_core.
 Deleting now unused module $paramod$4cbef7b1cb8ab06b00658dfca8cfd7980b8462b1\memory_top.
 Deleting now unused module instruction_cache.
 Deleting now unused module $paramod$e60d9148b9717aacf4e790249ce6b4e16b469399\soc_top.
 <suppressed ~14 debug messages>
 
-16.7. Executing TRIBUF pass.
+15.7. Executing TRIBUF pass.
 
-16.8. Executing DEMINOUT pass (demote inout ports to input or output).
+15.8. Executing DEMINOUT pass (demote inout ports to input or output).
 
-16.9. Executing OPT_EXPR pass (perform const folding).
+15.9. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 <suppressed ~2 debug messages>
 
-16.10. Executing CHECK pass (checking for obvious problems).
+15.10. Executing CHECK pass (checking for obvious problems).
 Checking module soc_racing...
 Found and reported 0 problems.
 
-16.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.11. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \soc_racing..
 Removed 67 unused cells and 4619 unused wires.
 <suppressed ~71 debug messages>
 
-16.12. Executing OPT pass (performing simple optimizations).
+15.12. Executing OPT pass (performing simple optimizations).
 
-16.12.1. Executing OPT_EXPR pass (perform const folding).
+15.12.1. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 
-16.12.2. Executing OPT_MERGE pass (detect identical cells).
+15.12.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\soc_racing'.
 Computing hashes of 2637 cells of `\soc_racing'.
 Finding duplicate cells in `\soc_racing'.
@@ -2738,41 +2730,41 @@ Finding duplicate cells in `\soc_racing'.
 <suppressed ~225 debug messages>
 Removed a total of 75 cells.
 
-16.12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+15.12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
 Running muxtree optimizer on module \soc_racing..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
-      Replacing known input bits on port A of cell $flatten\dut.\memory.\instruction_rom.$procmux$7072: \dut.memory.instruction_rom.busy -> 1'0
-      Replacing known input bits on port A of cell $flatten\dut.\memory.\instruction_rom.$procmux$7070: \dut.memory.instruction_rom.busy -> 1'1
+      Replacing known input bits on port A of cell $flatten\dut.\memory.\instruction_rom.$procmux$6971: \dut.memory.instruction_rom.busy -> 1'0
+      Replacing known input bits on port A of cell $flatten\dut.\memory.\instruction_rom.$procmux$6969: \dut.memory.instruction_rom.busy -> 1'1
       Replacing known input bits on port A of cell $flatten\dut.\cached.cache.$procmux$7708: \dut.cached.cache.miss_pending -> 1'1
       Replacing known input bits on port A of cell $flatten\dut.\cached.cache.$procmux$7703: \dut.cached.cache.miss_pending -> 1'1
       Replacing known input bits on port A of cell $flatten\dut.\cached.cache.$procmux$7712: \dut.cached.cache.miss_pending -> 1'0
       Replacing known input bits on port B of cell $flatten\dut.\cached.cache.$procmux$7671: \dut.cached.cache.refill_word -> 1'1
   Analyzing evaluation results.
-    dead port 1/2 on $mux $flatten\dut.\cpu.\rf.$procmux$6952.
-    dead port 1/2 on $mux $flatten\dut.\cpu.\rf.$procmux$6958.
-    dead port 1/2 on $mux $flatten\dut.\cpu.\rf.$procmux$6964.
-    dead port 1/5 on $pmux $flatten\dut.\memory.\peripherals.$procmux$7085.
-    dead port 2/5 on $pmux $flatten\dut.\memory.\peripherals.$procmux$7085.
-    dead port 3/5 on $pmux $flatten\dut.\memory.\peripherals.$procmux$7085.
-    dead port 4/5 on $pmux $flatten\dut.\memory.\peripherals.$procmux$7085.
-    dead port 2/2 on $mux $flatten\dut.\memory.\peripherals.$procmux$7090.
-    dead port 1/2 on $mux $flatten\dut.\memory.\peripherals.$procmux$7093.
-    dead port 2/2 on $mux $flatten\dut.\memory.\peripherals.$procmux$7117.
-    dead port 1/2 on $mux $flatten\dut.\memory.\peripherals.$procmux$7120.
-    dead port 1/2 on $mux $flatten\dut.\memory.\peripherals.$procmux$7138.
-    dead port 1/7 on $pmux $flatten\dut.\memory.\peripherals.$procmux$7225.
-    dead port 2/7 on $pmux $flatten\dut.\memory.\peripherals.$procmux$7225.
-    dead port 3/7 on $pmux $flatten\dut.\memory.\peripherals.$procmux$7225.
-    dead port 4/7 on $pmux $flatten\dut.\memory.\peripherals.$procmux$7225.
-    dead port 5/7 on $pmux $flatten\dut.\memory.\peripherals.$procmux$7225.
-    dead port 6/7 on $pmux $flatten\dut.\memory.\peripherals.$procmux$7225.
-    dead port 1/7 on $pmux $flatten\dut.\memory.\peripherals.$procmux$7236.
-    dead port 2/7 on $pmux $flatten\dut.\memory.\peripherals.$procmux$7236.
-    dead port 3/7 on $pmux $flatten\dut.\memory.\peripherals.$procmux$7236.
-    dead port 4/7 on $pmux $flatten\dut.\memory.\peripherals.$procmux$7236.
-    dead port 5/7 on $pmux $flatten\dut.\memory.\peripherals.$procmux$7236.
-    dead port 6/7 on $pmux $flatten\dut.\memory.\peripherals.$procmux$7236.
+    dead port 1/2 on $mux $flatten\dut.\cpu.\rf.$procmux$7162.
+    dead port 1/2 on $mux $flatten\dut.\cpu.\rf.$procmux$7168.
+    dead port 1/2 on $mux $flatten\dut.\cpu.\rf.$procmux$7174.
+    dead port 1/5 on $pmux $flatten\dut.\memory.\peripherals.$procmux$6984.
+    dead port 2/5 on $pmux $flatten\dut.\memory.\peripherals.$procmux$6984.
+    dead port 3/5 on $pmux $flatten\dut.\memory.\peripherals.$procmux$6984.
+    dead port 4/5 on $pmux $flatten\dut.\memory.\peripherals.$procmux$6984.
+    dead port 2/2 on $mux $flatten\dut.\memory.\peripherals.$procmux$6989.
+    dead port 1/2 on $mux $flatten\dut.\memory.\peripherals.$procmux$6992.
+    dead port 2/2 on $mux $flatten\dut.\memory.\peripherals.$procmux$7016.
+    dead port 1/2 on $mux $flatten\dut.\memory.\peripherals.$procmux$7019.
+    dead port 1/2 on $mux $flatten\dut.\memory.\peripherals.$procmux$7037.
+    dead port 1/7 on $pmux $flatten\dut.\memory.\peripherals.$procmux$7124.
+    dead port 2/7 on $pmux $flatten\dut.\memory.\peripherals.$procmux$7124.
+    dead port 3/7 on $pmux $flatten\dut.\memory.\peripherals.$procmux$7124.
+    dead port 4/7 on $pmux $flatten\dut.\memory.\peripherals.$procmux$7124.
+    dead port 5/7 on $pmux $flatten\dut.\memory.\peripherals.$procmux$7124.
+    dead port 6/7 on $pmux $flatten\dut.\memory.\peripherals.$procmux$7124.
+    dead port 1/7 on $pmux $flatten\dut.\memory.\peripherals.$procmux$7135.
+    dead port 2/7 on $pmux $flatten\dut.\memory.\peripherals.$procmux$7135.
+    dead port 3/7 on $pmux $flatten\dut.\memory.\peripherals.$procmux$7135.
+    dead port 4/7 on $pmux $flatten\dut.\memory.\peripherals.$procmux$7135.
+    dead port 5/7 on $pmux $flatten\dut.\memory.\peripherals.$procmux$7135.
+    dead port 6/7 on $pmux $flatten\dut.\memory.\peripherals.$procmux$7135.
     dead port 2/2 on $mux $flatten\dut.\memory.$procmux$7301.
     dead port 2/2 on $mux $flatten\dut.\memory.$procmux$7295.
     dead port 2/2 on $mux $flatten\dut.\memory.$procmux$7289.
@@ -2839,42 +2831,42 @@ Running muxtree optimizer on module \soc_racing..
 Removed 87 multiplexer ports.
 <suppressed ~311 debug messages>
 
-16.12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+15.12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \soc_racing.
-    Consolidated identical input bits for $mux cell $flatten\dut.\cpu.\rf.$procmux$6949:
-      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\dut.\cpu.\rf.$procmux$6949_Y
-      New ports: A=1'0, B=1'1, Y=$flatten\dut.\cpu.\rf.$procmux$6949_Y [0]
-      New connections: $flatten\dut.\cpu.\rf.$procmux$6949_Y [15:1] = { $flatten\dut.\cpu.\rf.$procmux$6949_Y [0] $flatten\dut.\cpu.\rf.$procmux$6949_Y [0] $flatten\dut.\cpu.\rf.$procmux$6949_Y [0] $flatten\dut.\cpu.\rf.$procmux$6949_Y [0] $flatten\dut.\cpu.\rf.$procmux$6949_Y [0] $flatten\dut.\cpu.\rf.$procmux$6949_Y [0] $flatten\dut.\cpu.\rf.$procmux$6949_Y [0] $flatten\dut.\cpu.\rf.$procmux$6949_Y [0] $flatten\dut.\cpu.\rf.$procmux$6949_Y [0] $flatten\dut.\cpu.\rf.$procmux$6949_Y [0] $flatten\dut.\cpu.\rf.$procmux$6949_Y [0] $flatten\dut.\cpu.\rf.$procmux$6949_Y [0] $flatten\dut.\cpu.\rf.$procmux$6949_Y [0] $flatten\dut.\cpu.\rf.$procmux$6949_Y [0] $flatten\dut.\cpu.\rf.$procmux$6949_Y [0] }
-    Consolidated identical input bits for $mux cell $flatten\dut.\cpu.\rf.$procmux$6970:
-      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6817_EN[15:0]$6832
-      New ports: A=1'0, B=1'1, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6817_EN[15:0]$6832 [0]
-      New connections: $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6817_EN[15:0]$6832 [15:1] = { $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6817_EN[15:0]$6832 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6817_EN[15:0]$6832 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6817_EN[15:0]$6832 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6817_EN[15:0]$6832 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6817_EN[15:0]$6832 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6817_EN[15:0]$6832 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6817_EN[15:0]$6832 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6817_EN[15:0]$6832 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6817_EN[15:0]$6832 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6817_EN[15:0]$6832 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6817_EN[15:0]$6832 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6817_EN[15:0]$6832 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6817_EN[15:0]$6832 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6817_EN[15:0]$6832 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6817_EN[15:0]$6832 [0] }
-    Consolidated identical input bits for $mux cell $flatten\dut.\cpu.\rf.$procmux$6973:
-      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6816_EN[15:0]$6831
-      New ports: A=1'0, B=1'1, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6816_EN[15:0]$6831 [0]
-      New connections: $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6816_EN[15:0]$6831 [15:1] = { $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6816_EN[15:0]$6831 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6816_EN[15:0]$6831 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6816_EN[15:0]$6831 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6816_EN[15:0]$6831 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6816_EN[15:0]$6831 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6816_EN[15:0]$6831 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6816_EN[15:0]$6831 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6816_EN[15:0]$6831 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6816_EN[15:0]$6831 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6816_EN[15:0]$6831 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6816_EN[15:0]$6831 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6816_EN[15:0]$6831 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6816_EN[15:0]$6831 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6816_EN[15:0]$6831 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6816_EN[15:0]$6831 [0] }
-    Consolidated identical input bits for $mux cell $flatten\dut.\cpu.\rf.$procmux$6976:
-      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6815_EN[15:0]$6830
-      New ports: A=1'0, B=1'1, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6815_EN[15:0]$6830 [0]
-      New connections: $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6815_EN[15:0]$6830 [15:1] = { $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6815_EN[15:0]$6830 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6815_EN[15:0]$6830 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6815_EN[15:0]$6830 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6815_EN[15:0]$6830 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6815_EN[15:0]$6830 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6815_EN[15:0]$6830 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6815_EN[15:0]$6830 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6815_EN[15:0]$6830 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6815_EN[15:0]$6830 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6815_EN[15:0]$6830 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6815_EN[15:0]$6830 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6815_EN[15:0]$6830 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6815_EN[15:0]$6830 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6815_EN[15:0]$6830 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6815_EN[15:0]$6830 [0] }
-    Consolidated identical input bits for $mux cell $flatten\dut.\cpu.\rf.$procmux$6979:
-      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6814_EN[15:0]$6829
-      New ports: A=1'0, B=1'1, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6814_EN[15:0]$6829 [0]
-      New connections: $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6814_EN[15:0]$6829 [15:1] = { $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6814_EN[15:0]$6829 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6814_EN[15:0]$6829 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6814_EN[15:0]$6829 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6814_EN[15:0]$6829 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6814_EN[15:0]$6829 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6814_EN[15:0]$6829 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6814_EN[15:0]$6829 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6814_EN[15:0]$6829 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6814_EN[15:0]$6829 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6814_EN[15:0]$6829 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6814_EN[15:0]$6829 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6814_EN[15:0]$6829 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6814_EN[15:0]$6829 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6814_EN[15:0]$6829 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6814_EN[15:0]$6829 [0] }
-    Consolidated identical input bits for $mux cell $flatten\dut.\cpu.\rf.$procmux$6982:
-      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6813_EN[15:0]$6828
-      New ports: A=1'0, B=1'1, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6813_EN[15:0]$6828 [0]
-      New connections: $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6813_EN[15:0]$6828 [15:1] = { $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6813_EN[15:0]$6828 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6813_EN[15:0]$6828 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6813_EN[15:0]$6828 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6813_EN[15:0]$6828 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6813_EN[15:0]$6828 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6813_EN[15:0]$6828 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6813_EN[15:0]$6828 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6813_EN[15:0]$6828 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6813_EN[15:0]$6828 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6813_EN[15:0]$6828 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6813_EN[15:0]$6828 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6813_EN[15:0]$6828 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6813_EN[15:0]$6828 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6813_EN[15:0]$6828 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6813_EN[15:0]$6828 [0] }
-    Consolidated identical input bits for $mux cell $flatten\dut.\cpu.\rf.$procmux$6985:
-      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6812_EN[15:0]$6827
-      New ports: A=1'0, B=1'1, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6812_EN[15:0]$6827 [0]
-      New connections: $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6812_EN[15:0]$6827 [15:1] = { $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6812_EN[15:0]$6827 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6812_EN[15:0]$6827 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6812_EN[15:0]$6827 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6812_EN[15:0]$6827 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6812_EN[15:0]$6827 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6812_EN[15:0]$6827 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6812_EN[15:0]$6827 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6812_EN[15:0]$6827 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6812_EN[15:0]$6827 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6812_EN[15:0]$6827 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6812_EN[15:0]$6827 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6812_EN[15:0]$6827 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6812_EN[15:0]$6827 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6812_EN[15:0]$6827 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6812_EN[15:0]$6827 [0] }
-    Consolidated identical input bits for $mux cell $flatten\dut.\cpu.\rf.$procmux$6988:
-      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6811_EN[15:0]$6826
-      New ports: A=1'0, B=1'1, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6811_EN[15:0]$6826 [0]
-      New connections: $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6811_EN[15:0]$6826 [15:1] = { $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6811_EN[15:0]$6826 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6811_EN[15:0]$6826 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6811_EN[15:0]$6826 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6811_EN[15:0]$6826 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6811_EN[15:0]$6826 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6811_EN[15:0]$6826 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6811_EN[15:0]$6826 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6811_EN[15:0]$6826 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6811_EN[15:0]$6826 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6811_EN[15:0]$6826 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6811_EN[15:0]$6826 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6811_EN[15:0]$6826 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6811_EN[15:0]$6826 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6811_EN[15:0]$6826 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6811_EN[15:0]$6826 [0] }
-    New ctrl vector for $pmux cell $flatten\dut.\memory.\peripherals.$procmux$7112: $auto$opt_reduce.cc:137:opt_pmux$7805
-    New ctrl vector for $pmux cell $flatten\dut.\memory.\peripherals.$procmux$7244: { $auto$opt_reduce.cc:137:opt_pmux$7809 $auto$opt_reduce.cc:137:opt_pmux$7807 }
+    Consolidated identical input bits for $mux cell $flatten\dut.\cpu.\rf.$procmux$7159:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\dut.\cpu.\rf.$procmux$7159_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\dut.\cpu.\rf.$procmux$7159_Y [0]
+      New connections: $flatten\dut.\cpu.\rf.$procmux$7159_Y [15:1] = { $flatten\dut.\cpu.\rf.$procmux$7159_Y [0] $flatten\dut.\cpu.\rf.$procmux$7159_Y [0] $flatten\dut.\cpu.\rf.$procmux$7159_Y [0] $flatten\dut.\cpu.\rf.$procmux$7159_Y [0] $flatten\dut.\cpu.\rf.$procmux$7159_Y [0] $flatten\dut.\cpu.\rf.$procmux$7159_Y [0] $flatten\dut.\cpu.\rf.$procmux$7159_Y [0] $flatten\dut.\cpu.\rf.$procmux$7159_Y [0] $flatten\dut.\cpu.\rf.$procmux$7159_Y [0] $flatten\dut.\cpu.\rf.$procmux$7159_Y [0] $flatten\dut.\cpu.\rf.$procmux$7159_Y [0] $flatten\dut.\cpu.\rf.$procmux$7159_Y [0] $flatten\dut.\cpu.\rf.$procmux$7159_Y [0] $flatten\dut.\cpu.\rf.$procmux$7159_Y [0] $flatten\dut.\cpu.\rf.$procmux$7159_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\dut.\cpu.\rf.$procmux$7180:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6776_EN[15:0]$6791
+      New ports: A=1'0, B=1'1, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6776_EN[15:0]$6791 [0]
+      New connections: $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6776_EN[15:0]$6791 [15:1] = { $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6776_EN[15:0]$6791 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6776_EN[15:0]$6791 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6776_EN[15:0]$6791 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6776_EN[15:0]$6791 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6776_EN[15:0]$6791 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6776_EN[15:0]$6791 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6776_EN[15:0]$6791 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6776_EN[15:0]$6791 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6776_EN[15:0]$6791 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6776_EN[15:0]$6791 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6776_EN[15:0]$6791 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6776_EN[15:0]$6791 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6776_EN[15:0]$6791 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6776_EN[15:0]$6791 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6776_EN[15:0]$6791 [0] }
+    Consolidated identical input bits for $mux cell $flatten\dut.\cpu.\rf.$procmux$7183:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6775_EN[15:0]$6790
+      New ports: A=1'0, B=1'1, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6775_EN[15:0]$6790 [0]
+      New connections: $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6775_EN[15:0]$6790 [15:1] = { $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6775_EN[15:0]$6790 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6775_EN[15:0]$6790 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6775_EN[15:0]$6790 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6775_EN[15:0]$6790 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6775_EN[15:0]$6790 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6775_EN[15:0]$6790 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6775_EN[15:0]$6790 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6775_EN[15:0]$6790 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6775_EN[15:0]$6790 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6775_EN[15:0]$6790 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6775_EN[15:0]$6790 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6775_EN[15:0]$6790 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6775_EN[15:0]$6790 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6775_EN[15:0]$6790 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6775_EN[15:0]$6790 [0] }
+    Consolidated identical input bits for $mux cell $flatten\dut.\cpu.\rf.$procmux$7186:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6774_EN[15:0]$6789
+      New ports: A=1'0, B=1'1, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6774_EN[15:0]$6789 [0]
+      New connections: $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6774_EN[15:0]$6789 [15:1] = { $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6774_EN[15:0]$6789 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6774_EN[15:0]$6789 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6774_EN[15:0]$6789 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6774_EN[15:0]$6789 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6774_EN[15:0]$6789 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6774_EN[15:0]$6789 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6774_EN[15:0]$6789 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6774_EN[15:0]$6789 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6774_EN[15:0]$6789 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6774_EN[15:0]$6789 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6774_EN[15:0]$6789 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6774_EN[15:0]$6789 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6774_EN[15:0]$6789 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6774_EN[15:0]$6789 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6774_EN[15:0]$6789 [0] }
+    Consolidated identical input bits for $mux cell $flatten\dut.\cpu.\rf.$procmux$7189:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6773_EN[15:0]$6788
+      New ports: A=1'0, B=1'1, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6773_EN[15:0]$6788 [0]
+      New connections: $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6773_EN[15:0]$6788 [15:1] = { $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6773_EN[15:0]$6788 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6773_EN[15:0]$6788 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6773_EN[15:0]$6788 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6773_EN[15:0]$6788 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6773_EN[15:0]$6788 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6773_EN[15:0]$6788 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6773_EN[15:0]$6788 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6773_EN[15:0]$6788 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6773_EN[15:0]$6788 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6773_EN[15:0]$6788 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6773_EN[15:0]$6788 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6773_EN[15:0]$6788 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6773_EN[15:0]$6788 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6773_EN[15:0]$6788 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6773_EN[15:0]$6788 [0] }
+    Consolidated identical input bits for $mux cell $flatten\dut.\cpu.\rf.$procmux$7192:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6772_EN[15:0]$6787
+      New ports: A=1'0, B=1'1, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6772_EN[15:0]$6787 [0]
+      New connections: $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6772_EN[15:0]$6787 [15:1] = { $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6772_EN[15:0]$6787 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6772_EN[15:0]$6787 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6772_EN[15:0]$6787 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6772_EN[15:0]$6787 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6772_EN[15:0]$6787 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6772_EN[15:0]$6787 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6772_EN[15:0]$6787 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6772_EN[15:0]$6787 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6772_EN[15:0]$6787 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6772_EN[15:0]$6787 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6772_EN[15:0]$6787 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6772_EN[15:0]$6787 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6772_EN[15:0]$6787 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6772_EN[15:0]$6787 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6772_EN[15:0]$6787 [0] }
+    Consolidated identical input bits for $mux cell $flatten\dut.\cpu.\rf.$procmux$7195:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6771_EN[15:0]$6786
+      New ports: A=1'0, B=1'1, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6771_EN[15:0]$6786 [0]
+      New connections: $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6771_EN[15:0]$6786 [15:1] = { $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6771_EN[15:0]$6786 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6771_EN[15:0]$6786 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6771_EN[15:0]$6786 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6771_EN[15:0]$6786 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6771_EN[15:0]$6786 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6771_EN[15:0]$6786 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6771_EN[15:0]$6786 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6771_EN[15:0]$6786 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6771_EN[15:0]$6786 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6771_EN[15:0]$6786 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6771_EN[15:0]$6786 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6771_EN[15:0]$6786 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6771_EN[15:0]$6786 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6771_EN[15:0]$6786 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6771_EN[15:0]$6786 [0] }
+    Consolidated identical input bits for $mux cell $flatten\dut.\cpu.\rf.$procmux$7198:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6770_EN[15:0]$6785
+      New ports: A=1'0, B=1'1, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6770_EN[15:0]$6785 [0]
+      New connections: $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6770_EN[15:0]$6785 [15:1] = { $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6770_EN[15:0]$6785 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6770_EN[15:0]$6785 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6770_EN[15:0]$6785 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6770_EN[15:0]$6785 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6770_EN[15:0]$6785 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6770_EN[15:0]$6785 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6770_EN[15:0]$6785 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6770_EN[15:0]$6785 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6770_EN[15:0]$6785 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6770_EN[15:0]$6785 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6770_EN[15:0]$6785 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6770_EN[15:0]$6785 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6770_EN[15:0]$6785 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6770_EN[15:0]$6785 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:24$6770_EN[15:0]$6785 [0] }
+    New ctrl vector for $pmux cell $flatten\dut.\memory.\peripherals.$procmux$7011: $auto$opt_reduce.cc:137:opt_pmux$7805
+    New ctrl vector for $pmux cell $flatten\dut.\memory.\peripherals.$procmux$7143: { $auto$opt_reduce.cc:137:opt_pmux$7809 $auto$opt_reduce.cc:137:opt_pmux$7807 }
     Consolidated identical input bits for $mux cell $flatten\dut.\memory.$procmux$7287:
       Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\dut.\memory.$procmux$7287_Y
       New ports: A=1'0, B=1'1, Y=$flatten\dut.\memory.$procmux$7287_Y [0]
@@ -2888,10 +2880,10 @@ Removed 87 multiplexer ports.
       New ports: A=1'0, B=1'1, Y=$flatten\dut.\cached.cache.$procmux$7320_Y [0]
       New connections: $flatten\dut.\cached.cache.$procmux$7320_Y [7:1] = { $flatten\dut.\cached.cache.$procmux$7320_Y [0] $flatten\dut.\cached.cache.$procmux$7320_Y [0] $flatten\dut.\cached.cache.$procmux$7320_Y [0] $flatten\dut.\cached.cache.$procmux$7320_Y [0] $flatten\dut.\cached.cache.$procmux$7320_Y [0] $flatten\dut.\cached.cache.$procmux$7320_Y [0] $flatten\dut.\cached.cache.$procmux$7320_Y [0] }
   Optimizing cells in module \soc_racing.
-    Consolidated identical input bits for $mux cell $flatten\dut.\cpu.\rf.$procmux$6991:
-      Old ports: A=$flatten\dut.\cpu.\rf.$2$memwr$\registers$/workspace/rtl/register_file.v:26$6818_EN[15:0]$6850, B=16'0000000000000000, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6818_EN[15:0]$6835
-      New ports: A=$flatten\dut.\cpu.\rf.$procmux$6949_Y [0], B=1'0, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6818_EN[15:0]$6835 [0]
-      New connections: $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6818_EN[15:0]$6835 [15:1] = { $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6818_EN[15:0]$6835 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6818_EN[15:0]$6835 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6818_EN[15:0]$6835 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6818_EN[15:0]$6835 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6818_EN[15:0]$6835 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6818_EN[15:0]$6835 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6818_EN[15:0]$6835 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6818_EN[15:0]$6835 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6818_EN[15:0]$6835 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6818_EN[15:0]$6835 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6818_EN[15:0]$6835 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6818_EN[15:0]$6835 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6818_EN[15:0]$6835 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6818_EN[15:0]$6835 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6818_EN[15:0]$6835 [0] }
+    Consolidated identical input bits for $mux cell $flatten\dut.\cpu.\rf.$procmux$7201:
+      Old ports: A=$flatten\dut.\cpu.\rf.$2$memwr$\registers$/workspace/rtl/register_file.v:26$6777_EN[15:0]$6809, B=16'0000000000000000, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6777_EN[15:0]$6794
+      New ports: A=$flatten\dut.\cpu.\rf.$procmux$7159_Y [0], B=1'0, Y=$flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6777_EN[15:0]$6794 [0]
+      New connections: $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6777_EN[15:0]$6794 [15:1] = { $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6777_EN[15:0]$6794 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6777_EN[15:0]$6794 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6777_EN[15:0]$6794 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6777_EN[15:0]$6794 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6777_EN[15:0]$6794 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6777_EN[15:0]$6794 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6777_EN[15:0]$6794 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6777_EN[15:0]$6794 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6777_EN[15:0]$6794 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6777_EN[15:0]$6794 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6777_EN[15:0]$6794 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6777_EN[15:0]$6794 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6777_EN[15:0]$6794 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6777_EN[15:0]$6794 [0] $flatten\dut.\cpu.\rf.$0$memwr$\registers$/workspace/rtl/register_file.v:26$6777_EN[15:0]$6794 [0] }
     Consolidated identical input bits for $mux cell $flatten\dut.\memory.$procmux$7304:
       Old ports: A=16'0000000000000000, B=$flatten\dut.\memory.$2$memwr$\ram$/workspace/rtl/memory_top.v:82$2527_EN[15:0]$2545, Y=$flatten\dut.\memory.$0$memwr$\ram$/workspace/rtl/memory_top.v:82$2527_EN[15:0]$2536
       New ports: A=1'0, B=$flatten\dut.\memory.$procmux$7287_Y [0], Y=$flatten\dut.\memory.$0$memwr$\ram$/workspace/rtl/memory_top.v:82$2527_EN[15:0]$2536 [0]
@@ -2930,7 +2922,7 @@ Removed 87 multiplexer ports.
   Optimizing cells in module \soc_racing.
 Performed a total of 23 changes.
 
-16.12.5. Executing OPT_MERGE pass (detect identical cells).
+15.12.5. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\soc_racing'.
 Computing hashes of 2490 cells of `\soc_racing'.
 Finding duplicate cells in `\soc_racing'.
@@ -2939,19 +2931,19 @@ Finding duplicate cells in `\soc_racing'.
 <suppressed ~27 debug messages>
 Removed a total of 9 cells.
 
-16.12.6. Executing OPT_DFF pass (perform DFF optimizations).
+15.12.6. Executing OPT_DFF pass (perform DFF optimizations).
 
-16.12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \soc_racing..
 Removed 0 unused cells and 157 unused wires.
 <suppressed ~1 debug messages>
 
-16.12.8. Executing OPT_EXPR pass (perform const folding).
+15.12.8. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 
-16.12.9. Rerunning OPT passes. (Maybe there is more to do..)
+15.12.9. Rerunning OPT passes. (Maybe there is more to do..)
 
-16.12.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+15.12.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
 Running muxtree optimizer on module \soc_racing..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
@@ -2959,57 +2951,57 @@ Running muxtree optimizer on module \soc_racing..
 Removed 0 multiplexer ports.
 <suppressed ~224 debug messages>
 
-16.12.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+15.12.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \soc_racing.
 Performed a total of 0 changes.
 
-16.12.12. Executing OPT_MERGE pass (detect identical cells).
+15.12.12. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\soc_racing'.
 Computing hashes of 2481 cells of `\soc_racing'.
 Finding duplicate cells in `\soc_racing'.
 Removed a total of 0 cells.
 
-16.12.13. Executing OPT_DFF pass (perform DFF optimizations).
+15.12.13. Executing OPT_DFF pass (perform DFF optimizations).
 
-16.12.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.12.14. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \soc_racing..
 
-16.12.15. Executing OPT_EXPR pass (perform const folding).
+15.12.15. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 
-16.12.16. Finished fast OPT passes. (There is nothing left to do.)
+15.12.16. Finished fast OPT passes. (There is nothing left to do.)
 
-16.13. Executing FSM pass (extract and optimize FSM).
+15.13. Executing FSM pass (extract and optimize FSM).
 
-16.13.1. Executing FSM_DETECT pass (finding FSMs in design).
+15.13.1. Executing FSM_DETECT pass (finding FSMs in design).
 
-16.13.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+15.13.2. Executing FSM_EXTRACT pass (extracting FSM from design).
 
-16.13.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+15.13.3. Executing FSM_OPT pass (simple optimizations of FSMs).
 
-16.13.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.13.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \soc_racing..
 
-16.13.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+15.13.5. Executing FSM_OPT pass (simple optimizations of FSMs).
 
-16.13.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+15.13.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
 
-16.13.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+15.13.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
 
-16.13.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+15.13.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
 
-16.14. Executing OPT pass (performing simple optimizations).
+15.14. Executing OPT pass (performing simple optimizations).
 
-16.14.1. Executing OPT_EXPR pass (perform const folding).
+15.14.1. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 
-16.14.2. Executing OPT_MERGE pass (detect identical cells).
+15.14.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\soc_racing'.
 Computing hashes of 2481 cells of `\soc_racing'.
 Finding duplicate cells in `\soc_racing'.
 Removed a total of 0 cells.
 
-16.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+15.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
 Running muxtree optimizer on module \soc_racing..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
@@ -3017,17 +3009,17 @@ Running muxtree optimizer on module \soc_racing..
 Removed 0 multiplexer ports.
 <suppressed ~224 debug messages>
 
-16.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+15.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \soc_racing.
 Performed a total of 0 changes.
 
-16.14.5. Executing OPT_MERGE pass (detect identical cells).
+15.14.5. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\soc_racing'.
 Computing hashes of 2481 cells of `\soc_racing'.
 Finding duplicate cells in `\soc_racing'.
 Removed a total of 0 cells.
 
-16.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+15.14.6. Executing OPT_DFF pass (perform DFF optimizations).
 Adding SRST signal on $flatten\dut.\cpu.\pipeline.control.\id_ex.$procdff$7722 ($dff) from module soc_racing (D = $flatten\dut.\cpu.\pipeline.control.\id_ex.$procmux$6940_Y, Q = \dut.cpu.pipeline.control.id_ex.valid, rval = 1'0).
 Adding EN signal on $auto$ff.cc:337:slice$7810 ($sdff) from module soc_racing (D = \dut.cpu.pipeline.control.id_ex.valid_in, Q = \dut.cpu.pipeline.control.id_ex.valid).
 Adding SRST signal on $flatten\dut.\cpu.\pipeline.control.\id_ex.$procdff$7723 ($dff) from module soc_racing (D = $flatten\dut.\cpu.\pipeline.control.\id_ex.$procmux$6935_Y, Q = \dut.cpu.pipeline.control.id_ex.data_out, rval = 83'00000000000000000000000000000000000000000000000000000000000000000000000000000000000).
@@ -3056,54 +3048,54 @@ Adding EN signal on $auto$ff.cc:337:slice$7867 ($sdff) from module soc_racing (D
 Adding SRST signal on $flatten\dut.\memory.$procdff$7760 ($dff) from module soc_racing (D = $flatten\dut.\memory.$procmux$7268_Y, Q = \dut.memory.read_from_ram, rval = 1'0).
 Adding EN signal on $auto$ff.cc:337:slice$7871 ($sdff) from module soc_racing (D = \dut.memory.ram_selected, Q = \dut.memory.read_from_ram).
 Adding EN signal on $flatten\dut.\memory.$procdff$7761 ($dff) from module soc_racing (D = $flatten\dut.\memory.$/workspace/rtl/memory_top.v:84$memrd$2546$\ram_DATA, Q = \dut.memory.ram_read_value).
-Adding SRST signal on $flatten\dut.\memory.\instruction_rom.$procdff$7741 ($dff) from module soc_racing (D = \dut.memory.rom_read_enable, Q = \dut.memory.instruction_rom.ready, rval = 1'0).
-Adding SRST signal on $flatten\dut.\memory.\instruction_rom.$procdff$7742 ($dff) from module soc_racing (D = $flatten\dut.\memory.\instruction_rom.$procmux$7075_Y, Q = \dut.memory.instruction_rom.busy, rval = 1'0).
-Adding SRST signal on $flatten\dut.\memory.\instruction_rom.$procdff$7743 ($dff) from module soc_racing (D = $flatten\dut.\memory.\instruction_rom.$procmux$7064_Y, Q = \dut.memory.instruction_rom.saved_address, rval = 13'0000000000000).
+Adding SRST signal on $flatten\dut.\memory.\instruction_rom.$procdff$7724 ($dff) from module soc_racing (D = \dut.memory.rom_read_enable, Q = \dut.memory.instruction_rom.ready, rval = 1'0).
+Adding SRST signal on $flatten\dut.\memory.\instruction_rom.$procdff$7725 ($dff) from module soc_racing (D = $flatten\dut.\memory.\instruction_rom.$procmux$6974_Y, Q = \dut.memory.instruction_rom.busy, rval = 1'0).
+Adding SRST signal on $flatten\dut.\memory.\instruction_rom.$procdff$7726 ($dff) from module soc_racing (D = $flatten\dut.\memory.\instruction_rom.$procmux$6963_Y, Q = \dut.memory.instruction_rom.saved_address, rval = 13'0000000000000).
 Adding EN signal on $auto$ff.cc:337:slice$7880 ($sdff) from module soc_racing (D = \dut.memory.instruction_rom.address, Q = \dut.memory.instruction_rom.saved_address).
-Adding SRST signal on $flatten\dut.\memory.\instruction_rom.$procdff$7744 ($dff) from module soc_racing (D = $flatten\dut.\memory.\instruction_rom.$procmux$7058_Y [1], Q = \dut.memory.instruction_rom.remaining [1], rval = 1'0).
-Adding SRST signal on $flatten\dut.\memory.\instruction_rom.$procdff$7744 ($dff) from module soc_racing (D = { $flatten\dut.\memory.\instruction_rom.$procmux$7055_Y [31:2] $flatten\dut.\memory.\instruction_rom.$procmux$7055_Y [0] }, Q = { \dut.memory.instruction_rom.remaining [31:2] \dut.memory.instruction_rom.remaining [0] }, rval = 31'0000000000000000000000000000000).
-Adding EN signal on $auto$ff.cc:337:slice$7883 ($sdff) from module soc_racing (D = { $flatten\dut.\memory.\instruction_rom.$/workspace/rtl/slow_rom.v:38$sub$6709_Y [31:2] $flatten\dut.\memory.\instruction_rom.$/workspace/rtl/slow_rom.v:38$sub$6709_Y [0] }, Q = { \dut.memory.instruction_rom.remaining [31:2] \dut.memory.instruction_rom.remaining [0] }).
-Adding EN signal on $auto$ff.cc:337:slice$7882 ($sdff) from module soc_racing (D = $flatten\dut.\memory.\instruction_rom.$procmux$7058_Y [1], Q = \dut.memory.instruction_rom.remaining [1]).
-Adding SRST signal on $flatten\dut.\memory.\peripherals.$procdff$7752 ($dff) from module soc_racing (D = $flatten\dut.\memory.\peripherals.$procmux$7166_Y, Q = \dut.memory.peripherals.next_score, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\dut.\memory.\instruction_rom.$procdff$7727 ($dff) from module soc_racing (D = $flatten\dut.\memory.\instruction_rom.$procmux$6957_Y [1], Q = \dut.memory.instruction_rom.remaining [1], rval = 1'0).
+Adding SRST signal on $flatten\dut.\memory.\instruction_rom.$procdff$7727 ($dff) from module soc_racing (D = { $flatten\dut.\memory.\instruction_rom.$procmux$6954_Y [31:2] $flatten\dut.\memory.\instruction_rom.$procmux$6954_Y [0] }, Q = { \dut.memory.instruction_rom.remaining [31:2] \dut.memory.instruction_rom.remaining [0] }, rval = 31'0000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$7883 ($sdff) from module soc_racing (D = { $flatten\dut.\memory.\instruction_rom.$/workspace/rtl/slow_rom.v:38$sub$6850_Y [31:2] $flatten\dut.\memory.\instruction_rom.$/workspace/rtl/slow_rom.v:38$sub$6850_Y [0] }, Q = { \dut.memory.instruction_rom.remaining [31:2] \dut.memory.instruction_rom.remaining [0] }).
+Adding EN signal on $auto$ff.cc:337:slice$7882 ($sdff) from module soc_racing (D = $flatten\dut.\memory.\instruction_rom.$procmux$6957_Y [1], Q = \dut.memory.instruction_rom.remaining [1]).
+Adding SRST signal on $flatten\dut.\memory.\peripherals.$procdff$7735 ($dff) from module soc_racing (D = $flatten\dut.\memory.\peripherals.$procmux$7065_Y, Q = \dut.memory.peripherals.next_score, rval = 16'0000000000000000).
 Adding EN signal on $auto$ff.cc:337:slice$7898 ($sdff) from module soc_racing (D = \dut.cpu.pipeline.control.id_ex.data_out [28:13], Q = \dut.memory.peripherals.next_score).
-Adding SRST signal on $flatten\dut.\memory.\peripherals.$procdff$7751 ($dff) from module soc_racing (D = $flatten\dut.\memory.\peripherals.$2$lookahead\next_pixels$6674[63:0]$6682, Q = \dut.memory.peripherals.next_pixels, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
-Adding EN signal on $auto$ff.cc:337:slice$7902 ($sdff) from module soc_racing (D = $flatten\dut.\memory.\peripherals.$/workspace/rtl/mmio_peripherals.v:80$or$6694_Y, Q = \dut.memory.peripherals.next_pixels).
-Adding SRST signal on $flatten\dut.\memory.\peripherals.$procdff$7750 ($dff) from module soc_racing (D = $flatten\dut.\memory.\peripherals.$procmux$7175_Y, Q = \dut.memory.peripherals.race_score, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\dut.\memory.\peripherals.$procdff$7734 ($dff) from module soc_racing (D = $flatten\dut.\memory.\peripherals.$2$lookahead\next_pixels$6815[63:0]$6823, Q = \dut.memory.peripherals.next_pixels, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$7902 ($sdff) from module soc_racing (D = $flatten\dut.\memory.\peripherals.$/workspace/rtl/mmio_peripherals.v:80$or$6835_Y, Q = \dut.memory.peripherals.next_pixels).
+Adding SRST signal on $flatten\dut.\memory.\peripherals.$procdff$7733 ($dff) from module soc_racing (D = $flatten\dut.\memory.\peripherals.$procmux$7074_Y, Q = \dut.memory.peripherals.race_score, rval = 16'0000000000000000).
 Adding EN signal on $auto$ff.cc:337:slice$7908 ($sdff) from module soc_racing (D = \dut.memory.peripherals.next_score, Q = \dut.memory.peripherals.race_score).
-Adding SRST signal on $flatten\dut.\memory.\peripherals.$procdff$7749 ($dff) from module soc_racing (D = $flatten\dut.\memory.\peripherals.$procmux$7184_Y, Q = \dut.memory.peripherals.race_over, rval = 1'0).
+Adding SRST signal on $flatten\dut.\memory.\peripherals.$procdff$7732 ($dff) from module soc_racing (D = $flatten\dut.\memory.\peripherals.$procmux$7083_Y, Q = \dut.memory.peripherals.race_over, rval = 1'0).
 Adding EN signal on $auto$ff.cc:337:slice$7912 ($sdff) from module soc_racing (D = \dut.cpu.pipeline.control.id_ex.data_out [13], Q = \dut.memory.peripherals.race_over).
-Adding SRST signal on $flatten\dut.\memory.\peripherals.$procdff$7748 ($dff) from module soc_racing (D = $flatten\dut.\memory.\peripherals.$procmux$7148_Y, Q = \dut.memory.peripherals.frame_ready, rval = 1'0).
-Adding SRST signal on $flatten\dut.\memory.\peripherals.$procdff$7747 ($dff) from module soc_racing (D = $flatten\dut.\memory.\peripherals.$procmux$7193_Y, Q = \dut.memory.peripherals.matrix_pixels, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding SRST signal on $flatten\dut.\memory.\peripherals.$procdff$7731 ($dff) from module soc_racing (D = $flatten\dut.\memory.\peripherals.$procmux$7047_Y, Q = \dut.memory.peripherals.frame_ready, rval = 1'0).
+Adding SRST signal on $flatten\dut.\memory.\peripherals.$procdff$7730 ($dff) from module soc_racing (D = $flatten\dut.\memory.\peripherals.$procmux$7092_Y, Q = \dut.memory.peripherals.matrix_pixels, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
 Adding EN signal on $auto$ff.cc:337:slice$7921 ($sdff) from module soc_racing (D = \dut.memory.peripherals.next_pixels, Q = \dut.memory.peripherals.matrix_pixels).
-Adding SRST signal on $flatten\dut.\memory.\peripherals.$procdff$7746 ($dff) from module soc_racing (D = $flatten\dut.\memory.\peripherals.$procmux$7204_Y, Q = \dut.memory.peripherals.reaction_result, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\dut.\memory.\peripherals.$procdff$7729 ($dff) from module soc_racing (D = $flatten\dut.\memory.\peripherals.$procmux$7103_Y, Q = \dut.memory.peripherals.reaction_result, rval = 16'0000000000000000).
 Adding EN signal on $auto$ff.cc:337:slice$7925 ($sdff) from module soc_racing (D = \dut.cpu.pipeline.control.id_ex.data_out [28:13], Q = \dut.memory.peripherals.reaction_result).
-Adding SRST signal on $flatten\dut.\memory.\peripherals.$procdff$7745 ($dff) from module soc_racing (D = $flatten\dut.\memory.\peripherals.$procmux$7216_Y, Q = \dut.memory.peripherals.reaction_led, rval = 1'0).
+Adding SRST signal on $flatten\dut.\memory.\peripherals.$procdff$7728 ($dff) from module soc_racing (D = $flatten\dut.\memory.\peripherals.$procmux$7115_Y, Q = \dut.memory.peripherals.reaction_led, rval = 1'0).
 Adding EN signal on $auto$ff.cc:337:slice$7929 ($sdff) from module soc_racing (D = \dut.cpu.pipeline.control.id_ex.data_out [13], Q = \dut.memory.peripherals.reaction_led).
-Adding SRST signal on $flatten\dut.\cpu.\pipeline.control.$procdff$7740 ($dff) from module soc_racing (D = $flatten\dut.\cpu.\pipeline.control.$procmux$7013_Y, Q = \dut.cpu.pipeline.control.data_pending, rval = 1'0).
-Adding EN signal on $auto$ff.cc:337:slice$7933 ($sdff) from module soc_racing (D = $flatten\dut.\cpu.\pipeline.control.$procmux$7013_Y, Q = \dut.cpu.pipeline.control.data_pending).
-Adding SRST signal on $flatten\dut.\cpu.\pipeline.control.$procdff$7739 ($dff) from module soc_racing (D = $flatten\dut.\cpu.\pipeline.control.$procmux$7018_Y, Q = \dut.cpu.pipeline.control.pending_address, rval = 13'0000000000000).
+Adding SRST signal on $flatten\dut.\cpu.\pipeline.control.$procdff$7754 ($dff) from module soc_racing (D = $flatten\dut.\cpu.\pipeline.control.$procmux$7223_Y, Q = \dut.cpu.pipeline.control.data_pending, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$7933 ($sdff) from module soc_racing (D = $flatten\dut.\cpu.\pipeline.control.$procmux$7223_Y, Q = \dut.cpu.pipeline.control.data_pending).
+Adding SRST signal on $flatten\dut.\cpu.\pipeline.control.$procdff$7753 ($dff) from module soc_racing (D = $flatten\dut.\cpu.\pipeline.control.$procmux$7228_Y, Q = \dut.cpu.pipeline.control.pending_address, rval = 13'0000000000000).
 Adding EN signal on $auto$ff.cc:337:slice$7937 ($sdff) from module soc_racing (D = \dut.cpu.pipeline.control.pc.address, Q = \dut.cpu.pipeline.control.pending_address).
-Adding SRST signal on $flatten\dut.\cpu.\pipeline.control.$procdff$7738 ($dff) from module soc_racing (D = $flatten\dut.\cpu.\pipeline.control.$procmux$7023_Y, Q = \dut.cpu.pipeline.control.discard_response, rval = 1'0).
+Adding SRST signal on $flatten\dut.\cpu.\pipeline.control.$procdff$7752 ($dff) from module soc_racing (D = $flatten\dut.\cpu.\pipeline.control.$procmux$7233_Y, Q = \dut.cpu.pipeline.control.discard_response, rval = 1'0).
 Adding EN signal on $auto$ff.cc:337:slice$7939 ($sdff) from module soc_racing (D = 1'1, Q = \dut.cpu.pipeline.control.discard_response).
-Adding SRST signal on $flatten\dut.\cpu.\pipeline.control.$procdff$7737 ($dff) from module soc_racing (D = $flatten\dut.\cpu.\pipeline.control.$procmux$7031_Y, Q = \dut.cpu.pipeline.control.fetch_pending, rval = 1'0).
+Adding SRST signal on $flatten\dut.\cpu.\pipeline.control.$procdff$7751 ($dff) from module soc_racing (D = $flatten\dut.\cpu.\pipeline.control.$procmux$7241_Y, Q = \dut.cpu.pipeline.control.fetch_pending, rval = 1'0).
 Adding EN signal on $auto$ff.cc:337:slice$7943 ($sdff) from module soc_racing (D = 1'1, Q = \dut.cpu.pipeline.control.fetch_pending).
-Adding SRST signal on $flatten\dut.\cpu.\pipeline.control.$procdff$7736 ($dff) from module soc_racing (D = $flatten\dut.\cpu.\pipeline.control.$procmux$7039_Y, Q = \dut.cpu.pipeline.control.fault, rval = 1'0).
+Adding SRST signal on $flatten\dut.\cpu.\pipeline.control.$procdff$7750 ($dff) from module soc_racing (D = $flatten\dut.\cpu.\pipeline.control.$procmux$7249_Y, Q = \dut.cpu.pipeline.control.fault, rval = 1'0).
 Adding EN signal on $auto$ff.cc:337:slice$7947 ($sdff) from module soc_racing (D = \dut.cpu.pipeline.control.fail, Q = \dut.cpu.pipeline.control.fault).
-Adding SRST signal on $flatten\dut.\cpu.\pipeline.control.$procdff$7735 ($dff) from module soc_racing (D = $flatten\dut.\cpu.\pipeline.control.$procmux$7044_Y, Q = \dut.cpu.pipeline.control.halted, rval = 1'0).
+Adding SRST signal on $flatten\dut.\cpu.\pipeline.control.$procdff$7749 ($dff) from module soc_racing (D = $flatten\dut.\cpu.\pipeline.control.$procmux$7254_Y, Q = \dut.cpu.pipeline.control.halted, rval = 1'0).
 Adding EN signal on $auto$ff.cc:337:slice$7949 ($sdff) from module soc_racing (D = 1'1, Q = \dut.cpu.pipeline.control.halted).
 
-16.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \soc_racing..
 Removed 77 unused cells and 77 unused wires.
 <suppressed ~78 debug messages>
 
-16.14.8. Executing OPT_EXPR pass (perform const folding).
+15.14.8. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 <suppressed ~4 debug messages>
 
-16.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+15.14.9. Rerunning OPT passes. (Maybe there is more to do..)
 
-16.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+15.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
 Running muxtree optimizer on module \soc_racing..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
@@ -3111,11 +3103,11 @@ Running muxtree optimizer on module \soc_racing..
 Removed 0 multiplexer ports.
 <suppressed ~125 debug messages>
 
-16.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+15.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \soc_racing.
 Performed a total of 0 changes.
 
-16.14.12. Executing OPT_MERGE pass (detect identical cells).
+15.14.12. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\soc_racing'.
 Computing hashes of 2444 cells of `\soc_racing'.
 Finding duplicate cells in `\soc_racing'.
@@ -3124,19 +3116,19 @@ Finding duplicate cells in `\soc_racing'.
 <suppressed ~18 debug messages>
 Removed a total of 6 cells.
 
-16.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+15.14.13. Executing OPT_DFF pass (perform DFF optimizations).
 
-16.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \soc_racing..
 Removed 0 unused cells and 6 unused wires.
 <suppressed ~1 debug messages>
 
-16.14.15. Executing OPT_EXPR pass (perform const folding).
+15.14.15. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 
-16.14.16. Rerunning OPT passes. (Maybe there is more to do..)
+15.14.16. Rerunning OPT passes. (Maybe there is more to do..)
 
-16.14.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+15.14.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
 Running muxtree optimizer on module \soc_racing..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
@@ -3144,27 +3136,27 @@ Running muxtree optimizer on module \soc_racing..
 Removed 0 multiplexer ports.
 <suppressed ~125 debug messages>
 
-16.14.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+15.14.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \soc_racing.
 Performed a total of 0 changes.
 
-16.14.19. Executing OPT_MERGE pass (detect identical cells).
+15.14.19. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\soc_racing'.
 Computing hashes of 2438 cells of `\soc_racing'.
 Finding duplicate cells in `\soc_racing'.
 Removed a total of 0 cells.
 
-16.14.20. Executing OPT_DFF pass (perform DFF optimizations).
+15.14.20. Executing OPT_DFF pass (perform DFF optimizations).
 
-16.14.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.14.21. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \soc_racing..
 
-16.14.22. Executing OPT_EXPR pass (perform const folding).
+15.14.22. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 
-16.14.23. Finished fast OPT passes. (There is nothing left to do.)
+15.14.23. Finished fast OPT passes. (There is nothing left to do.)
 
-16.15. Executing WREDUCE pass (reducing word size of cells).
+15.15. Executing WREDUCE pass (reducing word size of cells).
 Removed top 29 address bits (of 32) from memory init port soc_racing.$flatten\dut.\cpu.\rf.$auto$proc_memwr.cc:46:proc_memwr$7785 (dut.cpu.rf.registers).
 Removed top 29 address bits (of 32) from memory init port soc_racing.$flatten\dut.\cpu.\rf.$auto$proc_memwr.cc:46:proc_memwr$7784 (dut.cpu.rf.registers).
 Removed top 29 address bits (of 32) from memory init port soc_racing.$flatten\dut.\cpu.\rf.$auto$proc_memwr.cc:46:proc_memwr$7783 (dut.cpu.rf.registers).
@@ -5227,16 +5219,16 @@ Converting cell soc_racing.$flatten\dut.\cached.cache.$/workspace/rtl/instructio
 Removed top 1 bits (of 5) from port A of cell soc_racing.$flatten\dut.\cached.cache.$/workspace/rtl/instruction_cache.v:52$neg$448 ($neg).
 Converting cell soc_racing.$flatten\dut.\cached.cache.$/workspace/rtl/instruction_cache.v:61$neg$476 ($neg) from signed to unsigned.
 Removed top 1 bits (of 5) from port A of cell soc_racing.$flatten\dut.\cached.cache.$/workspace/rtl/instruction_cache.v:61$neg$476 ($neg).
-Removed top 31 bits (of 32) from port B of cell soc_racing.$flatten\dut.\memory.\instruction_rom.$/workspace/rtl/slow_rom.v:38$sub$6709 ($sub).
-Removed top 31 bits (of 32) from port B of cell soc_racing.$flatten\dut.\memory.\instruction_rom.$/workspace/rtl/slow_rom.v:20$eq$6699 ($eq).
-Removed top 26 bits (of 33) from port A of cell soc_racing.$flatten\dut.\memory.\peripherals.$/workspace/rtl/mmio_peripherals.v:80$neg$6688 ($neg).
-Converting cell soc_racing.$flatten\dut.\memory.\peripherals.$/workspace/rtl/mmio_peripherals.v:80$neg$6688 ($neg) from signed to unsigned.
-Removed top 1 bits (of 7) from port A of cell soc_racing.$flatten\dut.\memory.\peripherals.$/workspace/rtl/mmio_peripherals.v:80$neg$6688 ($neg).
-Removed top 25 bits (of 32) from port B of cell soc_racing.$flatten\dut.\memory.\peripherals.$/workspace/rtl/mmio_peripherals.v:48$shiftx$6673 ($shiftx).
-Removed top 3 bits (of 5) from port B of cell soc_racing.$flatten\dut.\memory.\peripherals.$/workspace/rtl/mmio_peripherals.v:25$eq$6670 ($eq).
-Removed top 1 bits (of 5) from port B of cell soc_racing.$flatten\dut.\cpu.$/workspace/rtl/cpu_core.v:45$eq$6658 ($eq).
-Removed top 1 bits (of 5) from port B of cell soc_racing.$flatten\dut.\cpu.$/workspace/rtl/cpu_core.v:111$eq$6664 ($eq).
-Removed top 1 bits (of 5) from port B of cell soc_racing.$flatten\dut.\cpu.$/workspace/rtl/cpu_core.v:112$eq$6665 ($eq).
+Removed top 31 bits (of 32) from port B of cell soc_racing.$flatten\dut.\memory.\instruction_rom.$/workspace/rtl/slow_rom.v:38$sub$6850 ($sub).
+Removed top 31 bits (of 32) from port B of cell soc_racing.$flatten\dut.\memory.\instruction_rom.$/workspace/rtl/slow_rom.v:20$eq$6840 ($eq).
+Removed top 26 bits (of 33) from port A of cell soc_racing.$flatten\dut.\memory.\peripherals.$/workspace/rtl/mmio_peripherals.v:80$neg$6829 ($neg).
+Converting cell soc_racing.$flatten\dut.\memory.\peripherals.$/workspace/rtl/mmio_peripherals.v:80$neg$6829 ($neg) from signed to unsigned.
+Removed top 1 bits (of 7) from port A of cell soc_racing.$flatten\dut.\memory.\peripherals.$/workspace/rtl/mmio_peripherals.v:80$neg$6829 ($neg).
+Removed top 25 bits (of 32) from port B of cell soc_racing.$flatten\dut.\memory.\peripherals.$/workspace/rtl/mmio_peripherals.v:48$shiftx$6814 ($shiftx).
+Removed top 3 bits (of 5) from port B of cell soc_racing.$flatten\dut.\memory.\peripherals.$/workspace/rtl/mmio_peripherals.v:25$eq$6811 ($eq).
+Removed top 1 bits (of 5) from port B of cell soc_racing.$flatten\dut.\cpu.$/workspace/rtl/cpu_core.v:43$eq$6658 ($eq).
+Removed top 1 bits (of 5) from port B of cell soc_racing.$flatten\dut.\cpu.$/workspace/rtl/cpu_core.v:74$eq$6664 ($eq).
+Removed top 1 bits (of 5) from port B of cell soc_racing.$flatten\dut.\cpu.$/workspace/rtl/cpu_core.v:75$eq$6665 ($eq).
 Removed top 12 bits (of 13) from port B of cell soc_racing.$flatten\dut.\cpu.\pipeline.control.\pc.$/workspace/rtl/program_counter.v:16$add$6854 ($add).
 Removed top 2 bits (of 5) from port B of cell soc_racing.$flatten\dut.\cpu.\pipeline.control.\hazards.$/workspace/rtl/hazard_unit.v:15$le$6857 ($le).
 Removed top 2 bits (of 5) from port B of cell soc_racing.$flatten\dut.\cpu.\pipeline.control.\hazards.$/workspace/rtl/hazard_unit.v:16$eq$6859 ($eq).
@@ -5248,37 +5240,37 @@ Removed top 1 bits (of 5) from port B of cell soc_racing.$flatten\dut.\cpu.\pipe
 Removed top 1 bits (of 5) from port B of cell soc_racing.$flatten\dut.\cpu.\pipeline.control.\decoder.$/workspace/rtl/instruction_decoder.v:15$eq$6893 ($eq).
 Removed top 1 bits (of 5) from port B of cell soc_racing.$flatten\dut.\cpu.\pipeline.control.\decoder.$/workspace/rtl/instruction_decoder.v:16$eq$6894 ($eq).
 Removed top 1 bits (of 5) from port B of cell soc_racing.$flatten\dut.\cpu.\pipeline.control.\decoder.$/workspace/rtl/instruction_decoder.v:17$eq$6895 ($eq).
-Removed top 30 bits (of 32) from mux cell soc_racing.$flatten\dut.\memory.\instruction_rom.$procmux$7058 ($mux).
-Removed top 30 bits (of 32) from mux cell soc_racing.$flatten\dut.\memory.\instruction_rom.$procmux$7055 ($mux).
-Removed top 30 bits (of 32) from mux cell soc_racing.$flatten\dut.\memory.\instruction_rom.$procmux$7053 ($mux).
-Removed top 6 bits (of 8) from port B of cell soc_racing.$flatten\dut.\memory.\peripherals.$procmux$7228_CMP0 ($eq).
-Removed top 8 bits (of 16) from mux cell soc_racing.$flatten\dut.\memory.\peripherals.$procmux$7222 ($mux).
-Removed top 7 bits (of 8) from port B of cell soc_racing.$flatten\dut.\memory.\peripherals.$procmux$7089_CMP0 ($eq).
-Removed top 6 bits (of 8) from port B of cell soc_racing.$flatten\dut.\memory.\peripherals.$procmux$7088_CMP0 ($eq).
-Removed top 3 bits (of 8) from port B of cell soc_racing.$flatten\dut.\memory.\peripherals.$procmux$7087_CMP0 ($eq).
-Removed top 3 bits (of 8) from port B of cell soc_racing.$flatten\dut.\memory.\peripherals.$procmux$7086_CMP0 ($eq).
-Removed top 4 bits (of 5) from port B of cell soc_racing.$flatten\dut.\cpu.\datapath.$procmux$7009_CMP0 ($eq).
-Removed top 3 bits (of 5) from port B of cell soc_racing.$flatten\dut.\cpu.\datapath.$procmux$7008_CMP0 ($eq).
-Removed top 3 bits (of 5) from port B of cell soc_racing.$flatten\dut.\cpu.\datapath.$procmux$7007_CMP0 ($eq).
-Removed top 2 bits (of 5) from port B of cell soc_racing.$flatten\dut.\cpu.\datapath.$procmux$7006_CMP0 ($eq).
-Removed top 2 bits (of 5) from port B of cell soc_racing.$flatten\dut.\cpu.\datapath.$procmux$7005_CMP0 ($eq).
-Removed top 2 bits (of 5) from port B of cell soc_racing.$flatten\dut.\cpu.\datapath.$procmux$7004_CMP0 ($eq).
-Removed top 2 bits (of 5) from port B of cell soc_racing.$flatten\dut.\cpu.\datapath.$procmux$7003_CMP0 ($eq).
-Removed top 1 bits (of 5) from port B of cell soc_racing.$flatten\dut.\cpu.\datapath.$procmux$7002_CMP0 ($eq).
-Removed top 30 bits (of 32) from wire soc_racing.$flatten\dut.\memory.\instruction_rom.$procmux$7053_Y.
-Removed top 30 bits (of 32) from wire soc_racing.$flatten\dut.\memory.\instruction_rom.$procmux$7058_Y.
-Removed top 30 bits (of 32) from wire soc_racing.$flatten\dut.\memory.\instruction_rom.$procmux$7055_Y.
+Removed top 30 bits (of 32) from mux cell soc_racing.$flatten\dut.\memory.\instruction_rom.$procmux$6957 ($mux).
+Removed top 30 bits (of 32) from mux cell soc_racing.$flatten\dut.\memory.\instruction_rom.$procmux$6954 ($mux).
+Removed top 30 bits (of 32) from mux cell soc_racing.$flatten\dut.\memory.\instruction_rom.$procmux$6952 ($mux).
+Removed top 6 bits (of 8) from port B of cell soc_racing.$flatten\dut.\memory.\peripherals.$procmux$7127_CMP0 ($eq).
+Removed top 8 bits (of 16) from mux cell soc_racing.$flatten\dut.\memory.\peripherals.$procmux$7121 ($mux).
+Removed top 7 bits (of 8) from port B of cell soc_racing.$flatten\dut.\memory.\peripherals.$procmux$6988_CMP0 ($eq).
+Removed top 6 bits (of 8) from port B of cell soc_racing.$flatten\dut.\memory.\peripherals.$procmux$6987_CMP0 ($eq).
+Removed top 3 bits (of 8) from port B of cell soc_racing.$flatten\dut.\memory.\peripherals.$procmux$6986_CMP0 ($eq).
+Removed top 3 bits (of 8) from port B of cell soc_racing.$flatten\dut.\memory.\peripherals.$procmux$6985_CMP0 ($eq).
+Removed top 4 bits (of 5) from port B of cell soc_racing.$flatten\dut.\cpu.\datapath.$procmux$7219_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell soc_racing.$flatten\dut.\cpu.\datapath.$procmux$7218_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell soc_racing.$flatten\dut.\cpu.\datapath.$procmux$7217_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell soc_racing.$flatten\dut.\cpu.\datapath.$procmux$7216_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell soc_racing.$flatten\dut.\cpu.\datapath.$procmux$7215_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell soc_racing.$flatten\dut.\cpu.\datapath.$procmux$7214_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell soc_racing.$flatten\dut.\cpu.\datapath.$procmux$7213_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell soc_racing.$flatten\dut.\cpu.\datapath.$procmux$7212_CMP0 ($eq).
+Removed top 30 bits (of 32) from wire soc_racing.$flatten\dut.\memory.\instruction_rom.$procmux$6952_Y.
+Removed top 30 bits (of 32) from wire soc_racing.$flatten\dut.\memory.\instruction_rom.$procmux$6957_Y.
+Removed top 30 bits (of 32) from wire soc_racing.$flatten\dut.\memory.\instruction_rom.$procmux$6954_Y.
 Removed top 8 bits (of 16) from wire soc_racing.$flatten\dut.\memory.\peripherals.$2\read_value[15:0].
 
-16.16. Executing PEEPOPT pass (run peephole optimizers).
-shiftpow2 pattern in soc_racing: shift=$flatten\dut.\memory.\peripherals.$/workspace/rtl/mmio_peripherals.v:48$shiftx$6673, index=\dut.cpu.alu_result [2:0], stride=8, width=8, ways=8
+15.16. Executing PEEPOPT pass (run peephole optimizers).
+shiftpow2 pattern in soc_racing: shift=$flatten\dut.\memory.\peripherals.$/workspace/rtl/mmio_peripherals.v:48$shiftx$6814, index=\dut.cpu.alu_result [2:0], stride=8, width=8, ways=8
 
-16.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.17. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \soc_racing..
 Removed 0 unused cells and 4 unused wires.
 <suppressed ~1 debug messages>
 
-16.18. Executing SHARE pass (SAT-based resource sharing).
+15.18. Executing SHARE pass (SAT-based resource sharing).
 Found 6 cells in module soc_racing that may be considered for resource sharing.
   Analyzing resource sharing options for $flatten\dut.\cached.cache.$/workspace/rtl/instruction_cache.v:36$memrd$408$\words ($memrd):
     Found 1 activation_patterns using ctrl signal { \dut.cached.cache.miss_address [0] \dut.cached.cache.miss_pending }.
@@ -5295,93 +5287,93 @@ Found 6 cells in module soc_racing that may be considered for resource sharing.
   Analyzing resource sharing options for $auto$share.cc:717:make_supercell$7958 ($memrd):
     Found 2 activation_patterns using ctrl signal { \dut.cached.cache.miss_address [0] \dut.cached.cache.miss_pending }.
     No candidates found.
-  Analyzing resource sharing options for $flatten\dut.\cpu.\rf.$/workspace/rtl/register_file.v:19$memrd$6823$\registers ($memrd):
-    Found 1 activation_patterns using ctrl signal $flatten\dut.\cpu.\rf.$/workspace/rtl/register_file.v:19$eq$6822_Y.
-    Found 1 candidates: $flatten\dut.\cpu.\rf.$/workspace/rtl/register_file.v:18$memrd$6820$\registers
-    Analyzing resource sharing with $flatten\dut.\cpu.\rf.$/workspace/rtl/register_file.v:18$memrd$6820$\registers ($memrd):
-      Found 1 activation_patterns using ctrl signal $flatten\dut.\cpu.\rf.$/workspace/rtl/register_file.v:18$eq$6819_Y.
-      Activation pattern for cell $flatten\dut.\cpu.\rf.$/workspace/rtl/register_file.v:19$memrd$6823$\registers: $flatten\dut.\cpu.\rf.$/workspace/rtl/register_file.v:19$eq$6822_Y = 1'0
-      Activation pattern for cell $flatten\dut.\cpu.\rf.$/workspace/rtl/register_file.v:18$memrd$6820$\registers: $flatten\dut.\cpu.\rf.$/workspace/rtl/register_file.v:18$eq$6819_Y = 1'0
+  Analyzing resource sharing options for $flatten\dut.\cpu.\rf.$/workspace/rtl/register_file.v:19$memrd$6782$\registers ($memrd):
+    Found 1 activation_patterns using ctrl signal $flatten\dut.\cpu.\rf.$/workspace/rtl/register_file.v:19$eq$6781_Y.
+    Found 1 candidates: $flatten\dut.\cpu.\rf.$/workspace/rtl/register_file.v:18$memrd$6779$\registers
+    Analyzing resource sharing with $flatten\dut.\cpu.\rf.$/workspace/rtl/register_file.v:18$memrd$6779$\registers ($memrd):
+      Found 1 activation_patterns using ctrl signal $flatten\dut.\cpu.\rf.$/workspace/rtl/register_file.v:18$eq$6778_Y.
+      Activation pattern for cell $flatten\dut.\cpu.\rf.$/workspace/rtl/register_file.v:19$memrd$6782$\registers: $flatten\dut.\cpu.\rf.$/workspace/rtl/register_file.v:19$eq$6781_Y = 1'0
+      Activation pattern for cell $flatten\dut.\cpu.\rf.$/workspace/rtl/register_file.v:18$memrd$6779$\registers: $flatten\dut.\cpu.\rf.$/workspace/rtl/register_file.v:18$eq$6778_Y = 1'0
       Size of SAT problem: 6 cells, 86 variables, 205 clauses
       According to the SAT solver this pair of cells can not be shared.
-      Model from SAT solver: { $flatten\dut.\cpu.\rf.$/workspace/rtl/register_file.v:18$eq$6819_Y $flatten\dut.\cpu.\rf.$/workspace/rtl/register_file.v:19$eq$6822_Y } = 2'00
-  Analyzing resource sharing options for $flatten\dut.\cpu.\rf.$/workspace/rtl/register_file.v:18$memrd$6820$\registers ($memrd):
-    Found 1 activation_patterns using ctrl signal $flatten\dut.\cpu.\rf.$/workspace/rtl/register_file.v:18$eq$6819_Y.
+      Model from SAT solver: { $flatten\dut.\cpu.\rf.$/workspace/rtl/register_file.v:18$eq$6778_Y $flatten\dut.\cpu.\rf.$/workspace/rtl/register_file.v:19$eq$6781_Y } = 2'00
+  Analyzing resource sharing options for $flatten\dut.\cpu.\rf.$/workspace/rtl/register_file.v:18$memrd$6779$\registers ($memrd):
+    Found 1 activation_patterns using ctrl signal $flatten\dut.\cpu.\rf.$/workspace/rtl/register_file.v:18$eq$6778_Y.
     No candidates found.
-  Analyzing resource sharing options for $flatten\dut.\cpu.\datapath.$/workspace/rtl/alu.v:21$shr$6809 ($shr):
-    Found 1 activation_patterns using ctrl signal $flatten\dut.\cpu.\datapath.$procmux$7002_CMP.
+  Analyzing resource sharing options for $flatten\dut.\cpu.\datapath.$/workspace/rtl/alu.v:21$shr$6768 ($shr):
+    Found 1 activation_patterns using ctrl signal $flatten\dut.\cpu.\datapath.$procmux$7212_CMP.
     No candidates found.
-  Analyzing resource sharing options for $flatten\dut.\cpu.\datapath.$/workspace/rtl/alu.v:20$shl$6808 ($shl):
-    Found 1 activation_patterns using ctrl signal $flatten\dut.\cpu.\datapath.$procmux$7003_CMP.
+  Analyzing resource sharing options for $flatten\dut.\cpu.\datapath.$/workspace/rtl/alu.v:20$shl$6767 ($shl):
+    Found 1 activation_patterns using ctrl signal $flatten\dut.\cpu.\datapath.$procmux$7213_CMP.
     No candidates found.
 Removing 2 cells in module soc_racing:
   Removing cell $flatten\dut.\cached.cache.$/workspace/rtl/instruction_cache.v:37$memrd$410$\words ($memrd).
   Removing cell $flatten\dut.\cached.cache.$/workspace/rtl/instruction_cache.v:36$memrd$408$\words ($memrd).
 
-16.19. Executing TECHMAP pass (map to technology primitives).
+15.19. Executing TECHMAP pass (map to technology primitives).
 
-16.19.1. Executing Verilog-2005 frontend: /share/cmp2lut.v
+15.19.1. Executing Verilog-2005 frontend: /share/cmp2lut.v
 Parsing Verilog input from `/share/cmp2lut.v' to AST representation.
 Generating RTLIL representation for module `\_90_lut_cmp_'.
 Successfully finished Verilog frontend.
 
-16.19.2. Continuing TECHMAP pass.
+15.19.2. Continuing TECHMAP pass.
 No more expansions possible.
 <suppressed ~84 debug messages>
 
-16.20. Executing OPT_EXPR pass (perform const folding).
+15.20. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 <suppressed ~1 debug messages>
 
-16.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.21. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \soc_racing..
 Removed 0 unused cells and 2 unused wires.
 <suppressed ~2 debug messages>
 
-16.22. Executing ALUMACC pass (create $alu and $macc cells).
+15.22. Executing ALUMACC pass (create $alu and $macc cells).
 Extracting $alu and $macc cells in module soc_racing:
-  creating $macc model for $flatten\dut.\memory.\peripherals.$/workspace/rtl/mmio_peripherals.v:80$neg$6688 ($neg).
+  creating $macc model for $flatten\dut.\memory.\peripherals.$/workspace/rtl/mmio_peripherals.v:80$neg$6829 ($neg).
   creating $macc model for $flatten\dut.\cpu.\pipeline.control.\pc.$/workspace/rtl/program_counter.v:16$add$6854 ($add).
-  creating $macc model for $flatten\dut.\cpu.\datapath.$/workspace/rtl/alu.v:14$add$6802 ($add).
-  creating $macc model for $flatten\dut.\memory.\instruction_rom.$/workspace/rtl/slow_rom.v:38$sub$6709 ($sub).
-  creating $macc model for $flatten\dut.\cpu.\datapath.$/workspace/rtl/alu.v:15$sub$6803 ($sub).
+  creating $macc model for $flatten\dut.\cpu.\datapath.$/workspace/rtl/alu.v:14$add$6761 ($add).
+  creating $macc model for $flatten\dut.\memory.\instruction_rom.$/workspace/rtl/slow_rom.v:38$sub$6850 ($sub).
+  creating $macc model for $flatten\dut.\cpu.\datapath.$/workspace/rtl/alu.v:15$sub$6762 ($sub).
   creating $macc model for $flatten\dut.\cached.cache.$/workspace/rtl/instruction_cache.v:61$neg$476 ($neg).
   creating $macc model for $flatten\dut.\cached.cache.$/workspace/rtl/instruction_cache.v:52$neg$448 ($neg).
   creating $alu model for $macc $flatten\dut.\cached.cache.$/workspace/rtl/instruction_cache.v:52$neg$448.
   creating $alu model for $macc $flatten\dut.\cached.cache.$/workspace/rtl/instruction_cache.v:61$neg$476.
-  creating $alu model for $macc $flatten\dut.\cpu.\datapath.$/workspace/rtl/alu.v:15$sub$6803.
-  creating $alu model for $macc $flatten\dut.\memory.\instruction_rom.$/workspace/rtl/slow_rom.v:38$sub$6709.
-  creating $alu model for $macc $flatten\dut.\cpu.\datapath.$/workspace/rtl/alu.v:14$add$6802.
+  creating $alu model for $macc $flatten\dut.\cpu.\datapath.$/workspace/rtl/alu.v:15$sub$6762.
+  creating $alu model for $macc $flatten\dut.\memory.\instruction_rom.$/workspace/rtl/slow_rom.v:38$sub$6850.
+  creating $alu model for $macc $flatten\dut.\cpu.\datapath.$/workspace/rtl/alu.v:14$add$6761.
   creating $alu model for $macc $flatten\dut.\cpu.\pipeline.control.\pc.$/workspace/rtl/program_counter.v:16$add$6854.
-  creating $alu model for $macc $flatten\dut.\memory.\peripherals.$/workspace/rtl/mmio_peripherals.v:80$neg$6688.
+  creating $alu model for $macc $flatten\dut.\memory.\peripherals.$/workspace/rtl/mmio_peripherals.v:80$neg$6829.
   creating $alu model for $flatten\dut.\cpu.\pipeline.control.\decoder.$/workspace/rtl/instruction_decoder.v:12$ge$6887 ($ge): new $alu
   creating $alu model for $flatten\dut.\cpu.\pipeline.control.\hazards.$/workspace/rtl/hazard_unit.v:15$le$6857 ($le): new $alu
   creating $alu model for $flatten\dut.\cpu.\pipeline.control.\decoder.$/workspace/rtl/instruction_decoder.v:12$le$6888 ($le): new $alu
-  creating $alu model for $flatten\dut.\memory.\instruction_rom.$/workspace/rtl/slow_rom.v:20$eq$6699 ($eq): merged with $flatten\dut.\memory.\instruction_rom.$/workspace/rtl/slow_rom.v:38$sub$6709.
+  creating $alu model for $flatten\dut.\memory.\instruction_rom.$/workspace/rtl/slow_rom.v:20$eq$6840 ($eq): merged with $flatten\dut.\memory.\instruction_rom.$/workspace/rtl/slow_rom.v:38$sub$6850.
   creating $alu cell for $flatten\dut.\cpu.\pipeline.control.\decoder.$/workspace/rtl/instruction_decoder.v:12$le$6888: $auto$alumacc.cc:578:replace_alu$7965
   creating $alu cell for $flatten\dut.\cpu.\pipeline.control.\hazards.$/workspace/rtl/hazard_unit.v:15$le$6857: $auto$alumacc.cc:578:replace_alu$7974
   creating $alu cell for $flatten\dut.\cpu.\pipeline.control.\decoder.$/workspace/rtl/instruction_decoder.v:12$ge$6887: $auto$alumacc.cc:578:replace_alu$7983
-  creating $alu cell for $flatten\dut.\memory.\peripherals.$/workspace/rtl/mmio_peripherals.v:80$neg$6688: $auto$alumacc.cc:578:replace_alu$7996
+  creating $alu cell for $flatten\dut.\memory.\peripherals.$/workspace/rtl/mmio_peripherals.v:80$neg$6829: $auto$alumacc.cc:578:replace_alu$7996
   creating $alu cell for $flatten\dut.\cpu.\pipeline.control.\pc.$/workspace/rtl/program_counter.v:16$add$6854: $auto$alumacc.cc:578:replace_alu$7999
-  creating $alu cell for $flatten\dut.\cpu.\datapath.$/workspace/rtl/alu.v:14$add$6802: $auto$alumacc.cc:578:replace_alu$8002
-  creating $alu cell for $flatten\dut.\memory.\instruction_rom.$/workspace/rtl/slow_rom.v:38$sub$6709, $flatten\dut.\memory.\instruction_rom.$/workspace/rtl/slow_rom.v:20$eq$6699: $auto$alumacc.cc:578:replace_alu$8005
-  creating $alu cell for $flatten\dut.\cpu.\datapath.$/workspace/rtl/alu.v:15$sub$6803: $auto$alumacc.cc:578:replace_alu$8010
+  creating $alu cell for $flatten\dut.\cpu.\datapath.$/workspace/rtl/alu.v:14$add$6761: $auto$alumacc.cc:578:replace_alu$8002
+  creating $alu cell for $flatten\dut.\memory.\instruction_rom.$/workspace/rtl/slow_rom.v:38$sub$6850, $flatten\dut.\memory.\instruction_rom.$/workspace/rtl/slow_rom.v:20$eq$6840: $auto$alumacc.cc:578:replace_alu$8005
+  creating $alu cell for $flatten\dut.\cpu.\datapath.$/workspace/rtl/alu.v:15$sub$6762: $auto$alumacc.cc:578:replace_alu$8010
   creating $alu cell for $flatten\dut.\cached.cache.$/workspace/rtl/instruction_cache.v:61$neg$476: $auto$alumacc.cc:578:replace_alu$8013
   creating $alu cell for $flatten\dut.\cached.cache.$/workspace/rtl/instruction_cache.v:52$neg$448: $auto$alumacc.cc:578:replace_alu$8016
   created 10 $alu and 0 $macc cells.
 
-16.23. Executing OPT pass (performing simple optimizations).
+15.23. Executing OPT pass (performing simple optimizations).
 
-16.23.1. Executing OPT_EXPR pass (perform const folding).
+15.23.1. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 
-16.23.2. Executing OPT_MERGE pass (detect identical cells).
+15.23.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\soc_racing'.
 Computing hashes of 2449 cells of `\soc_racing'.
 Finding duplicate cells in `\soc_racing'.
 Removed a total of 0 cells.
 
-16.23.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+15.23.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
 Running muxtree optimizer on module \soc_racing..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
@@ -5389,29 +5381,29 @@ Running muxtree optimizer on module \soc_racing..
 Removed 0 multiplexer ports.
 <suppressed ~127 debug messages>
 
-16.23.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+15.23.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \soc_racing.
 Performed a total of 0 changes.
 
-16.23.5. Executing OPT_MERGE pass (detect identical cells).
+15.23.5. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\soc_racing'.
 Computing hashes of 2449 cells of `\soc_racing'.
 Finding duplicate cells in `\soc_racing'.
 Removed a total of 0 cells.
 
-16.23.6. Executing OPT_DFF pass (perform DFF optimizations).
+15.23.6. Executing OPT_DFF pass (perform DFF optimizations).
 
-16.23.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.23.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \soc_racing..
 Removed 0 unused cells and 4 unused wires.
 <suppressed ~1 debug messages>
 
-16.23.8. Executing OPT_EXPR pass (perform const folding).
+15.23.8. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 
-16.23.9. Rerunning OPT passes. (Maybe there is more to do..)
+15.23.9. Rerunning OPT passes. (Maybe there is more to do..)
 
-16.23.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+15.23.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
 Running muxtree optimizer on module \soc_racing..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
@@ -5419,35 +5411,35 @@ Running muxtree optimizer on module \soc_racing..
 Removed 0 multiplexer ports.
 <suppressed ~127 debug messages>
 
-16.23.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+15.23.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \soc_racing.
 Performed a total of 0 changes.
 
-16.23.12. Executing OPT_MERGE pass (detect identical cells).
+15.23.12. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\soc_racing'.
 Computing hashes of 2449 cells of `\soc_racing'.
 Finding duplicate cells in `\soc_racing'.
 Removed a total of 0 cells.
 
-16.23.13. Executing OPT_DFF pass (perform DFF optimizations).
+15.23.13. Executing OPT_DFF pass (perform DFF optimizations).
 
-16.23.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.23.14. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \soc_racing..
 
-16.23.15. Executing OPT_EXPR pass (perform const folding).
+15.23.15. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 
-16.23.16. Finished fast OPT passes. (There is nothing left to do.)
+15.23.16. Finished fast OPT passes. (There is nothing left to do.)
 
-16.24. Executing MEMORY pass.
+15.24. Executing MEMORY pass.
 
-16.24.1. Executing OPT_MEM pass (optimize memories).
+15.24.1. Executing OPT_MEM pass (optimize memories).
 Performed a total of 0 transformations.
 
-16.24.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+15.24.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
 Performed a total of 21 transformations.
 
-16.24.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+15.24.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
   Analyzing soc_racing.dut.cpu.rf.registers write port 0.
   Analyzing soc_racing.dut.cpu.rf.registers write port 1.
   Analyzing soc_racing.dut.cpu.rf.registers write port 2.
@@ -5460,9 +5452,9 @@ Performed a total of 21 transformations.
   Analyzing soc_racing.dut.cached.cache.words write port 0.
   Analyzing soc_racing.dut.cached.cache.tags write port 0.
 
-16.24.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+15.24.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
 
-16.24.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+15.24.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
 Checking read port `\dut.cpu.rf.registers'[0] in module `\soc_racing':
     FF found, but with a mux select that doesn't seem to correspond to transparency logic.
 Checking read port `\dut.cpu.rf.registers'[1] in module `\soc_racing':
@@ -5485,12 +5477,12 @@ Checking read port address `\dut.cached.cache.words'[0] in module `\soc_racing':
 Checking read port address `\dut.cached.cache.tags'[0] in module `\soc_racing':
     merged address FF to cell.
 
-16.24.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.24.6. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \soc_racing..
 Removed 2 unused cells and 42 unused wires.
 <suppressed ~3 debug messages>
 
-16.24.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+15.24.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
 Consolidating read ports of memory soc_racing.dut.cpu.rf.registers by address:
 Consolidating write ports of memory soc_racing.dut.cpu.rf.registers by address:
   Merging ports 1, 2 (address 3'010).
@@ -5503,18 +5495,18 @@ Consolidating write ports of memory soc_racing.dut.cpu.rf.registers by address:
 Consolidating write ports of memory soc_racing.dut.cpu.rf.registers by address:
 Consolidating write ports of memory soc_racing.dut.cpu.rf.registers using sat-based resource sharing:
 
-16.24.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+15.24.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
 Performed a total of 0 transformations.
 
-16.24.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.24.9. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \soc_racing..
 
-16.24.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+15.24.10. Executing MEMORY_COLLECT pass (generating $mem cells).
 
-16.25. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.25. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \soc_racing..
 
-16.26. Executing MEMORY_LIBMAP pass (mapping memories to cells).
+15.26. Executing MEMORY_LIBMAP pass (mapping memories to cells).
 mapping memory soc_racing.dut.memory.rom via $__ICE40_RAM4K_
 mapping memory soc_racing.dut.memory.ram via $__ICE40_RAM4K_
 using FF mapping for memory soc_racing.dut.cpu.rf.registers
@@ -5522,19 +5514,19 @@ using FF mapping for memory soc_racing.dut.cached.cache.words
 mapping memory soc_racing.dut.cached.cache.tags via $__ICE40_RAM4K_
 <suppressed ~216 debug messages>
 
-16.27. Executing TECHMAP pass (map to technology primitives).
+15.27. Executing TECHMAP pass (map to technology primitives).
 
-16.27.1. Executing Verilog-2005 frontend: /share/ice40/brams_map.v
+15.27.1. Executing Verilog-2005 frontend: /share/ice40/brams_map.v
 Parsing Verilog input from `/share/ice40/brams_map.v' to AST representation.
 Generating RTLIL representation for module `$__ICE40_RAM4K_'.
 Successfully finished Verilog frontend.
 
-16.27.2. Executing Verilog-2005 frontend: /share/ice40/spram_map.v
+15.27.2. Executing Verilog-2005 frontend: /share/ice40/spram_map.v
 Parsing Verilog input from `/share/ice40/spram_map.v' to AST representation.
 Generating RTLIL representation for module `$__ICE40_SPRAM_'.
 Successfully finished Verilog frontend.
 
-16.27.3. Continuing TECHMAP pass.
+15.27.3. Continuing TECHMAP pass.
 Using template $paramod$43f5049cbd5de3a36545ee2ab9fdf590ac6d5ba1$__ICE40_RAM4K_ for cells of type $__ICE40_RAM4K_.
 Using template $paramod$2fb233d2cc0537813c66c6729fba2576e9cf6cad$__ICE40_RAM4K_ for cells of type $__ICE40_RAM4K_.
 Using template $paramod$7ac861675a5a499fcbdfed88584fde18c199b058$__ICE40_RAM4K_ for cells of type $__ICE40_RAM4K_.
@@ -5543,50 +5535,50 @@ Using template $paramod$13b3947419e62b7bbba1b93c77e4155efbe69a94$__ICE40_RAM4K_ 
 No more expansions possible.
 <suppressed ~110 debug messages>
 
-16.28. Executing ICE40_BRAMINIT pass.
+15.28. Executing ICE40_BRAMINIT pass.
 
-16.29. Executing OPT pass (performing simple optimizations).
+15.29. Executing OPT pass (performing simple optimizations).
 
-16.29.1. Executing OPT_EXPR pass (perform const folding).
+15.29.1. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 <suppressed ~157 debug messages>
 
-16.29.2. Executing OPT_MERGE pass (detect identical cells).
+15.29.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\soc_racing'.
 Computing hashes of 365 cells of `\soc_racing'.
 Finding duplicate cells in `\soc_racing'.
 Removed a total of 0 cells.
 
-16.29.3. Executing OPT_DFF pass (perform DFF optimizations).
+15.29.3. Executing OPT_DFF pass (perform DFF optimizations).
 Removing always-active EN on $auto$mem.cc:1172:emulate_transparency$8092 ($dffe) from module soc_racing.
 
-16.29.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.29.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \soc_racing..
 Removed 0 unused cells and 194 unused wires.
 <suppressed ~1 debug messages>
 
-16.29.5. Rerunning OPT passes. (Removed registers in this run.)
+15.29.5. Rerunning OPT passes. (Removed registers in this run.)
 
-16.29.6. Executing OPT_EXPR pass (perform const folding).
+15.29.6. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 <suppressed ~2 debug messages>
 
-16.29.7. Executing OPT_MERGE pass (detect identical cells).
+15.29.7. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\soc_racing'.
 Computing hashes of 363 cells of `\soc_racing'.
 Finding duplicate cells in `\soc_racing'.
 Removed a total of 0 cells.
 
-16.29.8. Executing OPT_DFF pass (perform DFF optimizations).
+15.29.8. Executing OPT_DFF pass (perform DFF optimizations).
 
-16.29.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.29.9. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \soc_racing..
 Removed 0 unused cells and 2 unused wires.
 <suppressed ~1 debug messages>
 
-16.29.10. Finished fast OPT passes.
+15.29.10. Finished fast OPT passes.
 
-16.30. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+15.30. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
 Mapping memory \dut.cpu.rf.registers in module \soc_racing:
   created 8 $dff cells and 0 static cells of width 16.
 Extracted addr FF from read port 1 of soc_racing.dut.cpu.rf.registers: $\dut.cpu.rf.registers$rdreg[1]
@@ -5597,19 +5589,19 @@ Mapping memory \dut.cached.cache.words in module \soc_racing:
   read interface: 0 $dff and 31 $mux cells.
   write interface: 32 write mux blocks.
 
-16.31. Executing OPT pass (performing simple optimizations).
+15.31. Executing OPT pass (performing simple optimizations).
 
-16.31.1. Executing OPT_EXPR pass (perform const folding).
+15.31.1. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 <suppressed ~26 debug messages>
 
-16.31.2. Executing OPT_MERGE pass (detect identical cells).
+15.31.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\soc_racing'.
 Computing hashes of 602 cells of `\soc_racing'.
 Finding duplicate cells in `\soc_racing'.
 Removed a total of 0 cells.
 
-16.31.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+15.31.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
 Running muxtree optimizer on module \soc_racing..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
@@ -5617,30 +5609,30 @@ Running muxtree optimizer on module \soc_racing..
 Removed 0 multiplexer ports.
 <suppressed ~336 debug messages>
 
-16.31.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+15.31.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \soc_racing.
 Performed a total of 0 changes.
 
-16.31.5. Executing OPT_MERGE pass (detect identical cells).
+15.31.5. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\soc_racing'.
 Computing hashes of 602 cells of `\soc_racing'.
 Finding duplicate cells in `\soc_racing'.
 Removed a total of 0 cells.
 
-16.31.6. Executing OPT_DFF pass (perform DFF optimizations).
+15.31.6. Executing OPT_DFF pass (perform DFF optimizations).
 Adding SRST signal on $\dut.cpu.rf.registers$rdreg[1] ($dff) from module soc_racing (D = $auto$rtlil.cc:3333:Mux$8068, Q = $\dut.cpu.rf.registers$rdreg[1]$q, rval = 3'000).
 
-16.31.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.31.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \soc_racing..
 Removed 1 unused cells and 107 unused wires.
 <suppressed ~2 debug messages>
 
-16.31.8. Executing OPT_EXPR pass (perform const folding).
+15.31.8. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 
-16.31.9. Rerunning OPT passes. (Maybe there is more to do..)
+15.31.9. Rerunning OPT passes. (Maybe there is more to do..)
 
-16.31.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+15.31.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
 Running muxtree optimizer on module \soc_racing..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
@@ -5648,17 +5640,17 @@ Running muxtree optimizer on module \soc_racing..
 Removed 0 multiplexer ports.
 <suppressed ~335 debug messages>
 
-16.31.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+15.31.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \soc_racing.
 Performed a total of 0 changes.
 
-16.31.12. Executing OPT_MERGE pass (detect identical cells).
+15.31.12. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\soc_racing'.
 Computing hashes of 601 cells of `\soc_racing'.
 Finding duplicate cells in `\soc_racing'.
 Removed a total of 0 cells.
 
-16.31.13. Executing OPT_DFF pass (perform DFF optimizations).
+15.31.13. Executing OPT_DFF pass (perform DFF optimizations).
 Adding EN signal on $memory\dut.cpu.rf.registers[0]$8118 ($dff) from module soc_racing (D = \dut.cpu.rf.write_data, Q = \dut.cpu.rf.registers[0]).
 Adding EN signal on $memory\dut.cpu.rf.registers[1]$8120 ($dff) from module soc_racing (D = $memory\dut.cpu.rf.registers$wrmux[1][1][0]$y$8207, Q = \dut.cpu.rf.registers[1]).
 Adding EN signal on $memory\dut.cpu.rf.registers[2]$8122 ($dff) from module soc_racing (D = $memory\dut.cpu.rf.registers$wrmux[2][1][0]$y$8221, Q = \dut.cpu.rf.registers[2]).
@@ -5700,18 +5692,18 @@ Adding EN signal on $memory\dut.cached.cache.words[29]$8336 ($dff) from module s
 Adding EN signal on $memory\dut.cached.cache.words[30]$8338 ($dff) from module soc_racing (D = \dut.memory.instruction_data, Q = \dut.cached.cache.words[30]).
 Adding EN signal on $memory\dut.cached.cache.words[31]$8340 ($dff) from module soc_racing (D = \dut.memory.instruction_data, Q = \dut.cached.cache.words[31]).
 
-16.31.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.31.14. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \soc_racing..
 Removed 33 unused cells and 33 unused wires.
 <suppressed ~34 debug messages>
 
-16.31.15. Executing OPT_EXPR pass (perform const folding).
+15.31.15. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 <suppressed ~7 debug messages>
 
-16.31.16. Rerunning OPT passes. (Maybe there is more to do..)
+15.31.16. Rerunning OPT passes. (Maybe there is more to do..)
 
-16.31.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+15.31.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
 Running muxtree optimizer on module \soc_racing..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
@@ -5719,7 +5711,7 @@ Running muxtree optimizer on module \soc_racing..
 Removed 0 multiplexer ports.
 <suppressed ~212 debug messages>
 
-16.31.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+15.31.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \soc_racing.
     Consolidated identical input bits for $mux cell $memory\dut.cpu.rf.registers$wrmux[7][0][0]$8270:
       Old ports: A=16'x, B=16'0000000000000000, Y=$memory\dut.cpu.rf.registers$wrmux[7][0][0]$y$8271
@@ -5752,7 +5744,7 @@ Removed 0 multiplexer ports.
   Optimizing cells in module \soc_racing.
 Performed a total of 7 changes.
 
-16.31.19. Executing OPT_MERGE pass (detect identical cells).
+15.31.19. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\soc_racing'.
 Computing hashes of 575 cells of `\soc_racing'.
 Finding duplicate cells in `\soc_racing'.
@@ -5761,19 +5753,19 @@ Finding duplicate cells in `\soc_racing'.
 <suppressed ~18 debug messages>
 Removed a total of 6 cells.
 
-16.31.20. Executing OPT_DFF pass (perform DFF optimizations).
+15.31.20. Executing OPT_DFF pass (perform DFF optimizations).
 
-16.31.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.31.21. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \soc_racing..
 Removed 0 unused cells and 6 unused wires.
 <suppressed ~1 debug messages>
 
-16.31.22. Executing OPT_EXPR pass (perform const folding).
+15.31.22. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 
-16.31.23. Rerunning OPT passes. (Maybe there is more to do..)
+15.31.23. Rerunning OPT passes. (Maybe there is more to do..)
 
-16.31.24. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+15.31.24. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
 Running muxtree optimizer on module \soc_racing..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
@@ -5781,31 +5773,31 @@ Running muxtree optimizer on module \soc_racing..
 Removed 0 multiplexer ports.
 <suppressed ~214 debug messages>
 
-16.31.25. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+15.31.25. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \soc_racing.
 Performed a total of 0 changes.
 
-16.31.26. Executing OPT_MERGE pass (detect identical cells).
+15.31.26. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\soc_racing'.
 Computing hashes of 569 cells of `\soc_racing'.
 Finding duplicate cells in `\soc_racing'.
 Removed a total of 0 cells.
 
-16.31.27. Executing OPT_DFF pass (perform DFF optimizations).
+15.31.27. Executing OPT_DFF pass (perform DFF optimizations).
 
-16.31.28. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.31.28. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \soc_racing..
 
-16.31.29. Executing OPT_EXPR pass (perform const folding).
+15.31.29. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 
-16.31.30. Finished fast OPT passes. (There is nothing left to do.)
+15.31.30. Finished fast OPT passes. (There is nothing left to do.)
 
-16.32. Executing ICE40_WRAPCARRY pass (wrap carries).
+15.32. Executing ICE40_WRAPCARRY pass (wrap carries).
 
-16.33. Executing TECHMAP pass (map to technology primitives).
+15.33. Executing TECHMAP pass (map to technology primitives).
 
-16.33.1. Executing Verilog-2005 frontend: /share/techmap.v
+15.33.1. Executing Verilog-2005 frontend: /share/techmap.v
 Parsing Verilog input from `/share/techmap.v' to AST representation.
 Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
 Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
@@ -5834,12 +5826,12 @@ Generating RTLIL representation for module `$connect'.
 Generating RTLIL representation for module `$input_port'.
 Successfully finished Verilog frontend.
 
-16.33.2. Executing Verilog-2005 frontend: /share/ice40/arith_map.v
+15.33.2. Executing Verilog-2005 frontend: /share/ice40/arith_map.v
 Parsing Verilog input from `/share/ice40/arith_map.v' to AST representation.
 Generating RTLIL representation for module `\_80_ice40_alu'.
 Successfully finished Verilog frontend.
 
-16.33.3. Continuing TECHMAP pass.
+15.33.3. Continuing TECHMAP pass.
 Using extmapper simplemap for cells of type $reduce_or.
 Using extmapper simplemap for cells of type $sdffe.
 Using extmapper simplemap for cells of type $not.
@@ -5871,7 +5863,7 @@ Analyzing pattern of constant bits for this cell:
   Constant input on bit 0 of port A: 1'0
 Creating constmapped module `$paramod$constmap:7ff1a1e511fff8ea430d09e1657602cb29bd12dc$paramod$21c03ec725157176e885a706babcf9521550823c\_90_shift_shiftx'.
 
-16.33.30. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+15.33.30. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
 Running muxtree optimizer on module $paramod$constmap:7ff1a1e511fff8ea430d09e1657602cb29bd12dc$paramod$21c03ec725157176e885a706babcf9521550823c\_90_shift_shiftx..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
@@ -5883,7 +5875,7 @@ Running muxtree optimizer on module $paramod$constmap:7ff1a1e511fff8ea430d09e165
 Removed 4 multiplexer ports.
 <suppressed ~997 debug messages>
 
-16.33.31. Executing OPT_EXPR pass (perform const folding).
+15.33.31. Executing OPT_EXPR pass (perform const folding).
 Optimizing module $paramod$constmap:7ff1a1e511fff8ea430d09e1657602cb29bd12dc$paramod$21c03ec725157176e885a706babcf9521550823c\_90_shift_shiftx.
 <suppressed ~7 debug messages>
 Removed 0 unused cells and 15 unused wires.
@@ -5900,7 +5892,7 @@ Analyzing pattern of constant bits for this cell:
   Constant input on bit 7 of port A: 1'1
 Creating constmapped module `$paramod$constmap:27fc41eec160220305c22e2c40782fd680a452dd$paramod$409781814c91f00d9cc7cbbb6c4394c1e0dab276\_90_shift_shiftx'.
 
-16.33.37. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+15.33.37. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
 Running muxtree optimizer on module $paramod$constmap:27fc41eec160220305c22e2c40782fd680a452dd$paramod$409781814c91f00d9cc7cbbb6c4394c1e0dab276\_90_shift_shiftx..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
@@ -5915,7 +5907,7 @@ Running muxtree optimizer on module $paramod$constmap:27fc41eec160220305c22e2c40
 Removed 7 multiplexer ports.
 <suppressed ~682 debug messages>
 
-16.33.38. Executing OPT_EXPR pass (perform const folding).
+15.33.38. Executing OPT_EXPR pass (perform const folding).
 Optimizing module $paramod$constmap:27fc41eec160220305c22e2c40782fd680a452dd$paramod$409781814c91f00d9cc7cbbb6c4394c1e0dab276\_90_shift_shiftx.
 <suppressed ~27 debug messages>
 Removed 0 unused cells and 12 unused wires.
@@ -5928,13 +5920,13 @@ Using extmapper simplemap for cells of type $pos.
 No more expansions possible.
 <suppressed ~779 debug messages>
 
-16.34. Executing OPT pass (performing simple optimizations).
+15.34. Executing OPT pass (performing simple optimizations).
 
-16.34.1. Executing OPT_EXPR pass (perform const folding).
+15.34.1. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 <suppressed ~3639 debug messages>
 
-16.34.2. Executing OPT_MERGE pass (detect identical cells).
+15.34.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\soc_racing'.
 Computing hashes of 5553 cells of `\soc_racing'.
 Finding duplicate cells in `\soc_racing'.
@@ -5991,18 +5983,18 @@ Finding duplicate cells in `\soc_racing'.
 <suppressed ~756 debug messages>
 Removed a total of 252 cells.
 
-16.34.3. Executing OPT_DFF pass (perform DFF optimizations).
+15.34.3. Executing OPT_DFF pass (perform DFF optimizations).
 
-16.34.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.34.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \soc_racing..
 Removed 295 unused cells and 621 unused wires.
 <suppressed ~302 debug messages>
 
-16.34.5. Finished fast OPT passes.
+15.34.5. Finished fast OPT passes.
 
-16.35. Executing ICE40_OPT pass (performing simple optimizations).
+15.35. Executing ICE40_OPT pass (performing simple optimizations).
 
-16.35.1. Running ICE40 specific optimizations.
+15.35.1. Running ICE40 specific optimizations.
 Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_racing.$auto$alumacc.cc:578:replace_alu$8016.slice[0].carry: CO=$auto$alumacc.cc:578:replace_alu$8016.BB [0]
 Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_racing.$auto$alumacc.cc:578:replace_alu$8016.slice[4].carry: CO=$auto$alumacc.cc:578:replace_alu$8016.C [4]
 Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_racing.$auto$alumacc.cc:578:replace_alu$8013.slice[0].carry: CO=$auto$alumacc.cc:578:replace_alu$8013.BB [0]
@@ -6043,11 +6035,11 @@ Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_racin
 Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_racing.$auto$alumacc.cc:578:replace_alu$7974.slice[0].carry: CO=\dut.cpu.pipeline.control.if_id.data_out [19]
 Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_racing.$auto$alumacc.cc:578:replace_alu$7965.slice[0].carry: CO=\dut.cpu.pipeline.control.if_id.data_out [19]
 
-16.35.2. Executing OPT_EXPR pass (perform const folding).
+15.35.2. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 <suppressed ~62 debug messages>
 
-16.35.3. Executing OPT_MERGE pass (detect identical cells).
+15.35.3. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\soc_racing'.
 Computing hashes of 4997 cells of `\soc_racing'.
 Finding duplicate cells in `\soc_racing'.
@@ -6060,7 +6052,7 @@ Finding duplicate cells in `\soc_racing'.
 <suppressed ~198 debug messages>
 Removed a total of 66 cells.
 
-16.35.4. Executing OPT_DFF pass (perform DFF optimizations).
+15.35.4. Executing OPT_DFF pass (perform DFF optimizations).
 Adding SRST signal on $auto$ff.cc:337:slice$10711 ($_DFFE_PP_) from module soc_racing (D = \dut.cpu.rf.write_data [15], Q = \dut.cpu.rf.registers[1] [15], rval = 1'0).
 Adding SRST signal on $auto$ff.cc:337:slice$10729 ($_DFFE_PP_) from module soc_racing (D = \dut.cpu.rf.write_data [15], Q = \dut.cpu.rf.registers[2] [15], rval = 1'0).
 Adding SRST signal on $auto$ff.cc:337:slice$10747 ($_DFFE_PP_) from module soc_racing (D = \dut.cpu.rf.write_data [15], Q = \dut.cpu.rf.registers[3] [15], rval = 1'0).
@@ -6174,58 +6166,58 @@ Adding SRST signal on $auto$ff.cc:337:slice$10816 ($_DFFE_PP_) from module soc_r
 Adding SRST signal on $auto$ff.cc:337:slice$10817 ($_DFFE_PP_) from module soc_racing (D = \dut.cpu.rf.write_data [13], Q = \dut.cpu.rf.registers[7] [13], rval = 1'0).
 Adding SRST signal on $auto$ff.cc:337:slice$10818 ($_DFFE_PP_) from module soc_racing (D = \dut.cpu.rf.write_data [14], Q = \dut.cpu.rf.registers[7] [14], rval = 1'0).
 
-16.35.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.35.5. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \soc_racing..
 Removed 113 unused cells and 37 unused wires.
 <suppressed ~114 debug messages>
 
-16.35.6. Rerunning OPT passes. (Removed registers in this run.)
+15.35.6. Rerunning OPT passes. (Removed registers in this run.)
 
-16.35.7. Running ICE40 specific optimizations.
+15.35.7. Running ICE40 specific optimizations.
 Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) soc_racing.$auto$alumacc.cc:578:replace_alu$7996.slice[3].carry: CO=$auto$alumacc.cc:578:replace_alu$7996.BB [3]
 
-16.35.8. Executing OPT_EXPR pass (perform const folding).
+15.35.8. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 <suppressed ~35 debug messages>
 
-16.35.9. Executing OPT_MERGE pass (detect identical cells).
+15.35.9. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\soc_racing'.
 Computing hashes of 4783 cells of `\soc_racing'.
 Finding duplicate cells in `\soc_racing'.
 Removed a total of 0 cells.
 
-16.35.10. Executing OPT_DFF pass (perform DFF optimizations).
+15.35.10. Executing OPT_DFF pass (perform DFF optimizations).
 
-16.35.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.35.11. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \soc_racing..
 Removed 0 unused cells and 27 unused wires.
 <suppressed ~1 debug messages>
 
-16.35.12. Rerunning OPT passes. (Removed registers in this run.)
+15.35.12. Rerunning OPT passes. (Removed registers in this run.)
 
-16.35.13. Running ICE40 specific optimizations.
+15.35.13. Running ICE40 specific optimizations.
 
-16.35.14. Executing OPT_EXPR pass (perform const folding).
+15.35.14. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 
-16.35.15. Executing OPT_MERGE pass (detect identical cells).
+15.35.15. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\soc_racing'.
 Computing hashes of 4783 cells of `\soc_racing'.
 Finding duplicate cells in `\soc_racing'.
 Removed a total of 0 cells.
 
-16.35.16. Executing OPT_DFF pass (perform DFF optimizations).
+15.35.16. Executing OPT_DFF pass (perform DFF optimizations).
 
-16.35.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.35.17. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \soc_racing..
 
-16.35.18. Finished OPT passes. (There is nothing left to do.)
+15.35.18. Finished OPT passes. (There is nothing left to do.)
 
-16.36. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+15.36. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
 
-16.37. Executing TECHMAP pass (map to technology primitives).
+15.37. Executing TECHMAP pass (map to technology primitives).
 
-16.37.1. Executing Verilog-2005 frontend: /share/ice40/ff_map.v
+15.37.1. Executing Verilog-2005 frontend: /share/ice40/ff_map.v
 Parsing Verilog input from `/share/ice40/ff_map.v' to AST representation.
 Generating RTLIL representation for module `$_DFF_N_'.
 Generating RTLIL representation for module `$_DFF_P_'.
@@ -6249,7 +6241,7 @@ Generating RTLIL representation for module `$_SDFFCE_PP0P_'.
 Generating RTLIL representation for module `$_SDFFCE_PP1P_'.
 Successfully finished Verilog frontend.
 
-16.37.2. Continuing TECHMAP pass.
+15.37.2. Continuing TECHMAP pass.
 Using template $_SDFFCE_PP0P_ for cells of type $_SDFFCE_PP0P_.
 Using template $_SDFF_PP0_ for cells of type $_SDFF_PP0_.
 Using template $_DFF_P_ for cells of type $_DFF_P_.
@@ -6257,10 +6249,10 @@ Using template $_DFFE_PP_ for cells of type $_DFFE_PP_.
 No more expansions possible.
 <suppressed ~1323 debug messages>
 
-16.38. Executing OPT_EXPR pass (perform const folding).
+15.38. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 
-16.39. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+15.39. Executing SIMPLEMAP pass (map simple cells to gate primitives).
 Mapping soc_racing.$auto$alumacc.cc:578:replace_alu$7996.slice[0].carry ($lut).
 Mapping soc_racing.$auto$alumacc.cc:578:replace_alu$7996.slice[3].carry ($lut).
 Mapping soc_racing.$auto$alumacc.cc:578:replace_alu$7996.slice[6].carry ($lut).
@@ -6271,15 +6263,15 @@ Mapping soc_racing.$auto$alumacc.cc:578:replace_alu$8013.slice[4].carry ($lut).
 Mapping soc_racing.$auto$alumacc.cc:578:replace_alu$8016.slice[0].carry ($lut).
 Mapping soc_racing.$auto$alumacc.cc:578:replace_alu$8016.slice[4].carry ($lut).
 
-16.40. Executing ICE40_OPT pass (performing simple optimizations).
+15.40. Executing ICE40_OPT pass (performing simple optimizations).
 
-16.40.1. Running ICE40 specific optimizations.
+15.40.1. Running ICE40 specific optimizations.
 
-16.40.2. Executing OPT_EXPR pass (perform const folding).
+15.40.2. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 <suppressed ~606 debug messages>
 
-16.40.3. Executing OPT_MERGE pass (detect identical cells).
+15.40.3. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\soc_racing'.
 Computing hashes of 5155 cells of `\soc_racing'.
 Finding duplicate cells in `\soc_racing'.
@@ -6296,22 +6288,22 @@ Finding duplicate cells in `\soc_racing'.
 <suppressed ~2010 debug messages>
 Removed a total of 670 cells.
 
-16.40.4. Executing OPT_DFF pass (perform DFF optimizations).
+15.40.4. Executing OPT_DFF pass (perform DFF optimizations).
 
-16.40.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.40.5. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \soc_racing..
 Removed 0 unused cells and 7508 unused wires.
 <suppressed ~1 debug messages>
 
-16.40.6. Rerunning OPT passes. (Removed registers in this run.)
+15.40.6. Rerunning OPT passes. (Removed registers in this run.)
 
-16.40.7. Running ICE40 specific optimizations.
+15.40.7. Running ICE40 specific optimizations.
 
-16.40.8. Executing OPT_EXPR pass (perform const folding).
+15.40.8. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 <suppressed ~32 debug messages>
 
-16.40.9. Executing OPT_MERGE pass (detect identical cells).
+15.40.9. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\soc_racing'.
 Computing hashes of 4485 cells of `\soc_racing'.
 Finding duplicate cells in `\soc_racing'.
@@ -6328,67 +6320,67 @@ Finding duplicate cells in `\soc_racing'.
 <suppressed ~81 debug messages>
 Removed a total of 27 cells.
 
-16.40.10. Executing OPT_DFF pass (perform DFF optimizations).
+15.40.10. Executing OPT_DFF pass (perform DFF optimizations).
 
-16.40.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.40.11. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \soc_racing..
 
-16.40.12. Rerunning OPT passes. (Removed registers in this run.)
+15.40.12. Rerunning OPT passes. (Removed registers in this run.)
 
-16.40.13. Running ICE40 specific optimizations.
+15.40.13. Running ICE40 specific optimizations.
 
-16.40.14. Executing OPT_EXPR pass (perform const folding).
+15.40.14. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 
-16.40.15. Executing OPT_MERGE pass (detect identical cells).
+15.40.15. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\soc_racing'.
 Computing hashes of 4458 cells of `\soc_racing'.
 Finding duplicate cells in `\soc_racing'.
 Removed a total of 0 cells.
 
-16.40.16. Executing OPT_DFF pass (perform DFF optimizations).
+15.40.16. Executing OPT_DFF pass (perform DFF optimizations).
 
-16.40.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.40.17. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \soc_racing..
 
-16.40.18. Finished OPT passes. (There is nothing left to do.)
+15.40.18. Finished OPT passes. (There is nothing left to do.)
 
-16.41. Executing CHECK pass (checking for obvious problems).
+15.41. Executing CHECK pass (checking for obvious problems).
 Checking module soc_racing...
 Found and reported 0 problems.
 
-16.42. Executing TECHMAP pass (map to technology primitives).
+15.42. Executing TECHMAP pass (map to technology primitives).
 
-16.42.1. Executing Verilog-2005 frontend: /share/ice40/latches_map.v
+15.42.1. Executing Verilog-2005 frontend: /share/ice40/latches_map.v
 Parsing Verilog input from `/share/ice40/latches_map.v' to AST representation.
 Generating RTLIL representation for module `$_DLATCH_N_'.
 Generating RTLIL representation for module `$_DLATCH_P_'.
 Successfully finished Verilog frontend.
 
-16.42.2. Continuing TECHMAP pass.
+15.42.2. Continuing TECHMAP pass.
 No more expansions possible.
 <suppressed ~4 debug messages>
 
-16.43. Executing Verilog-2005 frontend: /share/ice40/abc9_model.v
+15.43. Executing Verilog-2005 frontend: /share/ice40/abc9_model.v
 Parsing Verilog input from `/share/ice40/abc9_model.v' to AST representation.
 Generating RTLIL representation for module `$__ICE40_CARRY_WRAPPER'.
 Successfully finished Verilog frontend.
 
-16.44. Executing ABC9 pass.
+15.44. Executing ABC9 pass.
 
-16.44.1. Executing ABC9_OPS pass (helper functions for ABC9).
+15.44.1. Executing ABC9_OPS pass (helper functions for ABC9).
 
-16.44.2. Executing ABC9_OPS pass (helper functions for ABC9).
+15.44.2. Executing ABC9_OPS pass (helper functions for ABC9).
 
-16.44.3. Executing SCC pass (detecting logic loops).
+15.44.3. Executing SCC pass (detecting logic loops).
 Found 0 SCCs in module soc_racing.
 Found 0 SCCs.
 
-16.44.4. Executing ABC9_OPS pass (helper functions for ABC9).
+15.44.4. Executing ABC9_OPS pass (helper functions for ABC9).
 
-16.44.5. Executing TECHMAP pass (map to technology primitives).
+15.44.5. Executing TECHMAP pass (map to technology primitives).
 
-16.44.5.1. Executing Verilog-2005 frontend: /share/techmap.v
+15.44.5.1. Executing Verilog-2005 frontend: /share/techmap.v
 Parsing Verilog input from `/share/techmap.v' to AST representation.
 Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
 Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
@@ -6417,47 +6409,47 @@ Generating RTLIL representation for module `$connect'.
 Generating RTLIL representation for module `$input_port'.
 Successfully finished Verilog frontend.
 
-16.44.5.2. Continuing TECHMAP pass.
+15.44.5.2. Continuing TECHMAP pass.
 No more expansions possible.
 <suppressed ~135 debug messages>
 
-16.44.6. Executing OPT pass (performing simple optimizations).
+15.44.6. Executing OPT pass (performing simple optimizations).
 
-16.44.6.1. Executing OPT_EXPR pass (perform const folding).
+15.44.6.1. Executing OPT_EXPR pass (perform const folding).
 
-16.44.6.2. Executing OPT_MERGE pass (detect identical cells).
+15.44.6.2. Executing OPT_MERGE pass (detect identical cells).
 Removed a total of 0 cells.
 
-16.44.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+15.44.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
 Removed 0 multiplexer ports.
 
-16.44.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+15.44.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
 Performed a total of 0 changes.
 
-16.44.6.5. Executing OPT_MERGE pass (detect identical cells).
+15.44.6.5. Executing OPT_MERGE pass (detect identical cells).
 Removed a total of 0 cells.
 
-16.44.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+15.44.6.6. Executing OPT_DFF pass (perform DFF optimizations).
 
-16.44.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.44.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 
-16.44.6.8. Executing OPT_EXPR pass (perform const folding).
+15.44.6.8. Executing OPT_EXPR pass (perform const folding).
 
-16.44.6.9. Finished fast OPT passes. (There is nothing left to do.)
+15.44.6.9. Finished fast OPT passes. (There is nothing left to do.)
 
-16.44.7. Executing TECHMAP pass (map to technology primitives).
+15.44.7. Executing TECHMAP pass (map to technology primitives).
 
-16.44.7.1. Executing Verilog-2005 frontend: /share/abc9_map.v
+15.44.7.1. Executing Verilog-2005 frontend: /share/abc9_map.v
 Parsing Verilog input from `/share/abc9_map.v' to AST representation.
 Lexer warning: The SystemVerilog keyword `bit' (at /share/abc9_map.v:35) is not recognized unless read_verilog is called with -sv!
 Generating RTLIL representation for module `$__ABC9_BARRIER_MAP'.
 Successfully finished Verilog frontend.
 
-16.44.7.2. Continuing TECHMAP pass.
+15.44.7.2. Continuing TECHMAP pass.
 No more expansions possible.
 <suppressed ~3 debug messages>
 
-16.44.8. Executing Verilog-2005 frontend: /share/abc9_model.v
+15.44.8. Executing Verilog-2005 frontend: /share/abc9_model.v
 Parsing Verilog input from `/share/abc9_model.v' to AST representation.
 Generating RTLIL representation for module `$__ABC9_DELAY'.
 Generating RTLIL representation for module `$__ABC9_BARRIER'.
@@ -6466,17 +6458,17 @@ Generating RTLIL representation for module `$__DFF_N__$abc9_flop'.
 Generating RTLIL representation for module `$__DFF_P__$abc9_flop'.
 Successfully finished Verilog frontend.
 
-16.44.9. Executing ABC9_OPS pass (helper functions for ABC9).
+15.44.9. Executing ABC9_OPS pass (helper functions for ABC9).
 <suppressed ~2449 debug messages>
 
-16.44.10. Executing ABC9_OPS pass (helper functions for ABC9).
+15.44.10. Executing ABC9_OPS pass (helper functions for ABC9).
 
-16.44.11. Executing ABC9_OPS pass (helper functions for ABC9).
+15.44.11. Executing ABC9_OPS pass (helper functions for ABC9).
 <suppressed ~2 debug messages>
 
-16.44.12. Executing TECHMAP pass (map to technology primitives).
+15.44.12. Executing TECHMAP pass (map to technology primitives).
 
-16.44.12.1. Executing Verilog-2005 frontend: /share/techmap.v
+15.44.12.1. Executing Verilog-2005 frontend: /share/techmap.v
 Parsing Verilog input from `/share/techmap.v' to AST representation.
 Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
 Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
@@ -6505,7 +6497,7 @@ Generating RTLIL representation for module `$connect'.
 Generating RTLIL representation for module `$input_port'.
 Successfully finished Verilog frontend.
 
-16.44.12.2. Continuing TECHMAP pass.
+15.44.12.2. Continuing TECHMAP pass.
 Using template $paramod$__ICE40_CARRY_WRAPPER\LUT=16'0110100110010110\I3_IS_CI=1'1 for cells of type $paramod$__ICE40_CARRY_WRAPPER\LUT=16'0110100110010110\I3_IS_CI=1'1.
 Using template $paramod\SB_LUT4\LUT_INIT=16'0110100110010110 for cells of type SB_LUT4.
 Using template SB_CARRY for cells of type SB_CARRY.
@@ -6515,13 +6507,13 @@ Using extmapper simplemap for cells of type $logic_or.
 No more expansions possible.
 <suppressed ~162 debug messages>
 
-16.44.13. Executing OPT pass (performing simple optimizations).
+15.44.13. Executing OPT pass (performing simple optimizations).
 
-16.44.13.1. Executing OPT_EXPR pass (perform const folding).
+15.44.13.1. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 <suppressed ~4 debug messages>
 
-16.44.13.2. Executing OPT_MERGE pass (detect identical cells).
+15.44.13.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\soc_racing'.
 Computing hashes of 30 cells of `\soc_racing'.
 Finding duplicate cells in `\soc_racing'.
@@ -6532,61 +6524,61 @@ Finding duplicate cells in `\soc_racing'.
 <suppressed ~29 debug messages>
 Removed a total of 12 cells.
 
-16.44.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+15.44.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
 Running muxtree optimizer on module \soc_racing..
   Creating internal representation of mux trees.
   No muxes found in this module.
 Removed 0 multiplexer ports.
 
-16.44.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+15.44.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \soc_racing.
 Performed a total of 0 changes.
 
-16.44.13.5. Executing OPT_MERGE pass (detect identical cells).
+15.44.13.5. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\soc_racing'.
 Computing hashes of 18 cells of `\soc_racing'.
 Finding duplicate cells in `\soc_racing'.
 Removed a total of 0 cells.
 
-16.44.13.6. Executing OPT_DFF pass (perform DFF optimizations).
+15.44.13.6. Executing OPT_DFF pass (perform DFF optimizations).
 
-16.44.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.44.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \soc_racing..
 Removed 0 unused cells and 24 unused wires.
 <suppressed ~1 debug messages>
 
-16.44.13.8. Executing OPT_EXPR pass (perform const folding).
+15.44.13.8. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 
-16.44.13.9. Rerunning OPT passes. (Maybe there is more to do..)
+15.44.13.9. Rerunning OPT passes. (Maybe there is more to do..)
 
-16.44.13.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+15.44.13.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
 Running muxtree optimizer on module \soc_racing..
   Creating internal representation of mux trees.
   No muxes found in this module.
 Removed 0 multiplexer ports.
 
-16.44.13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+15.44.13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \soc_racing.
 Performed a total of 0 changes.
 
-16.44.13.12. Executing OPT_MERGE pass (detect identical cells).
+15.44.13.12. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\soc_racing'.
 Computing hashes of 18 cells of `\soc_racing'.
 Finding duplicate cells in `\soc_racing'.
 Removed a total of 0 cells.
 
-16.44.13.13. Executing OPT_DFF pass (perform DFF optimizations).
+15.44.13.13. Executing OPT_DFF pass (perform DFF optimizations).
 
-16.44.13.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.44.13.14. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \soc_racing..
 
-16.44.13.15. Executing OPT_EXPR pass (perform const folding).
+15.44.13.15. Executing OPT_EXPR pass (perform const folding).
 Optimizing module soc_racing.
 
-16.44.13.16. Finished fast OPT passes. (There is nothing left to do.)
+15.44.13.16. Finished fast OPT passes. (There is nothing left to do.)
 
-16.44.14. Executing AIGMAP pass (map logic to AIG).
+15.44.14. Executing AIGMAP pass (map logic to AIG).
 Module soc_racing: replaced 2091 cells with 13194 new cells, skipped 4814 cells.
   replaced 3 cell types:
     1576 $_MUX_
@@ -6615,24 +6607,24 @@ Module soc_racing: replaced 2091 cells with 13194 new cells, skipped 4814 cells.
      176 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000000010100001
       11 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000000010000101
 
-16.44.14.1. Executing ABC9_OPS pass (helper functions for ABC9).
+15.44.14.1. Executing ABC9_OPS pass (helper functions for ABC9).
 
-16.44.14.2. Executing ABC9_OPS pass (helper functions for ABC9).
+15.44.14.2. Executing ABC9_OPS pass (helper functions for ABC9).
 
-16.44.14.3. Executing XAIGER2 backend.
+15.44.14.3. Executing XAIGER2 backend.
 <suppressed ~3866 debug messages>
 Extracted 9692 AND gates and 0 wires from module `soc_racing' to a netlist network with 4135 inputs and 8072 outputs.
 
-16.44.14.4. Executing ABC9_EXE pass (technology mapping using ABC9).
+15.44.14.4. Executing ABC9_EXE pass (technology mapping using ABC9).
 
-16.44.14.5. Executing ABC9.
+15.44.14.5. Executing ABC9.
 Running ABC command: "/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
 
-16.44.14.6. Executing AIGER frontend.
+15.44.14.6. Executing AIGER frontend.
 <suppressed ~10 debug messages>
 Removed 8187 unused cells and 17753 unused wires.
 
-16.44.14.7. Executing ABC_OPS_REINTEGRATE pass (reintegrate ABC mapped design into module).
+15.44.14.7. Executing ABC_OPS_REINTEGRATE pass (reintegrate ABC mapped design into module).
 ABC RESULTS:              $lut cells:     1701
 ABC RESULTS:   $paramod$__ICE40_CARRY_WRAPPER\LUT=16'0110100110010110\I3_IS_CI=1'1 cells:       95
 ABC RESULTS:           input signals:      107
@@ -6640,16 +6632,16 @@ ABC RESULTS:          output signals:        8
 <suppressed ~6648 debug messages>
 Removing temp directory.
 
-16.44.15. Executing TECHMAP pass (map to technology primitives).
+15.44.15. Executing TECHMAP pass (map to technology primitives).
 
-16.44.15.1. Executing Verilog-2005 frontend: /share/abc9_unmap.v
+15.44.15.1. Executing Verilog-2005 frontend: /share/abc9_unmap.v
 Parsing Verilog input from `/share/abc9_unmap.v' to AST representation.
 Generating RTLIL representation for module `$__DFF_x__$abc9_flop'.
 Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
 Generating RTLIL representation for module `$__ABC9_BARRIER'.
 Successfully finished Verilog frontend.
 
-16.44.15.2. Continuing TECHMAP pass.
+15.44.15.2. Continuing TECHMAP pass.
 Using template $paramod$698d00e0300045b68675af9073ea98aa369faa15\SB_RAM40_4K for cells of type $paramod$698d00e0300045b68675af9073ea98aa369faa15\SB_RAM40_4K.
 Using template $paramod$e0d550137f7d440c2ed6881850a72c7b212657ee\SB_RAM40_4K for cells of type $paramod$e0d550137f7d440c2ed6881850a72c7b212657ee\SB_RAM40_4K.
 Using template $paramod$084db2439477f4bc947a40df90645fa972bc320f\SB_RAM40_4K for cells of type $paramod$084db2439477f4bc947a40df90645fa972bc320f\SB_RAM40_4K.
@@ -6659,11 +6651,11 @@ Using template $paramod$__ICE40_CARRY_WRAPPER\LUT=16'0110100110010110\I3_IS_CI=1
 No more expansions possible.
 <suppressed ~118 debug messages>
 
-16.45. Executing ICE40_WRAPCARRY pass (wrap carries).
+15.45. Executing ICE40_WRAPCARRY pass (wrap carries).
 
-16.46. Executing TECHMAP pass (map to technology primitives).
+15.46. Executing TECHMAP pass (map to technology primitives).
 
-16.46.1. Executing Verilog-2005 frontend: /share/ice40/ff_map.v
+15.46.1. Executing Verilog-2005 frontend: /share/ice40/ff_map.v
 Parsing Verilog input from `/share/ice40/ff_map.v' to AST representation.
 Generating RTLIL representation for module `$_DFF_N_'.
 Generating RTLIL representation for module `$_DFF_P_'.
@@ -6687,12 +6679,12 @@ Generating RTLIL representation for module `$_SDFFCE_PP0P_'.
 Generating RTLIL representation for module `$_SDFFCE_PP1P_'.
 Successfully finished Verilog frontend.
 
-16.46.2. Continuing TECHMAP pass.
+15.46.2. Continuing TECHMAP pass.
 No more expansions possible.
 <suppressed ~22 debug messages>
 Removed 120 unused cells and 11468 unused wires.
 
-16.47. Executing OPT_LUT pass (optimize LUTs).
+15.47. Executing OPT_LUT pass (optimize LUTs).
 Discovering LUTs.
 Number of LUTs:     1801
   1-LUT                9
@@ -6724,14 +6716,14 @@ Eliminated 0 LUTs.
 Combined 20 LUTs.
 <suppressed ~11181 debug messages>
 
-16.48. Executing TECHMAP pass (map to technology primitives).
+15.48. Executing TECHMAP pass (map to technology primitives).
 
-16.48.1. Executing Verilog-2005 frontend: /share/ice40/cells_map.v
+15.48.1. Executing Verilog-2005 frontend: /share/ice40/cells_map.v
 Parsing Verilog input from `/share/ice40/cells_map.v' to AST representation.
 Generating RTLIL representation for module `$lut'.
 Successfully finished Verilog frontend.
 
-16.48.2. Continuing TECHMAP pass.
+15.48.2. Continuing TECHMAP pass.
 Using template $paramod$lut\WIDTH=32'00000000000000000000000000000001\LUT=2'01 for cells of type $lut.
 Using template $paramod$fd904e9e35cfd343a9df248824bd3f1408724879$lut for cells of type $lut.
 Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000010 for cells of type $lut.
@@ -6916,21 +6908,21 @@ No more expansions possible.
 <suppressed ~3764 debug messages>
 Removed 0 unused cells and 4333 unused wires.
 
-16.49. Executing AUTONAME pass.
+15.49. Executing AUTONAME pass.
 Renamed 4318 objects in module soc_racing.
 <suppressed ~4318 debug messages>
 
-16.50. Executing HIERARCHY pass (managing design hierarchy).
+15.50. Executing HIERARCHY pass (managing design hierarchy).
 Attribute `top' found on module `soc_racing'. Setting top module to soc_racing.
 
-16.50.1. Analyzing design hierarchy..
+15.50.1. Analyzing design hierarchy..
 Top module:  \soc_racing
 
-16.50.2. Analyzing design hierarchy..
+15.50.2. Analyzing design hierarchy..
 Top module:  \soc_racing
 Removed 0 unused modules.
 
-16.51. Printing statistics.
+15.51. Printing statistics.
 
 === soc_racing ===
 
@@ -6981,16 +6973,16 @@ Removed 0 unused modules.
        11   SB_DFFSR
      1781   SB_LUT4
 
-16.52. Executing CHECK pass (checking for obvious problems).
+15.52. Executing CHECK pass (checking for obvious problems).
 Checking module soc_racing...
 Found and reported 0 problems.
 
-16.53. Executing JSON backend.
+15.53. Executing JSON backend.
 
-17. Executing CHECK pass (checking for obvious problems).
+16. Executing CHECK pass (checking for obvious problems).
 Checking module soc_racing...
 Found and reported 0 problems.
 
-End of script. Logfile hash: 0423d7b7dc, time: 5.50s, user: 5.50s, system: 0.00s
+End of script. Logfile hash: 6cf44048ab, time: 5.59s, user: 5.60s, system: 0.00s
 Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
-Time spent: 23% 1x abc9_exe (1 sec), 20% 2x hierarchy (1 sec), ...
+Time spent: 22% 1x abc9_exe (1 sec), 20% 2x hierarchy (1 sec), ...

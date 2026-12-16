@@ -5,7 +5,7 @@
 - `simulation.log` - полный успешный прогон `make -B test test-grade5`.
 - `synthesis.log` - полный вывод Yosys, включая `check -assert` и использование ресурсов.
 - `racing_nextpnr.log`, `racing_timing.json` - размещение, трассировка, ресурсы и Fmax.
-- `reverse.vcd`, `reverse_assembled.vcd` - реверс в двух режимах.
+- `reverse.vcd`, `reverse_assembled.vcd` - ручной и собранный машинный код реверса на одном ядре.
 - `pipeline.fst` - стадии, RAW Stall, попадания, промахи, переходы и ошибки.
 - `reaction.fst` - два теста таймера.
 - `cache.fst` - подкачка двух слов, замена тегов, сброс и ошибки кэша.

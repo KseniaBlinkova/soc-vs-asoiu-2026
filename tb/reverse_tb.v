@@ -3,8 +3,7 @@
 
 module reverse_tb #(
     parameter PROGRAM_FILE = "programs/reverse.bin",
-    parameter WAVE_FILE = "build/reverse.vcd",
-    parameter PIPELINED = 0
+    parameter WAVE_FILE = "build/reverse.vcd"
 );
     localparam integer ARRAY_START = 16;
     localparam integer ARRAY_LENGTH = 16;
@@ -21,7 +20,7 @@ module reverse_tb #(
     integer reads = 0;
     integer writes = 0;
 
-    soc_top #(.PROGRAM_FILE(PROGRAM_FILE), .PIPELINED(PIPELINED)) dut (
+    soc_top #(.PROGRAM_FILE(PROGRAM_FILE)) dut (
         .clk(clk), .reset(reset), .halted(halted), .fault(fault),
         .buttons(3'b000), .random_seed(16'h0001),
         .reaction_led(), .reaction_result(),

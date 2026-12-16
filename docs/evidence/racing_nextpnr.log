@@ -24,7 +24,7 @@ Info: promoting dut.memory.peripherals.frame_ready_SB_DFFSR_Q_R_SB_LUT4_I3_1_O [
 Info: promoting $PACKER_GND_NET (fanout 6)
 Info: Constraining chains...
 Info:       14 LCs used to legalise carry chains.
-Info: Checksum: 0x3126dd96
+Info: Checksum: 0xc4a3a3d5
 
 Info: Device utilisation:
 Info: 	         ICESTORM_LC:    2903/   7680    37%
@@ -41,23 +41,23 @@ Info:     at initial placer iter 1, wirelen = 3301
 Info:     at initial placer iter 2, wirelen = 3135
 Info:     at initial placer iter 3, wirelen = 3232
 Info: Running main analytical placer, max placement attempts per cell = 1156720.
-Info:     at iteration #1, type ALL: wirelen solved = 3119, spread = 17053, legal = 21824; time = 0.27s
-Info:     at iteration #2, type ALL: wirelen solved = 3647, spread = 13079, legal = 17237; time = 0.21s
+Info:     at iteration #1, type ALL: wirelen solved = 3119, spread = 17053, legal = 21824; time = 0.26s
+Info:     at iteration #2, type ALL: wirelen solved = 3647, spread = 13079, legal = 17237; time = 0.20s
 Info:     at iteration #3, type ALL: wirelen solved = 4849, spread = 13048, legal = 17191; time = 0.19s
 Info:     at iteration #4, type ALL: wirelen solved = 5582, spread = 12281, legal = 16862; time = 0.22s
 Info:     at iteration #5, type ALL: wirelen solved = 5933, spread = 12015, legal = 15869; time = 0.18s
-Info:     at iteration #6, type ALL: wirelen solved = 6293, spread = 13126, legal = 16469; time = 0.17s
+Info:     at iteration #6, type ALL: wirelen solved = 6293, spread = 13126, legal = 16469; time = 0.16s
 Info:     at iteration #7, type ALL: wirelen solved = 6787, spread = 12474, legal = 16114; time = 0.16s
 Info:     at iteration #8, type ALL: wirelen solved = 6944, spread = 12257, legal = 15370; time = 0.16s
-Info:     at iteration #9, type ALL: wirelen solved = 7479, spread = 12446, legal = 15674; time = 0.16s
-Info:     at iteration #10, type ALL: wirelen solved = 7471, spread = 13226, legal = 16791; time = 0.23s
-Info:     at iteration #11, type ALL: wirelen solved = 8413, spread = 13204, legal = 16087; time = 0.15s
-Info:     at iteration #12, type ALL: wirelen solved = 8377, spread = 12538, legal = 15781; time = 0.16s
+Info:     at iteration #9, type ALL: wirelen solved = 7479, spread = 12446, legal = 15674; time = 0.15s
+Info:     at iteration #10, type ALL: wirelen solved = 7471, spread = 13226, legal = 16791; time = 0.22s
+Info:     at iteration #11, type ALL: wirelen solved = 8413, spread = 13204, legal = 16087; time = 0.14s
+Info:     at iteration #12, type ALL: wirelen solved = 8377, spread = 12538, legal = 15781; time = 0.15s
 Info:     at iteration #13, type ALL: wirelen solved = 8340, spread = 13983, legal = 16337; time = 0.15s
-Info: HeAP Placer Time: 2.92s
-Info:   of which solving equations: 1.52s
+Info: HeAP Placer Time: 2.83s
+Info:   of which solving equations: 1.45s
 Info:   of which spreading cells: 0.12s
-Info:   of which strict legalisation: 1.15s
+Info:   of which strict legalisation: 1.14s
 
 Info: Running simulated annealing placer for refinement.
 Info:   at iteration #1: temp = 0.000000, timing cost = 678, wirelen = 15370
@@ -67,7 +67,7 @@ Info:   at iteration #15: temp = 0.000000, timing cost = 504, wirelen = 11595
 Info:   at iteration #20: temp = 0.000000, timing cost = 495, wirelen = 11303
 Info:   at iteration #25: temp = 0.000000, timing cost = 490, wirelen = 11223
 Info:   at iteration #25: temp = 0.000000, timing cost = 489, wirelen = 11224
-Info: SA placement time 2.35s
+Info: SA placement time 2.25s
 
 Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 42.42 MHz (PASS at 25.00 MHz)
 
@@ -99,32 +99,32 @@ Info: [ 34252,  35366) |**************************+
 Info: [ 35366,  36480) |***************+
 Info: [ 36480,  37594) |************+
 Info: [ 37594,  38708) |*********************+
-Info: Checksum: 0x54a1bed8
+Info: Checksum: 0x4b0a2c4c
 
 Info: Routing..
 Info: Setting up routing queue.
 Info: Routing 9030 arcs.
 Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
 Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
-Info:       1000 |      155        844 |  155   844 |      8233|       0.63       0.63|
-Info:       2000 |      235       1764 |   80   920 |      7404|       0.59       1.22|
-Info:       3000 |      339       2660 |  104   896 |      6592|       0.58       1.80|
-Info:       4000 |      655       3318 |  316   658 |      6062|       0.54       2.34|
-Info:       5000 |     1209       3764 |  554   446 |      5780|       0.35       2.69|
-Info:       6000 |     1755       4218 |  546   454 |      5483|       0.31       3.01|
-Info:       7000 |     2131       4842 |  376   624 |      4965|       0.32       3.33|
-Info:       8000 |     2309       5656 |  178   814 |      4319|       0.41       3.74|
-Info:       9000 |     2524       6439 |  215   783 |      3685|       0.43       4.17|
-Info:      10000 |     2749       7213 |  225   774 |      3128|       0.40       4.57|
-Info:      11000 |     3096       7866 |  347   653 |      2678|       0.37       4.94|
-Info:      12000 |     3349       8583 |  253   717 |      2057|       0.30       5.24|
-Info:      13000 |     3618       9298 |  269   715 |      1567|       0.39       5.62|
-Info:      14000 |     3981       9933 |  363   635 |      1086|       0.25       5.88|
-Info:      15000 |     4112      10800 |  131   867 |       273|       0.78       6.66|
-Info:      15292 |     4120      11083 |    8   283 |         0|       0.26       6.92|
+Info:       1000 |      155        844 |  155   844 |      8233|       0.62       0.62|
+Info:       2000 |      235       1764 |   80   920 |      7404|       0.53       1.15|
+Info:       3000 |      339       2660 |  104   896 |      6592|       0.54       1.69|
+Info:       4000 |      655       3318 |  316   658 |      6062|       0.50       2.19|
+Info:       5000 |     1209       3764 |  554   446 |      5780|       0.34       2.53|
+Info:       6000 |     1755       4218 |  546   454 |      5483|       0.34       2.88|
+Info:       7000 |     2131       4842 |  376   624 |      4965|       0.31       3.18|
+Info:       8000 |     2309       5656 |  178   814 |      4319|       0.40       3.58|
+Info:       9000 |     2524       6439 |  215   783 |      3685|       0.40       3.98|
+Info:      10000 |     2749       7213 |  225   774 |      3128|       0.39       4.37|
+Info:      11000 |     3096       7866 |  347   653 |      2678|       0.36       4.73|
+Info:      12000 |     3349       8583 |  253   717 |      2057|       0.28       5.02|
+Info:      13000 |     3618       9298 |  269   715 |      1567|       0.38       5.40|
+Info:      14000 |     3981       9933 |  363   635 |      1086|       0.25       5.64|
+Info:      15000 |     4112      10800 |  131   867 |       273|       0.76       6.40|
+Info:      15292 |     4120      11083 |    8   283 |         0|       0.25       6.65|
 Info: Routing complete.
-Info: Router1 time 6.92s
-Info: Checksum: 0x2935e1bb
+Info: Router1 time 6.65s
+Info: Checksum: 0x33c8efff
 
 Info: Critical path report for clock 'clk$SB_IO_IN_$glb_clk' (posedge -> posedge):
 Info:       type curr  total name

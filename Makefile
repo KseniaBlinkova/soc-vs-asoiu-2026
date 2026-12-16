@@ -73,7 +73,7 @@ build/pipeline.bin: tb/pipeline.asm assembler.py
 	mkdir -p build
 	$(RUN) $(PYTHON) assembler.py $< -o $@
 
-build/reverse_assembled.vvp: REVERSE_PARAMETERS := -P 'reverse_tb.PROGRAM_FILE="build/reverse.bin"' -P 'reverse_tb.WAVE_FILE="build/reverse_assembled.vcd"' -P reverse_tb.PIPELINED=1
+build/reverse_assembled.vvp: REVERSE_PARAMETERS := -P 'reverse_tb.PROGRAM_FILE="build/reverse.bin"' -P 'reverse_tb.WAVE_FILE="build/reverse_assembled.vcd"'
 build/reverse.vvp build/reverse_assembled.vvp: $(RTL) rtl/opcodes.vh tb/reverse_tb.v
 	mkdir -p build
 	$(RUN) $(IVERILOG) -g2005 -Wall -I rtl -s reverse_tb $(REVERSE_PARAMETERS) -o $@ $(RTL) tb/reverse_tb.v
