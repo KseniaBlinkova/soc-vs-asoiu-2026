@@ -28,8 +28,11 @@ module cpu_core #(
     wire [23:0] instruction;
     wire [4:0] opcode = instruction[23:19];
     wire [2:0] reg_a = instruction[18:16];
-    wire [2:0] reg_b = instruction[15:13];
-    wire [2:0] reg_c = instruction[12:10];
+    wire [23:0] read_instruction;
+    wire [4:0] read_opcode = read_instruction[23:19];
+    wire [2:0] read_a = read_instruction[18:16];
+    wire [2:0] read_b = read_instruction[15:13];
+    wire [2:0] read_c = read_instruction[12:10];
     wire [15:0] offset = {{3{instruction[12]}}, instruction[12:0]};
 
     wire register_write;
@@ -37,11 +40,11 @@ module cpu_core #(
     wire [15:0] operand_a_or_c;
     wire [15:0] alu_result;
     wire alu_zero;
+    wire [15:0] register_left, register_right;
 
     wire is_memory = (opcode == `OP_LOAD || opcode == `OP_STORE);
-    wire reads_a = (opcode == `OP_BEQ || opcode == `OP_STORE);
-    wire [4:0] alu_operation = is_memory ? `OP_ADD :
-                               (opcode == `OP_BEQ ? `OP_SUB : opcode);
+    wire reads_a = (read_opcode == `OP_BEQ || read_opcode == `OP_STORE);
+    wire [4:0] alu_operation;
 
     assign data_address = alu_result;
     assign data_write_value = operand_a_or_c;
@@ -50,6 +53,10 @@ module cpu_core #(
         if (PIPELINED) begin : pipeline
             pipeline_control control (
                 .clk(clk), .reset(reset), .alu_zero(alu_zero),
+                .decode_left(register_left), .decode_right(register_right),
+                .decode_instruction(read_instruction),
+                .execute_left(operand_b), .execute_right(operand_a_or_c),
+                .execute_alu_operation(alu_operation),
                 .instruction_ready(instruction_ready), .instruction_error(instruction_error),
                 .instruction_data(instruction_data), .instruction_request(instruction_request),
                 .instruction_address(instruction_address), .instruction(instruction),
@@ -65,6 +72,11 @@ module cpu_core #(
             wire jump_pc;
 
             assign instruction = instruction_register;
+            assign read_instruction = instruction_register;
+            assign alu_operation = is_memory ? `OP_ADD :
+                                   (opcode == `OP_BEQ ? `OP_SUB : opcode);
+            assign operand_b = register_left;
+            assign operand_a_or_c = register_right;
             assign execution_address = instruction_address;
 
             always @(posedge clk) begin
@@ -93,8 +105,8 @@ module cpu_core #(
 
     register_file rf (
         .clk(clk), .reset(reset),
-        .read_left(reg_b), .read_right(reads_a ? reg_a : reg_c),
-        .left(operand_b), .right(operand_a_or_c),
+        .read_left(read_b), .read_right(reads_a ? read_a : read_c),
+        .left(register_left), .right(register_right),
         .write_enable(register_write), .write_address(reg_a),
         .write_data(opcode == `OP_LOAD ? data_read_value :
                     (opcode == `OP_LDI ? instruction[15:0] : alu_result))

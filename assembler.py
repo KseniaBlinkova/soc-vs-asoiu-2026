@@ -1,6 +1,8 @@
 """Two-pass assembler for the 24-bit SoC instruction set."""
 
 import argparse
+import ast
+import operator
 from pathlib import Path
 import re
 
@@ -25,21 +27,54 @@ OPCODES = {
 }
 IDENTIFIER = r"[A-Za-z_][A-Za-z_0-9]*"
 REGISTER = r"R([0-7])"
-MEMORY = re.compile(r"\[\s*(R[0-7])\s*(?:([+-])\s*(\w+))?\s*\]", re.IGNORECASE)
+MEMORY = re.compile(r"\[\s*(R[0-7])\s*(?:([+-])\s*(.+?))?\s*\]", re.IGNORECASE)
 ROM_WORDS = 1024
 
 
+EXPRESSION_OPERATORS = {
+    ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
+    ast.LShift: operator.lshift, ast.RShift: operator.rshift,
+    ast.BitAnd: operator.and_, ast.BitOr: operator.or_, ast.BitXor: operator.xor,
+}
+
+
 def number(token, symbols):
+    """Evaluate integer constants/label expressions without executing Python."""
+    token = token.strip()
     if token in symbols:
         return symbols[token]
-    if re.fullmatch(IDENTIFIER, token):
-        raise ValueError(f"undefined symbol {token!r}")
     try:
         digits = token.lstrip("+-")
-        base = 0 if digits.lower().startswith(("0x", "0b")) else 10
-        return int(token, base)
+        return int(token, 0 if digits.lower().startswith(("0x", "0b")) else 10)
     except ValueError:
-        raise ValueError(f"invalid number {token!r}") from None
+        pass
+
+    def visit(node):
+        if isinstance(node, ast.Constant) and type(node.value) is int:
+            return node.value
+        if isinstance(node, ast.Name):
+            if node.id not in symbols:
+                raise ValueError(f"undefined symbol {node.id!r}")
+            return symbols[node.id]
+        if isinstance(node, ast.UnaryOp):
+            value = visit(node.operand)
+            if isinstance(node.op, ast.USub):
+                return -value
+            if isinstance(node.op, ast.UAdd):
+                return value
+            if isinstance(node.op, ast.Invert):
+                return ~value
+        if isinstance(node, ast.BinOp) and type(node.op) in EXPRESSION_OPERATORS:
+            left, right = visit(node.left), visit(node.right)
+            if isinstance(node.op, (ast.LShift, ast.RShift)) and not 0 <= right <= 63:
+                raise ValueError("shift count in expression is outside 0..63")
+            return EXPRESSION_OPERATORS[type(node.op)](left, right)
+        raise ValueError(f"unsupported integer expression {token!r}")
+
+    try:
+        return visit(ast.parse(token, mode="eval").body)
+    except SyntaxError:
+        raise ValueError(f"invalid number or expression {token!r}") from None
 
 
 def checked(value, minimum, maximum, field):
@@ -102,7 +137,7 @@ def assemble(source):
             if not line:
                 continue
             if line.split(maxsplit=1)[0].lower() == ".equ":
-                constant = re.fullmatch(rf"\.equ\s+({IDENTIFIER})\s*,\s*(\S+)", line,
+                constant = re.fullmatch(rf"\.equ\s+({IDENTIFIER})\s*,\s*(.+)", line,
                                         re.IGNORECASE)
                 if constant is None:
                     raise ValueError("expected .equ NAME, value")
